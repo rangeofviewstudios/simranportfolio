@@ -383,6 +383,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center; /* plate centred in the photo */
   min-height: clamp(30rem, 40vw, 36rem);
   padding: var(--space-l);
   border: 1px solid var(--rule);
