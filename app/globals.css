@@ -1,23 +1,26 @@
 :root {
-  /* Broadsheet palette: aged newsprint, warm near-black ink, one muted oxblood accent.
+  /* Broadsheet palette: aged newsprint, espresso-brown ink, press red as the key colour, a touch of blue.
      Contrast on --bg, also checked with the grain darkening the paper ~4%:
-     --ink 14.4:1, --ink-soft 8.4:1, --accent 7.1:1. All AA for body text, most AAA. */
+     --ink 13.9:1, --ink-soft 8.3:1, --accent 6.2:1, --blue 6.7:1. All AA for body text. */
   --bg: #f2ebdb; /* newsprint */
   --bg-alt: #e8dfca; /* a shade older: boxes and placeholders */
   --surface: #f7f2e6; /* clippings laid on the page */
-  --ink: #1e1b17;
-  --ink-soft: #4a4135; /* sepia ink for secondary text */
-  --rule: rgba(30, 27, 23, 0.85);
-  --rule-soft: rgba(30, 27, 23, 0.28);
-  --dark: #1e1b17; /* reversed-out ink blocks */
+  --ink: #2a1c13; /* espresso brown, darkest ink */
+  --ink-soft: #5b3d28; /* walnut brown for secondary text */
+  --brown: #6b4a32;
+  --tan: #dcc59c;
+  --rule: rgba(42, 28, 19, 0.85);
+  --rule-soft: rgba(107, 74, 50, 0.35); /* brown hairlines */
+  --dark: #2a1c13; /* reversed-out ink blocks */
   --dark-text: #f2ebdb;
-  --dark-soft: #d3c7ae;
-  /* Oxblood = voice and action: kickers, links, hover, drop caps. 7.1:1 on --bg. */
-  --accent: #8b2d22;
-  --accent-soft: #e0a497; /* for reversed (ink) surfaces, 7.4:1 */
+  --dark-soft: #e3cfb0;
+  /* Press red = voice and action: rules, kickers, links, hover, drop caps. 6.2:1 on --bg. */
+  --accent: #a3271c;
+  --accent-soft: #eba597; /* for reversed (ink) surfaces, 8.1:1 */
   --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--bg));
-  /* Structure: figures and side rules print in ink now, not a second colour. */
-  --second: var(--ink-soft);
+  /* The touch of blue: small labels and dates. 6.7:1 on --bg. */
+  --blue: #2f5470;
+  --second: var(--blue);
   --highlight: #d8c6a2;
 
   --font-display: var(--font-silvex), Georgia, 'Times New Roman', serif;

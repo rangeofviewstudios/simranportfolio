@@ -194,29 +194,26 @@ export default function Home() {
 
         {/* Skills and tools */}
         <section id="skills" className={`${s.wrap} ${s.section}`} aria-labelledby="skills-title">
-          <div className={`${s.grid} ${s.skillsPanel}`}>
-            <div className={s.side}>
+          {/* The photo is the banner's background; the heading and paragraph sit on a paper plate over it. */}
+          <div className={s.skillsFeature}>
+            <div className={s.skillsBg}>
+              <Image src={candid.src} alt={candid.alt} fill sizes="(max-width: 860px) 100vw, 1220px" />
+            </div>
+            <div className={s.skillsPlate}>
               <h2 id="skills-title" className={s.title}>
                 My Areas of Expertise
               </h2>
               <p className={s.growth}>{growth}</p>
-              <figure className={`${s.clipping} ${s.skillsPhoto}`}>
-                <div className={s.clippingImage}>
-                  <Image src={candid.src} alt={candid.alt} fill sizes="(max-width: 860px) 90vw, 36vw" />
-                </div>
-              </figure>
-            </div>
-            <div className={s.main}>
-              <ol className={s.skills}>
-                {skills.map((skill, i) => (
-                  <li key={skill}>
-                    <span className={s.skillNum}>{String(i + 1).padStart(2, '0')}</span>
-                    <span className={s.skillText}>{skill}</span>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
+          <ol className={s.skills}>
+            {skills.map((skill, i) => (
+              <li key={skill}>
+                <span className={s.skillNum}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={s.skillText}>{skill}</span>
+              </li>
+            ))}
+          </ol>
           <div className={s.tools}>
             <h3 className={s.toolsLabel}>Tools</h3>
             <ul className={s.toolGrid}>

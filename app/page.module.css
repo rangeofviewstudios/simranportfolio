@@ -100,7 +100,7 @@
 /* Company name inside a grouped section: quieter than the section flag above it. */
 .orgLabel {
   margin: 0 0 var(--space-m);
-  color: var(--ink-soft);
+  color: var(--blue);
 }
 
 /* Headlines. */
@@ -206,7 +206,6 @@
 .photo img {
   object-fit: cover;
   object-position: center; /* pre-cropped 4:5 with eyes on the upper third */
-  filter: sepia(0.18) saturate(0.85) contrast(1.02); /* warmed to sit on the newsprint */
 }
 
 /* Vertical rule between the lead story and its photo. */
@@ -313,10 +312,6 @@
     0 1px 2px rgba(60, 45, 25, 0.12),
     0 8px 18px -12px rgba(60, 45, 25, 0.4);
 }
-/* Newsprint halftone feel: greyscale, warmed, a touch more contrast. */
-.clipping img {
-  filter: grayscale(1) sepia(0.22) contrast(1.08);
-}
 .clippingImage {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -354,7 +349,7 @@
 }
 .facts > div {
   padding-top: var(--space-s);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--accent);
 }
 .facts dt {
   margin-bottom: var(--space-2xs);
@@ -382,15 +377,36 @@
 
 /* ---------- Skills ---------- */
 
-.skillsPanel {
-  align-items: start;
+/* Expertise banner: the candid photo runs the full width as the background, the heading and paragraph
+   sit on a solid paper plate over its left side, so contrast never depends on the photo. */
+.skillsFeature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(30rem, 40vw, 36rem);
+  padding: var(--space-l);
+  border: 1px solid var(--rule);
+  background: var(--bg-alt);
 }
-.skillsPanel .title {
+.skillsBg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.skillsBg img {
+  object-fit: cover;
+  object-position: 75% 65%; /* her hand, pen and notebook stay in view to the right of the plate */
+}
+.skillsPlate {
+  position: relative;
+  width: min(100%, 30rem);
+  padding: var(--space-m) var(--space-l);
+  border: 3px double var(--accent);
+  background: var(--surface);
+  box-shadow: 0 8px 18px -12px rgba(60, 40, 25, 0.5);
+}
+.skillsPlate .title {
   font-size: var(--step-4);
-}
-.skillsPhoto {
-  max-width: 26rem;
-  margin-top: var(--space-l);
 }
 .growth {
   margin: var(--space-m) 0 0;
@@ -398,13 +414,36 @@
   color: var(--ink-soft);
   text-wrap: pretty;
 }
+/* Phones: the photo sits as a banner on top, the plate overlaps its lower edge. */
+@media (max-width: 860px) {
+  .skillsFeature {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .skillsBg {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--rule);
+  }
+  .skillsBg img {
+    object-position: 70% center;
+  }
+  .skillsPlate {
+    width: auto;
+    margin: -3rem var(--space-s) 0;
+    padding: var(--space-m);
+  }
+}
 
 /* Numbered like a printed index: hairline over each item, figure in the margin. */
 .skills {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 var(--gap);
-  margin: 0;
+  margin: var(--space-xl) 0 0;
   padding: 0;
   list-style: none;
   border-bottom: 1px solid var(--rule-soft);
@@ -440,10 +479,10 @@
   font-weight: 400;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--blue);
 }
 
-/* Tools: a ruled table of marks, printed in ink. Colour returns on hover. */
+/* Tools: a ruled table of marks, in their own colours. */
 .toolGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -466,12 +505,7 @@
   height: 100%;
   max-height: 4rem; /* wide wordmarks hit the width first; square marks get the extra height */
   object-fit: contain;
-  filter: grayscale(1) contrast(1.15);
   mix-blend-mode: multiply; /* white logo backgrounds drop into the paper */
-  transition: filter 0.3s var(--ease);
-}
-.toolGrid li:hover img {
-  filter: none;
 }
 .toolName {
   font-family: var(--font-body);
@@ -482,6 +516,11 @@
   color: var(--ink);
 }
 
+@media (max-width: 1024px) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 560px) {
   .skills {
     grid-template-columns: 1fr;
@@ -505,7 +544,7 @@
 .pull {
   margin: var(--space-l) 0 0;
   padding-block: var(--space-m);
-  border-top: 3px double var(--rule);
+  border-top: 3px double var(--accent);
   border-bottom: 1px solid var(--rule-soft);
 }
 .pull p {
@@ -633,7 +672,7 @@
   font-size: var(--step-5);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--accent);
   font-variant-numeric: lining-nums;
 }
 .stats dd {
@@ -744,7 +783,7 @@
   margin-top: auto; /* dates line up along the bottom of each row */
   padding-top: var(--space-xs);
   border-top: 1px solid var(--rule-soft);
-  color: var(--ink-soft);
+  color: var(--blue);
 }
 .pieceDate span {
   color: var(--accent);

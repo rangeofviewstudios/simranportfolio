@@ -12,7 +12,7 @@ const sections = [
 ];
 
 /**
- * Broadsheet masthead: nameplate, dateline strip, section index.
+ * Broadsheet masthead: dateline strip, nameplate between double rules, section index.
  * `front` is the homepage: the nameplate is the page's h1. Inner pages get a smaller nameplate
  * that links back to the front page, and index links that jump to its sections.
  */
@@ -32,6 +32,12 @@ export default function Masthead({
 
   return (
     <header className={`${m.masthead} ${front || preview ? m.front : m.inner}`}>
+      <div className={m.dateline}>
+        <span className={m.ear}>{site.role}</span>
+        <TodayDate className={m.date} />
+        <span className={m.ear}>Content Designer</span>
+      </div>
+
       {front ? (
         <h1 className={plateClass}>{plate.text}</h1>
       ) : preview ? (
@@ -41,15 +47,6 @@ export default function Masthead({
           <Link href="/">{plate.text}</Link>
         </p>
       )}
-
-      <div className={m.dateline}>
-        <span className={m.ear}>{site.role}</span>
-        <span className={m.datelineCenter}>
-          <span>Vol. 01 · {site.location}</span>
-          <TodayDate className={m.date} />
-        </span>
-        <span className={m.ear}>Content Designer</span>
-      </div>
 
       <nav className={m.index} aria-label="Sections">
         <ul>

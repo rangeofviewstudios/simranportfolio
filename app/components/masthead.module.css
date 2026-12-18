@@ -14,9 +14,12 @@
 
 /* ---------- Nameplate ---------- */
 
+/* Set between two double rules in press red, one above and one below. */
 .nameplate {
   margin: 0;
-  padding-block: var(--space-2xs) var(--space-s);
+  padding-block: var(--space-s) calc(var(--space-m) + 0.12em); /* room for the descender of the j */
+  border-top: 5px double var(--accent);
+  border-bottom: 5px double var(--accent);
   text-align: center;
   color: var(--ink);
   text-wrap: balance;
@@ -70,15 +73,13 @@
 
 /* ---------- Dateline strip ---------- */
 
-/* Thick-and-thin rule above, hairline below: the line every paper runs under its nameplate. */
+/* The line every paper runs over its nameplate: section, date, role. */
 .dateline {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--space-s);
-  padding-block: var(--space-xs);
-  border-top: 4px double var(--ink);
-  border-bottom: 1px solid var(--rule);
+  padding-block: 0 var(--space-xs);
   font-size: var(--step--1);
   line-height: var(--lh-snug);
   letter-spacing: var(--track-label);
@@ -86,24 +87,16 @@
   font-variant-numeric: lining-nums;
 }
 .ear {
-  color: var(--ink-soft);
+  color: var(--blue);
 }
 .ear:last-child {
   text-align: right;
 }
-.datelineCenter {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-s);
-  color: var(--ink);
-  text-align: center;
-}
-/* Rule between the volume line and the date; the date box keeps its width while it fills in. */
+/* The date box keeps its width while it fills in, so the ears don't jump. */
 .date {
   min-width: 16em;
-  padding-left: var(--space-s);
-  border-left: 1px solid var(--rule-soft);
+  color: var(--ink);
+  text-align: center;
 }
 .date:empty {
   visibility: hidden;
@@ -143,16 +136,17 @@
 }
 
 @media (max-width: 760px) {
+  /* Phones: the two ears share the first line, the date runs centred under them. */
   .dateline {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-2xs);
   }
-  .ear {
-    display: none;
+  .date {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .date {
     min-width: 0;
-    padding-left: 0;
-    border-left: 0;
   }
   /* Two by two on phones, with rules between, like a printed contents box. */
   .index ul {
