@@ -349,7 +349,7 @@
 }
 .facts > div {
   padding-top: var(--space-s);
-  border-top: 2px solid var(--accent);
+  border-top: 2px solid var(--ink);
 }
 .facts dt {
   margin-bottom: var(--space-2xs);
@@ -402,7 +402,9 @@
   width: min(100%, 30rem);
   padding: var(--space-m) var(--space-l);
   border: 3px double var(--accent);
-  background: var(--surface);
+  /* Translucent paper so the photo shows through. 78% keeps the body text at 5:1 or better
+     even over the darkest part of the photo. */
+  background: rgba(247, 242, 230, 0.78);
   box-shadow: 0 8px 18px -12px rgba(60, 40, 25, 0.5);
 }
 .skillsPlate .title {
@@ -544,7 +546,7 @@
 .pull {
   margin: var(--space-l) 0 0;
   padding-block: var(--space-m);
-  border-top: 3px double var(--accent);
+  border-top: 3px double var(--rule);
   border-bottom: 1px solid var(--rule-soft);
 }
 .pull p {

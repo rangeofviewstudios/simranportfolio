@@ -14,12 +14,12 @@
 
 /* ---------- Nameplate ---------- */
 
-/* Set between two double rules in press red, one above and one below. */
+/* Set between two double rules in ink, the same rule that opens every section below. */
 .nameplate {
   margin: 0;
   padding-block: var(--space-s) calc(var(--space-m) + 0.12em); /* room for the descender of the j */
-  border-top: 5px double var(--accent);
-  border-bottom: 5px double var(--accent);
+  border-top: 4px double var(--ink);
+  border-bottom: 4px double var(--ink);
   text-align: center;
   color: var(--ink);
   text-wrap: balance;
