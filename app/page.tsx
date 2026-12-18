@@ -64,7 +64,17 @@ export default function Home() {
         {/* Hero */}
         <section className={`${s.wrap} ${s.grid} ${s.hero}`} aria-label="Introduction">
           <div className={s.heroText}>
-            <p className={s.headline}>{hero.headline}</p>
+            <p className={s.headline}>
+              {hero.headline.split(/(resonate)/).map((part, i) =>
+                part === 'resonate' ? (
+                  <span key={i} className={s.headlineBlue}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
             <ul className={s.byline}>
               {hero.byline.map((line) => (
                 <li key={line}>{line}</li>
