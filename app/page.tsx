@@ -1,0 +1,361 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { writing } from '@/data/writing';
+import {
+  bio,
+  ctd,
+  candid,
+  education,
+  growth,
+  hero,
+  other,
+  otherIntro,
+  rov,
+  site,
+  skills,
+  tools,
+} from '@/data/content';
+import s from './page.module.css';
+
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <p className={s.kicker}>{children}</p>;
+}
+
+// A real span, not ::first-letter, which would also enlarge the apostrophe in "I’m".
+function DropCap({ text }: { text: string }) {
+  return (
+    <>
+      <span className={s.dropcap}>{text[0]}</span>
+      {text.slice(1)}
+    </>
+  );
+}
+
+function Logo({ logo, name }: { logo: { src: string; width: number; height: number }; name: string }) {
+  return <Image className={s.logo} src={logo.src} width={logo.width} height={logo.height} alt={`${name} logo`} />;
+}
+
+const nav = [
+  { label: 'Experience & Skills', href: '#experience' }, // covers ROV, CTD, skills and people-first, which sit together below
+  { label: 'Concept Work', href: '#spec-work' },
+  { label: 'Writing', href: '#writing' },
+  { label: 'Let’s talk', href: '#contact' },
+];
+
+// Shown first and full width in the Writing grid.
+const featuredPiece = 'arcade-wise-student-spotlight';
+
+const contactLinks = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'Phone', value: site.phone, href: `tel:+1${site.phone.replace(/\D/g, '')}` },
+  { label: 'LinkedIn', value: 'Simran Ahuja', href: site.linkedin, external: true },
+];
+
+export default function Home() {
+  return (
+    <>
+      <a className={s.skip} href="#main">
+        Skip to content
+      </a>
+
+      <header className={`${s.wrap} ${s.masthead}`}>
+        <div className={s.topline}>
+          <span>{site.role}</span>
+          <span className={s.toplineCenter}>Vol. 01 · {site.location}</span>
+          <span>Content Designer</span>
+        </div>
+        <h1 className={s.name}>{site.name}</h1>
+        <nav className={s.nav} aria-label="Sections">
+          <ul>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        {/* Hero */}
+        <section className={`${s.wrap} ${s.grid} ${s.hero}`} aria-label="Introduction">
+          <div className={s.heroText}>
+            <p className={s.headline}>{hero.headline}</p>
+            <ul className={s.byline}>
+              {hero.byline.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <a className={s.cta} href="#contact">
+              Let’s talk <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <figure className={s.photoFigure}>
+          <div className={s.photo}>
+            {site.headshot ? (
+              <Image src={site.headshot} alt={`Portrait of ${site.name}`} fill sizes="(max-width: 860px) 90vw, 30vw" priority />
+            ) : (
+              <div className={s.photoEmpty} role="img" aria-label="Headshot coming soon">
+                <span>SA</span>
+              </div>
+            )}
+          </div>
+          </figure>
+        </section>
+
+        {/* Bio */}
+        <section id="profile" className={`${s.wrap} ${s.section}`} aria-labelledby="bio-title">
+          <div className={s.grid}>
+            <div className={s.side}>
+              <h2 id="bio-title" className={s.title}>
+                Hi, I’m Simran.
+              </h2>
+              <dl className={s.facts}>
+                <div>
+                  <dt>Education</dt>
+                  <dd className={s.factMain}>{education.school}</dd>
+                  <dd>{education.degree}</dd>
+                  <dd>{education.expected}</dd>
+                </div>
+              </dl>
+            </div>
+            <div className={`${s.main} ${s.columns}`}>
+              {bio.map((p, i) => (
+                <p key={i}>{i === 0 ? <DropCap text={p} /> : p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Experience: Range of View and Closing the Divide */}
+        <section id="experience" className={`${s.wrap} ${s.section}`} aria-label="Experience and Skills">
+          <Kicker>Experience &amp; Skills</Kicker>
+          <article id="rov" className={s.story} aria-labelledby="rov-title">
+            <p className={s.orgLabel}>{rov.org}</p>
+            <div className={s.grid}>
+              <header className={s.side}>
+                <Logo logo={rov.logo} name={rov.org} />
+                <h2 id="rov-title" className={s.storyTitle}>
+                  {rov.role}
+                </h2>
+                <p className={s.dateline}>{rov.dates}</p>
+              </header>
+              <div className={`${s.main} ${s.prose}`}>
+                {rov.body.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+                <blockquote className={s.pull}>
+                  <p>{rov.quote}</p>
+                </blockquote>
+              </div>
+            </div>
+            <div className={s.works}>
+              {rov.works.map((w) => (
+                <div key={w.href} className={s.phone}>
+                  <div className={s.screen}>
+                    {/* Hidden from keyboard and screen readers: the link below is the one way in. */}
+                    <iframe
+                      className={s.instaEmbed}
+                      src={w.embed}
+                      title={`${w.label} on Instagram`}
+                      loading="lazy"
+                      scrolling="no"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  {/* Iframes swallow clicks, so a transparent link covers the whole phone. */}
+                  <a
+                    className={s.phoneLink}
+                    href={w.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${w.label} post on Instagram (opens in a new tab)`}
+                  />
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* Closing the Divide */}
+          <article id="ctd" className={`${s.story} ${s.storyNext}`} aria-labelledby="ctd-title">
+            <p className={s.orgLabel}>
+              {ctd.org} · {ctd.sub}
+            </p>
+            <div className={s.grid}>
+              <header className={s.side}>
+                <h2 id="ctd-title" className={s.storyTitle}>
+                  {ctd.role}
+                </h2>
+                <p className={s.dateline}>{ctd.dates}</p>
+                <p className={s.earlier}>{ctd.earlier}</p>
+              </header>
+              <div className={`${s.main} ${s.columns}`}>
+                {ctd.body.map((p, i) => (
+                  <p key={i}>{i === 0 ? <DropCap text={p} /> : p}</p>
+                ))}
+              </div>
+            </div>
+            <dl className={`${s.grid} ${s.stats}`}>
+              {ctd.stats.map((stat) => (
+                <div key={stat.value}>
+                  <dt>{stat.value}</dt>
+                  <dd>{stat.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        </section>
+
+        {/* Skills and tools */}
+        <section id="skills" className={`${s.wrap} ${s.section}`} aria-labelledby="skills-title">
+          <div className={`${s.grid} ${s.skillsPanel}`}>
+            <Image src={candid.src} alt={candid.alt} fill sizes="(max-width: 1440px) 100vw, 1440px" />
+            <div className={s.side}>
+              <h2 id="skills-title" className={s.title}>
+                My Areas of Expertise
+              </h2>
+              <p className={s.growth}>{growth}</p>
+            </div>
+            <div className={s.main}>
+              <ol className={s.skills}>
+                {skills.map((skill, i) => (
+                  <li key={skill}>
+                    <span className={s.skillNum}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={s.skillText}>{skill}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <div className={s.tools}>
+            <h3 className={s.toolsLabel}>Tools</h3>
+            <ul className={s.toolGrid}>
+              {tools.map((tool) => (
+                <li key={tool.name}>
+                  {tool.logo ? <img src={tool.logo} alt={tool.name} /> : <span className={s.toolName}>{tool.name}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Other experience */}
+        <section id="other" className={`${s.wrap} ${s.section}`} aria-labelledby="other-title">
+          <h2 id="other-title" className={`${s.title} ${s.titleWide}`}>
+            {otherIntro}
+          </h2>
+          <div className={`${s.grid} ${s.other}`}>
+            {other.map((job) => (
+              <article key={job.org} className={s.job}>
+                <header className={s.jobMeta}>
+                  <h3 className={s.otherOrg}>{job.org}</h3>
+                  <p className={s.otherRole}>
+                    {job.role}
+                    <br />
+                    {job.dates}
+                  </p>
+                </header>
+                <div className={s.jobStory}>
+                  {job.body.map((p, i) =>
+                    typeof p === 'string' ? (
+                      <p key={i}>{p}</p>
+                    ) : (
+                      <p key={i} className={s.lesson}>
+                        {p.lead}
+                      </p>
+                    ),
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Concept work: placeholder until the work is ready */}
+        <section id="spec-work" className={`${s.wrap} ${s.section}`} aria-labelledby="spec-work-title">
+          <Kicker>Concept Work</Kicker>
+          <div className={s.grid}>
+            <h2 id="spec-work-title" className={`${s.side} ${s.title}`}>
+              Work in progress
+            </h2>
+            <p className={`${s.main} ${s.placeholder}`}>New work is in progress. Check back soon.</p>
+          </div>
+        </section>
+
+        {/* Writing samples: each card opens its own page at /writing/<slug> */}
+        <section id="writing" className={`${s.wrap} ${s.section}`} aria-labelledby="writing-title">
+          <Kicker>Writing</Kicker>
+          <h2 id="writing-title" className={`${s.title} ${s.titleWide}`}>
+            Writing that sounds like a <em>reporter</em>
+          </h2>
+          <ul className={s.writing}>
+            {[...writing]
+              .sort((a, b) => Number(b.slug === featuredPiece) - Number(a.slug === featuredPiece))
+              .map((piece) => (
+              <li key={piece.slug} className={piece.slug === featuredPiece ? s.featured : undefined}>
+                <Link
+                  className={`${s.piece} ${piece.photo ? s.pieceOnPhoto : ''}`}
+                  href={`/writing/${piece.slug}`}
+                  style={piece.photo ? ({ '--photo': `url(${piece.photo.src})` } as React.CSSProperties) : undefined}
+                >
+                  <span className={s.pieceLabel}>{piece.label}</span>
+                  <span className={s.pieceTitle}>{piece.title}</span>
+                  <span className={s.pieceContext}>{piece.context}</span>
+                  <span className={s.pieceTakeaway}>{piece.takeaway}</span>
+                  <span className={s.pieceDate}>
+                    {piece.date}
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      {/* Contact */}
+      <footer>
+        <section id="contact" className={s.contact} aria-labelledby="contact-title">
+          <div className={s.wrap}>
+            <h2 id="contact-title" className={s.contactTitle}>Hiring a marketing intern? Let’s talk.</h2>
+            <ul className={s.contactLinks}>
+              {contactLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    className={s.grid}
+                    href={link.href}
+                    {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                  >
+                    <span className={s.contactLabel}>{link.label}</span>
+                    <span className={s.contactValue}>{link.value}</span>
+                    <span className={s.contactArrow} aria-hidden="true">
+                      {link.external ? '↗' : '→'}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Closing note: its own band, separate from contact. */}
+        <section className={s.closing} aria-label="Closing quote">
+          <div className={s.wrap}>
+            <figure>
+              <blockquote>
+                <p>
+                  <span aria-hidden="true">“</span>The greatest danger in times of turbulence is not the turbulence itself,
+                  but to act with yesterday’s logic.<span aria-hidden="true">”</span>
+                </p>
+              </blockquote>
+              <figcaption>Peter Drucker</figcaption>
+            </figure>
+            <p className={s.credit}>Website by Simran Ahuja and Ayush Basu</p>
+          </div>
+        </section>
+      </footer>
+    </>
+  );
+}

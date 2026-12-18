@@ -1,0 +1,1198 @@
+/* All sizes come from the tokens in globals.css: --step-* (type), --space-* (spacing), --gap (grid). */
+
+/* ---------- Layout ---------- */
+
+/* Margins, not padding, so section rules line up with the text edges. */
+.wrap {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max-w) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* The one grid. Sections split it 5 / 7: label column (1–5), content column (6–12). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--space-l);
+}
+.side {
+  grid-column: 1 / 6;
+}
+.main {
+  grid-column: 6 / -1;
+}
+
+.section {
+  padding-block: var(--space-xl) var(--space-2xl);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 860px) {
+  .side,
+  .main {
+    grid-column: 1 / -1;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- Shared type ---------- */
+
+/* The only small uppercase style on the page: labels and button. */
+.kicker,
+.orgLabel,
+.nav a,
+.topline,
+.cta,
+.facts dt,
+.skillNum {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.kicker {
+  margin: 0 0 var(--space-l);
+  color: var(--accent);
+}
+
+/* Company name inside a grouped section: quieter than the section kicker above it. */
+.orgLabel {
+  margin: 0 0 var(--space-m);
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-5);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.titleWide {
+  max-width: 20ch;
+  margin-bottom: var(--space-xl);
+}
+
+.storyTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-6);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.dateline {
+  margin: var(--space-s) 0 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.prose p,
+.columns p {
+  margin: 0 0 var(--space-s);
+  text-wrap: pretty;
+}
+.prose {
+  max-width: var(--measure);
+}
+.prose > :last-child,
+.columns > :last-child {
+  margin-bottom: 0;
+}
+
+.columns {
+  /* Two columns only when each can hold a comfortable ~55ch line; otherwise one. */
+  columns: 2 24rem;
+  column-gap: var(--gap);
+  column-rule: 1px solid var(--rule-soft);
+}
+
+/* Three-line drop cap. initial-letter sizes it to the lines exactly where supported. */
+.dropcap {
+  float: left;
+  margin: 0.05em 0.1em 0 0;
+  font-family: var(--font-display);
+  font-size: 4.25em;
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  padding-top: var(--space-m);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs) var(--space-l);
+  margin: 0;
+  padding: var(--space-xs) 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
+  transition: color 0.2s, background-size 0.35s var(--ease);
+}
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+@media (max-width: 560px) {
+  .nav ul {
+    gap: var(--space-2xs) var(--space-m);
+  }
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.toplineCenter {
+  color: var(--ink);
+}
+
+.name {
+  margin: 0;
+  padding-block: var(--space-s) var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-display);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+
+@media (max-width: 760px) {
+  .topline span:not(.toplineCenter) {
+    display: none;
+  }
+  .topline {
+    justify-content: center;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  align-items: start; /* photo top lines up with the headline instead of floating a few px off it */
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.heroText {
+  grid-column: 1 / 7;
+}
+/* 5 of 12 columns with an empty column as gutter: portrait reads as a companion to the headline, not a billboard. */
+/* Double corner brackets (top left, bottom right). Outer: thick plaid blue, the site's structure color.
+   Inner: thinner brick red, the accent, used sparingly and closest to her face so it leads the eye in. */
+.photoFigure {
+  --mark: 3.5rem; /* side arms */
+  --mark-long: calc(var(--mark) * 3); /* horizontal arms, 3x the sides */
+  --w-out: 6px;
+  --w-in: 3px;
+  --off: calc(var(--w-out) + 5px); /* inner bracket sits one gap inside the outer */
+  --mark-in: calc(var(--mark) - var(--off));
+  --mark-long-in: calc(var(--mark-long) - var(--off));
+  --blue: linear-gradient(var(--second), var(--second));
+  --red: linear-gradient(var(--accent), var(--accent));
+  grid-column: 8 / -1;
+  align-self: stretch; /* runs the full height of the text column */
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.6rem; /* room for both brackets plus air before the photo; outer bracket sits on the column edge */
+  background:
+    var(--blue) left top / var(--mark-long) var(--w-out),
+    var(--blue) left top / var(--w-out) var(--mark),
+    var(--red) left var(--off) top var(--off) / var(--mark-long-in) var(--w-in),
+    var(--red) left var(--off) top var(--off) / var(--w-in) var(--mark-in),
+    var(--blue) right bottom / var(--mark-long) var(--w-out),
+    var(--blue) right bottom / var(--w-out) var(--mark),
+    var(--red) right var(--off) bottom var(--off) / var(--mark-long-in) var(--w-in),
+    var(--red) right var(--off) bottom var(--off) / var(--w-in) var(--mark-in);
+  background-repeat: no-repeat;
+}
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 28rem;
+  background: var(--bg-alt);
+}
+.photo img {
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center; /* pre-cropped 4:5 with eyes on the upper third */
+}
+
+/* Skills grid sits on the candid photo under a navy wash: heaviest behind the title, lighter over the list so she reads through. */
+.skillsPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: stretch; /* side and list columns share one top and one bottom line */
+  padding: var(--space-2xl) var(--space-xl); /* height comes from content, equal air above and below */
+  border-radius: 0; /* square corners: matches the newspaper serif and the square-cut hero photo */
+  color: var(--dark-text);
+  background: var(--dark);
+}
+.skillsPanel img {
+  z-index: -2;
+  object-fit: cover;
+}
+.skillsPanel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to right,
+    rgba(31, 42, 51, 0.8) 0%,
+    rgba(31, 42, 51, 0.68) 36%,
+    rgba(31, 42, 51, 0.55) 100%
+  );
+}
+.skillsPanel .skillNum {
+  color: var(--dark-soft);
+}
+/* lighter wash lets the laptop through, so text gets cream + a soft shadow to stay readable over the keys */
+.skillsPanel .growth,
+.skillsPanel .title,
+.skillsPanel .skillText {
+  text-shadow: 0 1px 12px rgba(31, 42, 51, 0.7);
+}
+.skillsPanel .growth {
+  color: #c9dbe8; /* pale plaid blue: sets the intro apart from the cream title, still clear over the laptop */
+}
+.skillsPanel .title {
+  padding-top: var(--space-s); /* cap height lines up with the first skill, not the rule above it */
+  font-size: var(--step-4);
+}
+.skillsPanel .skillText {
+  font-size: var(--step-1); /* a step under the title so the list reads as items, not six more headlines */
+}
+.skillsPanel .main {
+  display: flex;
+  flex-direction: column;
+}
+.skillsPanel .skills {
+  flex: 1;
+  grid-auto-rows: 1fr; /* rows share the height evenly, so the closing rule lands level with the end of the intro */
+  row-gap: 0;
+  border-bottom: 1px solid rgba(243, 240, 234, 0.22); /* closes the list so the last row isn't floating */
+}
+.skillsPanel .skills li {
+  padding-block: var(--space-s) var(--space-m); /* even rhythm: every row is rule, text, same air */
+  border-top-color: rgba(243, 240, 234, 0.22);
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+}
+/* photo is brighter now, so hover darkens the row behind the text and thickens the rule, or the pink is lost on the cream sweater */
+.skillsPanel .skills li {
+  transition: background-size 0.45s var(--ease), background-color 0.3s var(--ease);
+}
+.skillsPanel .skills li:hover {
+  background-color: rgba(31, 42, 51, 0.6);
+  background-size: 100% 3px;
+}
+.skillsPanel .skills li:hover .skillText {
+  color: var(--accent-soft);
+}
+@media (max-width: 860px) {
+  .skillsPanel {
+    padding: var(--space-xl) var(--space-m);
+  }
+  .skillsPanel::before {
+    background: rgba(31, 42, 51, 0.72); /* lighter like desktop so the hands show; text shadows carry legibility */
+  }
+  .skillsPanel img {
+    object-position: 62% center; /* tall narrow panel: keep the pen hand in view, not the blank wall */
+  }
+  .skillsPanel .skills {
+    grid-auto-rows: auto; /* one column: equal rows left big gaps under one-line skills */
+  }
+  .skillsPanel .skills li {
+    padding-block: var(--space-s);
+  }
+}
+
+.headline {
+  margin: 0 0 var(--space-l);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.byline {
+  margin: 0 0 var(--space-l);
+  padding: var(--space-s) 0;
+  list-style: none;
+  border-block: 1px solid var(--rule-soft);
+  font-style: italic;
+  color: var(--second); /* plaid-shirt blue */
+}
+.byline li {
+  text-wrap: balance;
+}
+.byline li + li {
+  margin-top: var(--space-s); /* a blank line between each line, so role, school and city read as separate topics */
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.cta:hover {
+  background: var(--accent);
+}
+.cta span {
+  transition: transform 0.25s var(--ease);
+}
+.cta:hover span {
+  transform: translateX(3px);
+}
+
+.photoEmpty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: linear-gradient(160deg, #c4c4c0 0%, #a9a9a5 100%);
+}
+.photoEmpty span {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  color: var(--surface);
+}
+
+@media (max-width: 860px) {
+  .heroText,
+  .photoFigure {
+    grid-column: 1 / -1;
+  }
+  .photoFigure {
+    width: min(100%, 22rem);
+  }
+  .photo {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ---------- Bio facts ---------- */
+
+.facts {
+  display: grid;
+  gap: var(--space-m);
+  margin: var(--space-l) 0 0;
+  max-width: 24rem;
+}
+.facts > div {
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--second);
+}
+.facts dt {
+  margin-bottom: var(--space-2xs);
+  color: var(--accent);
+}
+.facts dd {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.facts .factMain {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: normal;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    max-width: none;
+  }
+}
+
+/* ---------- Skills ---------- */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: baseline;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule-soft);
+}
+.skillNum {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--second);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.skillText {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--lh-snug);
+}
+
+.tools {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule);
+}
+.toolsLabel {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-soft); /* red is reserved for labels that match the nav */
+}
+.growth {
+  margin: var(--space-m) 0 0;
+  max-width: 34ch;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* Tools: logo-only tiles, five across, two down. */
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.toolGrid li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: var(--space-s);
+  border: 1px solid var(--rule-soft);
+  border-radius: 0;
+  background: var(--surface);
+  transition: border-color 0.25s, transform 0.35s var(--ease);
+}
+.toolGrid li:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.toolGrid img {
+  width: 100%;
+  height: 100%;
+  max-height: 4rem; /* wide wordmarks hit the width first; square marks get the extra height */
+  object-fit: contain;
+}
+.toolName {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--step-0);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+  .toolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Work stories ---------- */
+
+.earlier {
+  margin: var(--space-m) 0 0;
+  max-width: 28ch;
+  padding-left: var(--space-s);
+  border-left: 2px solid var(--second);
+  color: var(--ink-soft);
+}
+
+/* Pull quote with a hanging opening mark so the text edge stays straight. */
+.pull {
+  margin: var(--space-l) 0 0;
+  padding-top: var(--space-m);
+  border-top: 3px double var(--rule);
+}
+.pull p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.25;
+  text-indent: -0.42em;
+  text-wrap: balance;
+}
+.pull p::before {
+  content: '“';
+  color: var(--accent);
+}
+.pull p::after {
+  content: '”';
+  color: var(--accent);
+}
+
+/* Second story in the Experience section: a soft rule instead of a new section. */
+.storyNext {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--rule-soft);
+}
+
+/* Posts run full width under the story: three across on desktop, stacked on phones.
+   Flex so a lone phone on a tablet row centers instead of hugging the left. */
+.works {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--gap);
+  margin-top: var(--space-xl);
+}
+/* Phone case in the footer navy: rounded body, even bezel, a taller top bezel holding the camera pill.
+   Capped width so a lone post on tablet doesn't turn into a tablet itself. */
+.phone {
+  --bezel: 0.625rem;
+  --case-r: 2.5rem;
+  position: relative;
+  flex: 1 1 17rem;
+  max-width: 23rem;
+  padding: 1.75rem var(--bezel) 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--case-r);
+  background: var(--dark);
+  box-shadow: inset 0 0 0 2px rgba(169, 193, 211, 0.18); /* faint plaid-blue rim, like a case edge */
+  transition: transform 0.35s var(--ease);
+}
+/* Camera pill with a lens dot, both decorative. */
+.phone::before,
+.phone::after {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  border-radius: 999px;
+}
+.phone::before {
+  width: 4.5rem;
+  height: 0.7rem;
+  transform: translateX(-50%);
+  background: #11181e;
+}
+.phone::after {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.15rem;
+  transform: translateX(1.4rem);
+  background: var(--second);
+}
+.phone:hover,
+.phone:focus-within {
+  transform: translateY(-2px);
+}
+.screen {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: calc(var(--case-r) - var(--bezel) - 0.25rem);
+  background: var(--surface);
+}
+/* Instagram's embed is a 4:5 image plus a fixed header/footer, so height tracks the screen width. */
+.instaEmbed {
+  display: block;
+  width: 100%;
+  height: calc(125cqi + 11rem);
+  border: 0;
+}
+.phoneLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.stats {
+  margin: var(--space-xl) 0 0;
+  row-gap: 0;
+}
+.stats > div {
+  grid-column: span 3; /* four across on desktop, two by two on tablet, stacked on phones */
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+.stats dt {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--second);
+  font-variant-numeric: lining-nums;
+}
+.stats dd {
+  margin: var(--space-xs) 0 0;
+  max-width: 26ch;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .stats > div {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 560px) {
+  .stats > div {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Writing ---------- */
+
+/* 2 by 2 on desktop, one column on mobile. Cards use the ruled-top language of the jobs and stats. */
+.writing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.piece {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  height: 100%;
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.piece:hover,
+.piece:focus-visible {
+  background-size: 100% 2px;
+}
+.pieceLabel,
+.pieceDate {
+  font-size: var(--step--1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pieceTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  transition: color 0.3s var(--ease);
+}
+.piece:hover .pieceTitle,
+.piece:focus-visible .pieceTitle {
+  color: var(--accent);
+}
+.pieceContext {
+  font-style: italic;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.pieceTakeaway {
+  padding-left: var(--space-s);
+  border-left: 2px solid var(--second);
+  text-wrap: pretty;
+}
+.pieceDate {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto; /* dates line up along the bottom of each row */
+  padding-top: var(--space-xs);
+  color: var(--ink-soft);
+}
+.pieceDate span {
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+.piece:hover .pieceDate span {
+  transform: translateX(3px);
+}
+
+/* Beacon pieces: the article photo sits behind the card under a dark wash so the text stays readable. */
+.pieceOnPhoto {
+  justify-content: flex-end;
+  min-height: 28rem;
+  padding: var(--space-l) var(--space-m) var(--space-m);
+  border-top: 0;
+  border-radius: 0;
+  color: var(--dark-text);
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) 0 0 / 0 3px no-repeat,
+    linear-gradient(to top, rgba(18, 24, 30, 0.94) 0%, rgba(18, 24, 30, 0.82) 50%, rgba(18, 24, 30, 0.45) 100%),
+    var(--photo) center / cover;
+}
+.pieceOnPhoto:hover,
+.pieceOnPhoto:focus-visible {
+  background-size: 100% 3px, auto, cover;
+}
+.pieceOnPhoto .pieceLabel,
+.pieceOnPhoto .pieceDate span,
+.pieceOnPhoto:hover .pieceTitle,
+.pieceOnPhoto:focus-visible .pieceTitle {
+  color: var(--accent-soft);
+}
+.pieceOnPhoto .pieceContext,
+.pieceOnPhoto .pieceDate {
+  color: var(--dark-soft);
+}
+.pieceOnPhoto .pieceDate {
+  margin-top: 0;
+}
+.pieceOnPhoto .pieceTakeaway {
+  border-color: var(--dark-soft);
+}
+
+/* Featured piece: full row, bigger title. */
+.featured {
+  grid-column: 1 / -1;
+}
+.featured .piece {
+  min-height: clamp(26rem, 20rem + 18vw, 38rem);
+  padding: var(--space-xl) var(--space-l) var(--space-l);
+}
+.featured .piece > * {
+  max-width: 42%;
+}
+/* Photo pinned right so the people stay visible; text sits on a navy panel that fades into it. */
+.featured .pieceOnPhoto {
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) 0 0 / 0 3px no-repeat,
+    linear-gradient(to right, var(--dark) 0%, var(--dark) 34%, rgba(31, 42, 51, 0) 58%),
+    var(--photo) right center / auto 100% no-repeat,
+    var(--dark);
+}
+.featured .pieceOnPhoto:hover,
+.featured .pieceOnPhoto:focus-visible {
+  background-size: 100% 3px, auto, auto 100%, auto;
+}
+.featured .pieceTitle {
+  font-size: var(--step-4);
+  line-height: var(--lh-tight);
+}
+@media (max-width: 860px) {
+  .featured .piece > * {
+    max-width: none;
+  }
+  .featured .pieceOnPhoto {
+    background:
+      linear-gradient(var(--accent-soft), var(--accent-soft)) 0 0 / 0 3px no-repeat,
+      linear-gradient(to top, rgba(18, 24, 30, 0.94) 0%, rgba(18, 24, 30, 0.82) 50%, rgba(18, 24, 30, 0.45) 100%),
+      var(--photo) center / cover;
+  }
+}
+
+@media (max-width: 860px) {
+  .writing {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Writing sample page ---------- */
+
+.article {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-xl);
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
+.back:hover {
+  color: var(--accent);
+}
+.articleTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-5);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.articleMeta {
+  margin: var(--space-m) 0 var(--space-l);
+  padding-block: var(--space-s);
+  border-block: 1px solid var(--rule-soft);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.articleMeta p {
+  margin: 0;
+}
+.note {
+  margin: 0 0 var(--space-l);
+  padding-left: var(--space-s);
+  border-left: 2px solid var(--second);
+  font-style: italic;
+}
+.articlePhoto {
+  margin: 0 0 var(--space-l);
+  border-radius: 0;
+  overflow: hidden;
+}
+.cited {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+.cited h2 {
+  margin: 0 0 var(--space-s);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-2);
+}
+.cited p {
+  padding-left: 2em;
+  text-indent: -2em; /* MLA hanging indent */
+  overflow-wrap: anywhere;
+}
+.source {
+  margin: var(--space-l) 0 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.source a {
+  color: var(--accent);
+}
+.articleEnd {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-m);
+  border-top: 3px double var(--rule);
+}
+
+/* ---------- Mockups placeholder ---------- */
+
+.placeholder {
+  margin: 0;
+  padding: var(--space-l);
+  border: 1px dashed var(--rule-soft);
+  background: var(--bg-alt);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: var(--lh-snug);
+  color: var(--ink-soft);
+}
+
+/* ---------- Other experience ---------- */
+
+.other {
+  row-gap: var(--space-xl);
+}
+/* Each job is a full-width row: who/when on the left, takeaway + story on the right. */
+.other > article {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+.jobMeta {
+  grid-column: 1 / 5;
+}
+.jobStory {
+  grid-column: 5 / -1;
+  max-width: 62ch;
+}
+.other p {
+  margin: 0 0 var(--space-s);
+  text-wrap: pretty;
+}
+.jobStory p:not(.lesson) {
+  padding-left: calc(var(--space-s) + 2px); /* same left edge as the pull line's text (its padding + 2px rule) */
+  color: var(--ink-soft);
+}
+.otherOrg {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-4);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  transition: color 0.3s var(--ease);
+}
+.other .otherRole {
+  margin: var(--space-xs) 0 var(--space-m);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.other .lesson {
+  margin: 0 0 var(--space-m);
+  padding-left: var(--space-s);
+  border-left: 2px solid var(--second);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+@media (max-width: 1024px) {
+  .other > article {
+    grid-template-columns: 1fr;
+    max-width: var(--measure);
+  }
+  .jobMeta,
+  .jobStory {
+    grid-column: 1;
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  padding-block: var(--space-2xl);
+  background: var(--dark);
+  color: var(--dark-text);
+}
+.contactTitle {
+  margin: 0 0 var(--space-xl);
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-6);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Closing quote: centered on its own plaid-blue band so it reads apart from the navy contact section. */
+.closing {
+  padding-block: var(--space-2xl) var(--space-l);
+  background: var(--second);
+  color: var(--dark-text);
+  text-align: center;
+}
+.closing figure,
+.closing blockquote {
+  margin: 0;
+}
+.closing blockquote p {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-size: var(--step-3);
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.closing blockquote span {
+  color: var(--highlight);
+}
+.closing figcaption {
+  margin-top: var(--space-m);
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.credit {
+  margin: var(--space-2xl) 0 0;
+  font-style: italic;
+}
+
+/* Rows sit on the page grid: label in the label column, value in the content column. */
+.contactLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(217, 217, 214, 0.25);
+}
+.contactLinks li {
+  border-bottom: 1px solid rgba(217, 217, 214, 0.25);
+}
+.contactLinks a {
+  align-items: baseline;
+  row-gap: var(--space-2xs);
+  /* Negative margin + equal padding: the hover fill bleeds past the text, columns stay on the page grid. */
+  margin-inline: calc(-1 * var(--space-s));
+  padding: var(--space-m) var(--space-s);
+  text-decoration: none;
+  transition: color 0.25s, background-color 0.35s var(--ease);
+}
+.contactLabel {
+  grid-column: 1 / 6;
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--dark-soft);
+  transition: color 0.25s;
+}
+.contactValue {
+  grid-column: 6 / 12;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+.contactArrow {
+  grid-column: 12;
+  justify-self: end;
+  font-size: var(--step-2);
+  color: var(--accent-soft);
+  transition: transform 0.3s var(--ease);
+}
+.contactLinks a:hover,
+.contactLinks a:focus-visible {
+  background: var(--accent);
+  color: var(--surface);
+}
+.contactLinks a:hover .contactLabel,
+.contactLinks a:focus-visible .contactLabel,
+.contactLinks a:hover .contactArrow,
+.contactLinks a:focus-visible .contactArrow {
+  color: var(--surface);
+}
+.contactLinks a:hover .contactArrow,
+.contactLinks a:focus-visible .contactArrow {
+  transform: translateX(-0.4rem);
+}
+
+@media (max-width: 860px) {
+  .contactLabel {
+    grid-column: 1 / -1;
+  }
+  .contactValue {
+    grid-column: 1 / 12;
+  }
+}
+
+/* ---------- Logos ---------- */
+
+/* Every logo sits in the same frame, so wide and compact marks carry equal weight and share one left edge. */
+.logo {
+  --logo-h: clamp(2.75rem, 2rem + 2.2vw, 4rem);
+  display: block;
+  width: calc(var(--logo-h) * 2.25);
+  height: var(--logo-h);
+  max-width: 100%;
+  margin-bottom: var(--space-m);
+  object-fit: contain;
+  object-position: left center;
+  transition: transform 0.5s var(--ease);
+}
+.story:hover .logo,
+.story:focus-within .logo,
+.job:hover .logo,
+.job:focus-within .logo {
+  transform: translateY(-2px);
+}
+
+/* ---------- Hover states: the accent, on interaction only ---------- */
+
+
+.facts > div {
+  transition: background-color 0.35s var(--ease);
+}
+.facts > div:hover {
+  background: var(--accent-tint);
+}
+
+/* Skills: the rule above each item fills with the accent, left to right. */
+.skills li {
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.skills li:hover {
+  background-size: 100% 2px;
+}
+.skillText {
+  transition: color 0.3s var(--ease);
+}
+.skills li:hover .skillText {
+  color: var(--accent);
+}
+
+.stats > div {
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.stats > div:hover {
+  background-size: 100% 2px;
+}
+
+.job {
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.job:hover {
+  background-size: 100% 2px;
+}
+.job:hover .otherOrg {
+  color: var(--accent);
+}
+
+.photoEmpty {
+  transition: background 0.5s var(--ease);
+}
+.photo:hover .photoEmpty {
+  background: linear-gradient(160deg, var(--accent-soft) 0%, var(--accent) 100%);
+}
+.articleEnd .back {
+  margin-bottom: 0;
+}
