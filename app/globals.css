@@ -1,12 +1,13 @@
 :root {
   /* Broadsheet palette: aged newsprint, espresso-brown ink, press red as the key colour, a touch of blue.
      Contrast on --bg, also checked with the grain darkening the paper ~4%:
-     --ink 13.9:1, --ink-soft 8.3:1, --accent 6.2:1, --blue 6.7:1. All AA for body text. */
+     --ink 13.9:1, --accent 6.2:1, --blue 6.7:1. All AA for body text. */
   --bg: #f2ebdb; /* newsprint */
   --bg-alt: #e8dfca; /* a shade older: boxes and placeholders */
   --surface: #f7f2e6; /* clippings laid on the page */
   --ink: #2a1c13; /* espresso brown, darkest ink */
-  --ink-soft: #5b3d28; /* walnut brown for secondary text */
+  /* One brown for all text: secondary text is set apart by italics and size, not a second shade. */
+  --ink-soft: var(--ink);
   --brown: #6b4a32;
   --tan: #dcc59c;
   --rule: rgba(42, 28, 19, 0.85);

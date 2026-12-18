@@ -415,10 +415,8 @@
 .skillsPlate .title {
   font-size: var(--step-4);
 }
-/* Wide screens: the plate takes the banner's own proportions (about 2.2 : 1) at 64% of its size,
-   leaving an even frame of photo around it. The heading is centred over the paragraph,
-   set in two newspaper columns so each line stays a comfortable ~40 characters.
-   Below 1200px the columns would get too narrow, so the plate keeps its single-column layout. */
+/* Wide screens: the banner keeps the photo's own proportions (about 2.2 : 1) and the plate sits
+   centred in it, wide enough that the paragraph reads as one block at a comfortable ~60 characters a line. */
 @media (min-width: 1200px) {
   .skillsFeature {
     aspect-ratio: 11 / 5;
@@ -426,24 +424,11 @@
     padding: 0;
   }
   .skillsPlate {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 64%;
-    aspect-ratio: 11 / 5; /* same shape as the banner; grows taller only if the text needs it */
-    padding: var(--space-m) var(--space-xl);
-  }
-  .skillsPlate .title {
-    text-align: center;
+    width: 54%;
+    padding: var(--space-l) var(--space-xl);
   }
   .skillsPlate .growth {
     max-width: none;
-    margin-top: var(--space-m);
-    padding-top: var(--space-m);
-    border-top: 1px solid var(--rule-soft);
-    columns: 2;
-    column-gap: var(--space-xl);
-    text-wrap: pretty; /* ragged right: justified lines this short open gaps between words */
   }
 }
 .growth {
