@@ -20,6 +20,8 @@
   --highlight: #e3c9a8;
 
   --font-display: var(--font-silvex), Georgia, 'Times New Roman', serif;
+  /* Main headings: hero name and section titles. Cormorant runs small and light, so headings set 500 to 600. */
+  --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: Georgia, 'Times New Roman', serif;
 
   /* Fluid type scale, 360px → 1440px viewport. ~1.2 ratio on phones, ~1.333 on desktop.

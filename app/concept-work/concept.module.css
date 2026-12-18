@@ -1,0 +1,434 @@
+/* Concept work: homepage card, slide stack, and case study pages.
+   Same tokens as page.module.css: --step-* (type), --space-* (spacing), palette from globals.css. */
+
+/* ---------- Placeholders ---------- */
+
+/* Copy still to be written: dashed brick-red frame so it can't be missed. */
+.myCopy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-xs);
+  margin: 0;
+  padding: var(--space-s) var(--space-m);
+  border: 2px dashed var(--accent);
+  background: var(--accent-tint);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-style: normal;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+.myCopyTag {
+  padding: 0.15em 0.5em;
+  background: var(--accent);
+  color: var(--surface); /* 5.9:1 */
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* Slide not added yet: grey sheet with its file name. */
+.slideEmpty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed rgba(28, 28, 27, 0.35);
+  background: #d6d4cf;
+  color: var(--ink); /* 11:1 */
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Homepage card ---------- */
+
+.card {
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+.cardLabel {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cardTitle {
+  transition: color 0.3s var(--ease);
+}
+.card:hover .cardTitle,
+.card:focus-visible .cardTitle {
+  color: var(--accent);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.2em 0.7em;
+  border: 1px solid var(--second);
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--second); /* 4.6:1 */
+}
+.cardArrow {
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+.card:hover .cardArrow,
+.card:focus-visible .cardArrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Slide stack ---------- */
+
+/* A pile of slides dropped on a table. Tilts and offsets are fixed, so it looks the same every visit.
+   The box is taller than one slide so the tilted corners never clip. */
+.stack {
+  position: relative;
+  aspect-ratio: 5 / 3;
+}
+.sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--rule-soft);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(28, 28, 27, 0.12),
+    0 10px 24px -8px rgba(28, 28, 27, 0.3);
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.5s var(--ease);
+}
+.sheet img,
+.sheet .slideEmpty {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* Bottom of the pile to top. */
+.s4 {
+  --x: -3%;
+  --y: 4%;
+  --r: -6deg;
+}
+.s3 {
+  --x: 3.5%;
+  --y: -3%;
+  --r: 4deg;
+}
+.s2 {
+  --x: -1.5%;
+  --y: -4.5%;
+  --r: -2deg;
+}
+.s1 {
+  --x: 0.5%;
+  --y: 0%;
+  --r: 0.5deg;
+}
+
+/* Fan out a little more on hover or keyboard focus. Off for reduced motion: the pile just stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .s4,
+  .card:focus-visible .s4 {
+    --x: -8%;
+    --y: 7%;
+    --r: -10deg;
+  }
+  .card:hover .s3,
+  .card:focus-visible .s3 {
+    --x: 8%;
+    --y: -5%;
+    --r: 7deg;
+  }
+  .card:hover .s2,
+  .card:focus-visible .s2 {
+    --x: -4%;
+    --y: -9%;
+    --r: -4deg;
+  }
+  .card:hover .s1,
+  .card:focus-visible .s1 {
+    --y: -2%;
+    --r: -0.5deg;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Text first, then the pile, full width. */
+  .stack {
+    width: min(100%, 34rem);
+  }
+  .sheet {
+    width: 84%;
+  }
+}
+
+/* ---------- Case study page ---------- */
+
+/* Wider than a writing page so stats and slides have room; text blocks keep the reading measure. */
+.case {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.caseTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--step-5);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.subtitle {
+  margin: var(--space-s) 0 0;
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.headerEnd {
+  max-width: var(--measure);
+  margin: var(--space-m) 0 0;
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule-soft);
+}
+.disclaimer {
+  font-style: italic;
+}
+
+.block {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--rule);
+}
+.h2 {
+  margin: 0 0 var(--space-m);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--step-4);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.h3 {
+  margin: 0 0 var(--space-s);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--step-3);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+.text {
+  max-width: var(--measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+.label {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--step--1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Stats: the Closing the Divide callouts at the same size, two by two so "25 to 44" stays on one line. */
+.statsLabel {
+  margin: var(--space-l) 0 0;
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.statsLabel + .stats {
+  margin-top: var(--space-s);
+}
+/* :nth-child(n) lifts specificity over the homepage's four-across rule, whichever stylesheet loads last. */
+.stats > div:nth-child(n) {
+  grid-column: span 6;
+}
+.stats dt {
+  white-space: nowrap;
+}
+.stats dd {
+  max-width: 34ch;
+}
+@media (max-width: 560px) {
+  .stats > div:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}
+.sources {
+  margin: var(--space-xs) 0 0;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule-soft);
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Two side-by-side cards, ruled top like the jobs and writing cards. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.compare > article {
+  padding: var(--space-m);
+  border-top: 2px solid var(--second);
+  background: var(--surface);
+}
+
+/* Channel blocks: three across, stacked on phones. */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l) var(--gap);
+}
+.channels > article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.channels .h3 {
+  margin: 0;
+}
+
+.slide {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--rule-soft);
+  box-shadow: 0 6px 18px -10px rgba(28, 28, 27, 0.35);
+}
+
+/* Measuring: slide and copy side by side. */
+.measure {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-l) var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .compare,
+  .channels,
+  .measure {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Full deck gallery ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.thumb .slide,
+.thumb .slideEmpty {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thumb:hover .slide,
+  .thumb:hover .slideEmpty {
+    transform: translateY(-2px);
+  }
+}
+.thumb:hover .slide,
+.thumb:focus-visible .slide {
+  box-shadow: 0 10px 24px -10px rgba(28, 28, 27, 0.45);
+}
+.thumbNum {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Native popover: Esc and a click outside close it, focus returns to the thumbnail. No script. */
+.lightbox {
+  width: min(92vw, 80rem);
+  max-height: 92vh;
+  padding: var(--space-s);
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.lightbox::backdrop {
+  background: rgba(31, 42, 51, 0.85);
+}
+.lightbox .slide {
+  width: 100%;
+  max-height: calc(92vh - 5rem);
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+}
+.close {
+  display: block;
+  margin: var(--space-s) 0 0 auto;
+  padding: var(--space-xs) var(--space-m);
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-size: var(--step--1);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.close:hover {
+  background: var(--accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

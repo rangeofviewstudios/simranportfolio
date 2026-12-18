@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { silvex } from '@/app/fonts/fonts';
+import { cormorant, silvex } from '@/app/fonts/fonts';
 import { site, skills } from '@/data/content';
 
 
@@ -35,7 +35,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={silvex.variable}>
+    <html lang="en" className={`${silvex.variable} ${cormorant.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}

@@ -15,7 +15,13 @@ import {
   skills,
   tools,
 } from '@/data/content';
+import { madeTogether, slides } from '@/data/conceptWork';
+import { CopyText, SlideImage } from './concept-work/slides';
+import c from './concept-work/concept.module.css';
 import s from './page.module.css';
+
+// The deck as a pile on the card: slide-01 on top, then 02 to 04 underneath.
+const stackSlides = slides.slice(0, 4).reverse();
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return <p className={s.kicker}>{children}</p>;
@@ -273,15 +279,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Concept work: placeholder until the work is ready */}
+        {/* Concept work: each card opens its case study at /concept-work/<slug> */}
         <section id="spec-work" className={`${s.wrap} ${s.section}`} aria-labelledby="spec-work-title">
           <Kicker>Concept Work</Kicker>
-          <div className={s.grid}>
-            <h2 id="spec-work-title" className={`${s.side} ${s.title}`}>
-              Work in progress
-            </h2>
-            <p className={`${s.main} ${s.placeholder}`}>New work is in progress. Check back soon.</p>
-          </div>
+          {/* One link for the whole card, so clicking anywhere on the stack opens the case study. */}
+          <Link
+            className={`${s.grid} ${c.card}`}
+            href={madeTogether.href}
+            aria-labelledby="spec-work-title spec-work-label"
+          >
+            <div className={`${s.side} ${c.cardText}`}>
+              <p id="spec-work-label" className={c.cardLabel}>
+                {madeTogether.label}
+              </p>
+              <h2 id="spec-work-title" className={`${s.title} ${c.cardTitle}`}>
+                {madeTogether.title}
+              </h2>
+              <ul className={c.tags} aria-label="Tags">
+                {madeTogether.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+              <CopyText copy={madeTogether.summary} />
+              <span className={c.cardArrow} aria-hidden="true">
+                →
+              </span>
+            </div>
+            <div className={`${s.main} ${c.stack}`}>
+              {/* Bottom of the pile first, slide-01 last so it sits on top. */}
+              {stackSlides.map((sl, i) => (
+                <div key={sl.file} className={`${c.sheet} ${c[`s${stackSlides.length - i}`]}`}>
+                  <SlideImage file={sl.file} alt={sl.alt} sizes="(max-width: 860px) 90vw, 45vw" />
+                </div>
+              ))}
+            </div>
+          </Link>
         </section>
 
         {/* Writing samples: each card opens its own page at /writing/<slug> */}

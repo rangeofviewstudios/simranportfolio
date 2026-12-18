@@ -80,11 +80,12 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--step-5);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  /* Cormorant sets wider than the old face: 0.92 keeps each title on the same number of lines. */
+  font-size: calc(var(--step-5) * 0.92);
   line-height: var(--lh-tight);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .titleWide {
@@ -94,9 +95,10 @@
 
 .storyTitle {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--step-6);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  /* Scaled so "Global CMO" still fits the side column on one line. */
+  font-size: calc(var(--step-6) * 0.85);
   line-height: 0.98;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -187,8 +189,8 @@
 .name {
   margin: 0;
   padding-block: var(--space-s) var(--space-xs);
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: var(--step-display);
   line-height: 0.92;
   letter-spacing: -0.025em;
@@ -1015,8 +1017,8 @@
 .contactTitle {
   margin: 0 0 var(--space-xl);
   max-width: 14ch;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: var(--step-6);
   line-height: var(--lh-tight);
   letter-spacing: -0.02em;
