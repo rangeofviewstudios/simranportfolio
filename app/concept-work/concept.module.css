@@ -271,6 +271,13 @@
 .stats > div:nth-child(n) {
   grid-column: span 6;
 }
+/* Two by two: column rule only between the pair, hairline between the rows. */
+.stats > div:nth-child(odd)::before {
+  display: none;
+}
+.stats > div:nth-child(n + 3) {
+  border-top: 1px solid var(--rule-soft);
+}
 .stats dt {
   white-space: nowrap;
 }
@@ -291,16 +298,28 @@
   color: var(--ink-soft);
 }
 
-/* Two side-by-side cards, ruled top like the jobs and writing cards. */
+/* Two side-by-side columns under a rule, with a column rule between them. */
 .compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
+  gap: var(--space-l) var(--gap);
 }
 .compare > article {
-  padding: var(--space-m);
-  border-top: 2px solid var(--second);
-  background: var(--surface);
+  position: relative;
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--ink);
+}
+.compare > article + article::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--space-s) 0;
+  left: calc(var(--gap) / -2);
+  border-left: 1px solid var(--rule-soft);
+}
+@media (max-width: 860px) {
+  .compare > article + article::before {
+    display: none;
+  }
 }
 
 /* Channel blocks: three across, stacked on phones. */

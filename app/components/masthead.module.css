@@ -1,0 +1,175 @@
+/* Broadsheet masthead: nameplate, dateline strip between rules, section index. Shared by every page. */
+
+.masthead {
+  --np: 1; /* nameplate scale: full on the front page, smaller inside */
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max-w) - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-top: var(--space-m);
+}
+.inner {
+  --np: 0.42;
+  padding-top: var(--space-s);
+}
+
+/* ---------- Nameplate ---------- */
+
+.nameplate {
+  margin: 0;
+  padding-block: var(--space-2xs) var(--space-s);
+  text-align: center;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.nameplate a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nameplate a:hover {
+  color: var(--accent);
+}
+
+/* A: the name in the headline serif. */
+.roman {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: calc(var(--step-display) * var(--np));
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+/* Inner pages: smaller, but never under ~28px, since it doubles as the link home. */
+.inner .roman {
+  font-size: max(1.75rem, calc(var(--step-display) * var(--np)));
+}
+.inner .blackletter {
+  font-size: max(1.75rem, calc(var(--step-display) * var(--np) * 0.8));
+}
+/* B: blackletter, the classic city-paper nameplate. */
+.blackletter {
+  font-family: var(--font-blackletter);
+  font-weight: 400;
+  font-size: calc(var(--step-display) * var(--np) * 0.8);
+  line-height: 1;
+  letter-spacing: 0;
+}
+/* C: spaced capitals between rules. */
+.caps {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  /* Sized so the whole title holds one line from phone to desktop. */
+  font-size: clamp(1.35rem, 0.2rem + 5.2vw, 5.1rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+.inner .caps {
+  font-size: max(1.35rem, calc(clamp(1.35rem, 0.2rem + 5.2vw, 5.1rem) * 0.55));
+}
+
+/* ---------- Dateline strip ---------- */
+
+/* Thick-and-thin rule above, hairline below: the line every paper runs under its nameplate. */
+.dateline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-s);
+  padding-block: var(--space-xs);
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--step--1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+.ear {
+  color: var(--ink-soft);
+}
+.ear:last-child {
+  text-align: right;
+}
+.datelineCenter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-s);
+  color: var(--ink);
+  text-align: center;
+}
+/* Rule between the volume line and the date; the date box keeps its width while it fills in. */
+.date {
+  min-width: 16em;
+  padding-left: var(--space-s);
+  border-left: 1px solid var(--rule-soft);
+}
+.date:empty {
+  visibility: hidden;
+}
+
+/* ---------- Section index ---------- */
+
+.index ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+.index li {
+  padding: var(--space-xs) var(--space-m);
+}
+.index li + li {
+  border-left: 1px solid var(--rule-soft);
+}
+.index a {
+  font-size: var(--step--1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
+  transition: color 0.2s, background-size 0.35s var(--ease);
+}
+.index a:hover,
+.index a:focus-visible {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+@media (max-width: 760px) {
+  .dateline {
+    grid-template-columns: 1fr;
+  }
+  .ear {
+    display: none;
+  }
+  .date {
+    min-width: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  /* Two by two on phones, with rules between, like a printed contents box. */
+  .index ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .index li {
+    padding: var(--space-xs) var(--space-s);
+    text-align: center;
+  }
+  .index li + li {
+    border-left: 0;
+  }
+  .index li:nth-child(even) {
+    border-left: 1px solid var(--rule-soft);
+  }
+  .index li:nth-child(n + 3) {
+    border-top: 1px solid var(--rule-soft);
+  }
+}

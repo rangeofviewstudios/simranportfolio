@@ -16,6 +16,7 @@ import {
   tools,
 } from '@/data/content';
 import { madeTogether, slides } from '@/data/conceptWork';
+import Masthead from './components/Masthead';
 import { CopyText, SlideImage } from './concept-work/slides';
 import c from './concept-work/concept.module.css';
 import s from './page.module.css';
@@ -41,13 +42,6 @@ function Logo({ logo, name }: { logo: { src: string; width: number; height: numb
   return <Image className={s.logo} src={logo.src} width={logo.width} height={logo.height} alt={`${name} logo`} />;
 }
 
-const nav = [
-  { label: 'Experience & Skills', href: '#experience' }, // covers ROV, CTD, skills and people-first, which sit together below
-  { label: 'Concept Work', href: '#spec-work' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'Let’s talk', href: '#contact' },
-];
-
 // Shown first and full width in the Writing grid.
 const featuredPiece = 'arcade-wise-student-spotlight';
 
@@ -64,23 +58,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className={`${s.wrap} ${s.masthead}`}>
-        <div className={s.topline}>
-          <span>{site.role}</span>
-          <span className={s.toplineCenter}>Vol. 01 · {site.location}</span>
-          <span>Content Designer</span>
-        </div>
-        <h1 className={s.name}>{site.name}</h1>
-        <nav className={s.nav} aria-label="Sections">
-          <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <Masthead front />
 
       <main id="main">
         {/* Hero */}
@@ -217,12 +195,16 @@ export default function Home() {
         {/* Skills and tools */}
         <section id="skills" className={`${s.wrap} ${s.section}`} aria-labelledby="skills-title">
           <div className={`${s.grid} ${s.skillsPanel}`}>
-            <Image src={candid.src} alt={candid.alt} fill sizes="(max-width: 1440px) 100vw, 1440px" />
             <div className={s.side}>
               <h2 id="skills-title" className={s.title}>
                 My Areas of Expertise
               </h2>
               <p className={s.growth}>{growth}</p>
+              <figure className={`${s.clipping} ${s.skillsPhoto}`}>
+                <div className={s.clippingImage}>
+                  <Image src={candid.src} alt={candid.alt} fill sizes="(max-width: 860px) 90vw, 36vw" />
+                </div>
+              </figure>
             </div>
             <div className={s.main}>
               <ol className={s.skills}>
@@ -327,11 +309,19 @@ export default function Home() {
               .sort((a, b) => Number(b.slug === featuredPiece) - Number(a.slug === featuredPiece))
               .map((piece) => (
               <li key={piece.slug} className={piece.slug === featuredPiece ? s.featured : undefined}>
-                <Link
-                  className={`${s.piece} ${piece.photo ? s.pieceOnPhoto : ''}`}
-                  href={`/writing/${piece.slug}`}
-                  style={piece.photo ? ({ '--photo': `url(${piece.photo.src})` } as React.CSSProperties) : undefined}
-                >
+                <Link className={s.piece} href={`/writing/${piece.slug}`}>
+                  {piece.photo && (
+                    <span className={`${s.clipping} ${s.pieceClipping}`}>
+                      <Image
+                        className={s.pieceImg}
+                        src={piece.photo.src}
+                        width={piece.photo.width}
+                        height={piece.photo.height}
+                        alt={piece.photo.alt}
+                        sizes="(max-width: 860px) 90vw, 50vw"
+                      />
+                    </span>
+                  )}
                   <span className={s.pieceLabel}>{piece.label}</span>
                   <span className={s.pieceTitle}>{piece.title}</span>
                   <span className={s.pieceContext}>{piece.context}</span>

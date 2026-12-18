@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { site } from '@/data/content';
 import { madeTogether as mt } from '@/data/conceptWork';
 import { allSlides, CopyText, SlideImage, slideAlt } from '../slides';
+import Masthead from '../../components/Masthead';
 import s from '../../page.module.css';
 import c from '../concept.module.css';
 
@@ -20,6 +21,11 @@ export default function MadeTogetherPage() {
   const deck = allSlides();
 
   return (
+    <>
+      <a className={s.skip} href="#main">
+        Skip to content
+      </a>
+      <Masthead />
     <main id="main" className={s.wrap}>
       <article className={c.case}>
         <Link className={s.back} href="/#spec-work">
@@ -164,5 +170,6 @@ export default function MadeTogetherPage() {
         </div>
       </article>
     </main>
+    </>
   );
 }

@@ -1,32 +1,33 @@
 :root {
-  /* Plaid palette: pulled from the shirt in both photos. Light stone ground, no pure white. */
-  --bg: #f3f0ea;
-  --bg-alt: #e8e4dc;
-  --surface: #faf8f4;
-  --ink: #1c1c1b;
-  --ink-soft: #3f5b6f; /* deep plaid blue: no gray text anywhere */
-  --rule: rgba(28, 28, 27, 0.85);
-  --rule-soft: rgba(28, 28, 27, 0.18);
-  --dark: #1f2a33; /* deep navy footer */
-  --dark-text: #f3f0ea;
-  --dark-soft: #a9c1d3; /* light plaid blue on navy */
-  /* Brick red = voice and action: labels, links, hover, drop cap. AA on --bg (5.0:1). */
-  --accent: #a3423a;
-  --accent-soft: #e3a59c; /* lifted for --dark surfaces (7.0:1) */
-  --accent-tint: color-mix(in srgb, var(--accent) 12%, var(--bg));
-  /* Dusty plaid blue = quiet structure: numbers and side bars. Deepened from #5f8196 to pass AA on --bg (4.6:1). */
-  --second: #4a6a7f;
-  /* Cream from the knit and lamp shade, for soft tints. */
-  --highlight: #e3c9a8;
+  /* Broadsheet palette: aged newsprint, warm near-black ink, one muted oxblood accent.
+     Contrast on --bg, also checked with the grain darkening the paper ~4%:
+     --ink 14.4:1, --ink-soft 8.4:1, --accent 7.1:1. All AA for body text, most AAA. */
+  --bg: #f2ebdb; /* newsprint */
+  --bg-alt: #e8dfca; /* a shade older: boxes and placeholders */
+  --surface: #f7f2e6; /* clippings laid on the page */
+  --ink: #1e1b17;
+  --ink-soft: #4a4135; /* sepia ink for secondary text */
+  --rule: rgba(30, 27, 23, 0.85);
+  --rule-soft: rgba(30, 27, 23, 0.28);
+  --dark: #1e1b17; /* reversed-out ink blocks */
+  --dark-text: #f2ebdb;
+  --dark-soft: #d3c7ae;
+  /* Oxblood = voice and action: kickers, links, hover, drop caps. 7.1:1 on --bg. */
+  --accent: #8b2d22;
+  --accent-soft: #e0a497; /* for reversed (ink) surfaces, 7.4:1 */
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  /* Structure: figures and side rules print in ink now, not a second colour. */
+  --second: var(--ink-soft);
+  --highlight: #d8c6a2;
 
   --font-display: var(--font-silvex), Georgia, 'Times New Roman', serif;
-  /* Main headings: hero name and section titles. Cormorant runs small and light, so headings set 500 to 600. */
+  /* Headlines and nameplate. One weight, 600. */
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: Georgia, 'Times New Roman', serif;
 
   /* Fluid type scale, 360px → 1440px viewport. ~1.2 ratio on phones, ~1.333 on desktop.
      Every font-size on the site comes from here. */
-  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* labels 13–14px */
+  --step--1: clamp(0.875rem, 0.85rem + 0.11vw, 0.9375rem); /* labels 14–15px: up from 13 for legibility */
   --step-0: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem); /* body 17–19px */
   --step-1: clamp(1.25rem, 1.17rem + 0.37vw, 1.5rem); /* 20–24px */
   --step-2: clamp(1.5rem, 1.33rem + 0.74vw, 2rem); /* 24–32px */
@@ -34,7 +35,7 @@
   --step-4: clamp(2.25rem, 1.7rem + 2.45vw, 3.9rem); /* 36–62px */
   --step-5: clamp(2.75rem, 1.95rem + 3.6vw, 5.2rem); /* 44–83px */
   --step-6: clamp(3.25rem, 2.15rem + 4.9vw, 6.75rem); /* 52–108px: role and contact titles */
-  --step-display: clamp(3.25rem, 0.6rem + 11.8vw, 11rem); /* masthead name */
+  --step-display: clamp(3.25rem, 0.6rem + 11.8vw, 11rem); /* nameplate */
 
   --lh-tight: 1.04;
   --lh-snug: 1.2;
@@ -76,12 +77,20 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--bg);
+  /* Paper grain: a 160px SVG noise tile (under 1 KB), multiplied faintly into the paper.
+     Kept light enough that every text colour still clears AA on the darkest speck. */
+  background-color: var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, transparent 55%, rgba(120, 92, 50, 0.07) 100%);
+  background-attachment: scroll, fixed;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: var(--lh-body);
   font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+  hanging-punctuation: first;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
@@ -95,10 +104,12 @@ img {
 
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--ink);
   color: var(--bg);
 }
 

@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { cormorant, silvex } from '@/app/fonts/fonts';
+import { blackletter, cormorant, silvex } from '@/app/fonts/fonts';
 import { site, skills } from '@/data/content';
 
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: '#f3f0ea' };
+export const viewport: Viewport = { themeColor: '#f2ebdb' };
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -35,7 +35,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${silvex.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${silvex.variable} ${cormorant.variable} ${blackletter.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}
