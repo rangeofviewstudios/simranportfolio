@@ -417,7 +417,7 @@
 }
 /* Wide screens: the plate takes the banner's own proportions (about 2.2 : 1) at 64% of its size,
    leaving an even frame of photo around it. The heading is centred over the paragraph,
-   set in two ruled newspaper columns so each line stays a comfortable ~40 characters.
+   set in two newspaper columns so each line stays a comfortable ~40 characters.
    Below 1200px the columns would get too narrow, so the plate keeps its single-column layout. */
 @media (min-width: 1200px) {
   .skillsFeature {
@@ -443,7 +443,6 @@
     border-top: 1px solid var(--rule-soft);
     columns: 2;
     column-gap: var(--space-xl);
-    column-rule: 1px solid var(--rule-soft);
     text-wrap: pretty; /* ragged right: justified lines this short open gaps between words */
   }
 }
