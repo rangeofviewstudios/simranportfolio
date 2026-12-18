@@ -65,8 +65,9 @@ export default function Home() {
         <section className={`${s.wrap} ${s.grid} ${s.hero}`} aria-label="Introduction">
           <div className={s.heroText}>
             <p className={s.headline}>
-              {hero.headline.split(/(resonate)/).map((part, i) =>
-                part === 'resonate' ? (
+              {/* The closing word and its full stop print in blue together, so the sentence ends in one colour. */}
+              {hero.headline.split(/(resonate\.)/).map((part, i) =>
+                part === 'resonate.' ? (
                   <span key={i} className={s.headlineBlue}>
                     {part}
                   </span>
