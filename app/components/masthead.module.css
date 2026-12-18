@@ -33,8 +33,8 @@
   color: var(--accent);
 }
 
-/* A: the name in the headline serif. */
-.roman {
+/* Her name in the headline serif. */
+.nameplate {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: calc(var(--step-display) * var(--np));
@@ -42,33 +42,8 @@
   letter-spacing: -0.025em;
 }
 /* Inner pages: smaller, but never under ~28px, since it doubles as the link home. */
-.inner .roman {
+.inner .nameplate {
   font-size: max(1.75rem, calc(var(--step-display) * var(--np)));
-}
-.inner .blackletter {
-  font-size: max(1.75rem, calc(var(--step-display) * var(--np) * 0.8));
-}
-/* B: blackletter, the classic city-paper nameplate. */
-.blackletter {
-  font-family: var(--font-blackletter);
-  font-weight: 400;
-  font-size: calc(var(--step-display) * var(--np) * 0.8);
-  line-height: 1;
-  letter-spacing: 0;
-}
-/* C: spaced capitals between rules. */
-.caps {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  /* Sized so the whole title holds one line from phone to desktop. */
-  font-size: clamp(1.35rem, 0.2rem + 5.2vw, 5.1rem);
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-wrap: nowrap;
-}
-.inner .caps {
-  font-size: max(1.35rem, calc(clamp(1.35rem, 0.2rem + 5.2vw, 5.1rem) * 0.55));
 }
 
 /* ---------- Dateline strip ---------- */

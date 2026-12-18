@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { site } from '@/data/content';
-import { nameplate as chosen, nameplates, type NameplateId } from '@/data/masthead';
 import TodayDate from './TodayDate';
 import m from './masthead.module.css';
 
@@ -16,22 +15,11 @@ const sections = [
  * `front` is the homepage: the nameplate is the page's h1. Inner pages get a smaller nameplate
  * that links back to the front page, and index links that jump to its sections.
  */
-export default function Masthead({
-  front = false,
-  option = chosen,
-  preview = false,
-}: {
-  front?: boolean;
-  option?: NameplateId;
-  /** Full size but not the page heading: for comparing nameplates on /nameplates. */
-  preview?: boolean;
-}) {
-  const plate = nameplates[option];
-  const plateClass = `${m.nameplate} ${m[plate.face]}`;
+export default function Masthead({ front = false }: { front?: boolean }) {
   const base = front ? '' : '/';
 
   return (
-    <header className={`${m.masthead} ${front || preview ? m.front : m.inner}`}>
+    <header className={`${m.masthead} ${front ? m.front : m.inner}`}>
       <div className={m.dateline}>
         <span className={m.ear}>{site.role}</span>
         <TodayDate className={m.date} />
@@ -39,12 +27,10 @@ export default function Masthead({
       </div>
 
       {front ? (
-        <h1 className={plateClass}>{plate.text}</h1>
-      ) : preview ? (
-        <p className={plateClass}>{plate.text}</p>
+        <h1 className={m.nameplate}>{site.name}</h1>
       ) : (
-        <p className={plateClass}>
-          <Link href="/">{plate.text}</Link>
+        <p className={m.nameplate}>
+          <Link href="/">{site.name}</Link>
         </p>
       )}
 

@@ -19,12 +19,3 @@ export const cormorant = localFont({
   adjustFontFallback: 'Times New Roman',
   variable: '--font-cormorant',
 });
-
-// Blackletter, for nameplate option B only. Not preloaded: the browser fetches it only where it is used.
-export const blackletter = localFont({
-  src: [{ path: './unifraktur-maguntia/UnifrakturMaguntia-Book.ttf', weight: '400', style: 'normal' }],
-  display: 'swap',
-  preload: false,
-  fallback: ['Georgia', 'serif'],
-  variable: '--font-blackletter',
-});
