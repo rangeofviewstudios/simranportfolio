@@ -415,7 +415,7 @@
 .skillsPlate .title {
   font-size: var(--step-4);
 }
-/* Wide screens: banner and plate share one shape (about 2.2 : 1). The plate is 70% of the banner,
+/* Wide screens: banner and plate share one shape (about 2.2 : 1). The plate is 76% of the banner,
    leaving an even frame of photo around it. Inside, generous padding, the title on one line,
    a clear gap before the paragraph, and a ~64-character line so the block reads calmly. */
 @media (min-width: 1200px) {
@@ -428,7 +428,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 70%;
+    width: 76%;
     aspect-ratio: 11 / 5; /* grows taller only if the text ever needs it */
     padding: var(--space-l) var(--space-xl);
   }
