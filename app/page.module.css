@@ -253,23 +253,22 @@
   border-top: 1px solid var(--rule-soft);
 }
 
-/* Buttons are set like a boxed notice: double rule, small capitals, no fill, no rounding, no shadow.
-   Hover reverses them out of the ink. */
+/* The main button: a solid press-red block with paper-coloured small capitals (6.6:1) and an inset double rule.
+   No rounding, no shadow. Hover darkens it to ink. */
 .cta {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
   padding: var(--space-xs) var(--space-m);
-  border: 3px double var(--ink);
-  background: transparent;
-  color: var(--ink);
+  border: 3px double var(--surface);
+  background: var(--accent);
+  color: var(--surface);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s;
 }
 .cta:hover,
 .cta:focus-visible {
   background: var(--ink);
-  color: var(--bg);
 }
 .cta span {
   transition: transform 0.25s var(--ease);
