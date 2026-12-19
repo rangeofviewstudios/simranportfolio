@@ -415,8 +415,9 @@
 .skillsPlate .title {
   font-size: var(--step-4);
 }
-/* Wide screens: the banner keeps the photo's own proportions (about 2.2 : 1) and the plate sits
-   centred in it, wide enough that the paragraph reads as one block at a comfortable ~60 characters a line. */
+/* Wide screens: banner and plate share one shape (about 2.2 : 1). The plate is 70% of the banner,
+   leaving an even frame of photo around it. Inside, generous padding, the title on one line,
+   a clear gap before the paragraph, and a ~64-character line so the block reads calmly. */
 @media (min-width: 1200px) {
   .skillsFeature {
     aspect-ratio: 11 / 5;
@@ -424,11 +425,20 @@
     padding: 0;
   }
   .skillsPlate {
-    width: 54%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 70%;
+    aspect-ratio: 11 / 5; /* grows taller only if the text ever needs it */
     padding: var(--space-l) var(--space-xl);
   }
+  .skillsPlate .title {
+    white-space: nowrap;
+  }
   .skillsPlate .growth {
-    max-width: none;
+    max-width: 64ch;
+    margin-top: var(--space-l);
+    line-height: 1.7;
   }
 }
 .growth {
