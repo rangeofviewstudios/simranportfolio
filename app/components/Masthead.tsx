@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { site } from '@/data/content';
+import { conceptWorkLive } from '@/data/conceptWork';
 import TodayDate from './TodayDate';
 import m from './masthead.module.css';
 
 const sections = [
   { label: 'Experience & Skills', id: 'experience' }, // covers ROV, CTD, skills and people-first, which sit together below
-  { label: 'Concept Work', id: 'spec-work' },
+  ...(conceptWorkLive ? [{ label: 'Concept Work', id: 'spec-work' }] : []),
   { label: 'Writing', id: 'writing' },
   { label: 'Let’s talk', id: 'contact' },
 ];

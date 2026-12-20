@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { site } from '@/data/content';
-import { madeTogether as mt } from '@/data/conceptWork';
+import { conceptWorkLive, madeTogether as mt } from '@/data/conceptWork';
 import { allSlides, CopyText, SlideImage, slideAlt } from '../slides';
 import Masthead from '../../components/Masthead';
 import s from '../../page.module.css';
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default function MadeTogetherPage() {
+  if (!conceptWorkLive) notFound();
+
   const deck = allSlides();
 
   return (

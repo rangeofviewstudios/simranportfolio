@@ -15,7 +15,7 @@ import {
   skills,
   tools,
 } from '@/data/content';
-import { madeTogether, slides } from '@/data/conceptWork';
+import { conceptWorkLive, madeTogether, slides } from '@/data/conceptWork';
 import Masthead from './components/Masthead';
 import { CopyText, SlideImage } from './concept-work/slides';
 import c from './concept-work/concept.module.css';
@@ -270,6 +270,7 @@ export default function Home() {
         </section>
 
         {/* Concept work: each card opens its case study at /concept-work/<slug> */}
+        {conceptWorkLive && (
         <section id="spec-work" className={`${s.wrap} ${s.section}`} aria-labelledby="spec-work-title">
           <Kicker>Concept Work</Kicker>
           {/* One link for the whole card, so clicking anywhere on the stack opens the case study. */}
@@ -305,6 +306,7 @@ export default function Home() {
             </div>
           </Link>
         </section>
+        )}
 
         {/* Writing samples: each card opens its own page at /writing/<slug> */}
         <section id="writing" className={`${s.wrap} ${s.section}`} aria-labelledby="writing-title">

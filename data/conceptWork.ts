@@ -1,6 +1,10 @@
 // Concept work: spec campaigns. Copy for the homepage card and the case study page.
 // A `{ myCopy }` entry shows as a visible placeholder block until you replace it with a plain string.
 
+// Change to true when the copy and slides are in. While false, the homepage card, the Concept Work
+// link in the masthead and the case study page are all hidden.
+export const conceptWorkLive: boolean = false;
+
 export type Copy = string | { myCopy: string };
 
 // Slides live in /public/concept-work/made-together/ as slide-01.png, slide-02.png, ...
