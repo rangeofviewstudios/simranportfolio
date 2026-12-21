@@ -22,7 +22,7 @@ export const writing: WritingPiece[] = [
     "label": "Company feature",
     "title": "Titans of CNC: Empowering the Future of American Manufacturing",
     "context": "A feature on a Dallas manufacturer and its student outreach, written after an Innovation Academy student’s spring break visit.",
-    "takeaway": "Turns a site visit into a short brand story with a clear next step for the reader.",
+    "takeaway": "It ends by telling readers how to get involved.",
     "date": "May 2025",
     "credit": "Published in May 2025.",
     "body": [
@@ -39,7 +39,7 @@ export const writing: WritingPiece[] = [
     "label": "Profile piece",
     "title": "Student Spotlight: Arcade Wise Explores the Future of Computing",
     "context": "A profile of a student’s summer in computer science research, written for the FCS Innovation Academy Beacon.",
-    "takeaway": "Explains an experimental computing idea in plain language, using the student’s own words.",
+    "takeaway": "I kept the explanation simple and let the student describe the research in their own words.",
     "date": "August 2024",
     "credit": "Originally published in the FCS IA Beacon, August 29, 2024.",
     "photo": {
@@ -62,7 +62,7 @@ export const writing: WritingPiece[] = [
     "label": "Event recap",
     "title": "Sportsmanship Beyond Sports: Robotics Team Hosts First Symposium",
     "context": "A recap of Innovation Academy’s robotics team at its first regional symposium, written for the FCS Innovation Academy Beacon.",
-    "takeaway": "Builds the whole story around one theme and backs it with a concrete example.",
+    "takeaway": "The whole piece follows one idea, sportsmanship, with a moment from the event to show it.",
     "date": "October 2024",
     "credit": "Originally published in the FCS IA Beacon, October 31, 2024.",
     "photo": {
@@ -82,7 +82,7 @@ export const writing: WritingPiece[] = [
     "label": "Personal essay",
     "title": "Improv at GSU: A Night of Laughter and Learning",
     "context": "A first-person account of a campus improv meeting, from a class essay, with names changed.",
-    "takeaway": "Shows the voice and scene-setting I bring to casual, personality-driven content.",
+    "takeaway": "It’s looser and more personal, closer to how I’d write for social media.",
     "date": "December 2025",
     "credit": "Essay written for English 1101, December 2025.",
     "note": "Names in this essay have been changed.",

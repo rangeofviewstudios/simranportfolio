@@ -140,9 +140,6 @@ export default function Home() {
                 {rov.body.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
-                <blockquote className={s.pull}>
-                  <p>{rov.quote}</p>
-                </blockquote>
               </div>
             </div>
             <div className={s.works}>
@@ -312,7 +309,7 @@ export default function Home() {
         <section id="writing" className={`${s.wrap} ${s.section}`} aria-labelledby="writing-title">
           <Kicker>Writing</Kicker>
           <h2 id="writing-title" className={`${s.title} ${s.titleWide}`}>
-            Writing that sounds like a <em>reporter</em>
+            Reporting and features
           </h2>
           <ul className={s.writing}>
             {[...writing]

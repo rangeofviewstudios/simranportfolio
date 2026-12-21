@@ -16,7 +16,7 @@ export const site = {
 };
 
 export const hero = {
-  headline: 'Understanding people. Building brands that resonate.',
+  headline: 'I write and design content for brands and the people who follow them.',
   byline: [
     'Content Designer at Range of View Studios',
     'Based in Atlanta, GA',
@@ -24,10 +24,10 @@ export const hero = {
 };
 
 export const bio = [
-  'I’m a Content Designer at Range of View Studios (ROV), an Atlanta creative agency working across graphics, video, web, and AI. I write and design content that helps shape the studio’s brand and voice.',
-  'Before ROV, I spent three years at Closing the Divide, a nonprofit focused on digital access. I started there at 15 as the person taking notes in the first meeting and eventually grew into Global CMO, leading marketing for a network of over thirty-four country and state branches. Today, I’m a sophomore at the University of Georgia, co-majoring in International Business and Marketing.',
-  'I speak English, Hindi, and Marathi, and I’m learning Spanish, so I’m always thinking about how a message lands with people who don’t share the same first language. Off the clock, you’ll find me sewing, crafting, or putting together an outfit I’ll probably post.',
-  'I’m interested in brand marketing, PR, and marketing roles where I can combine creativity with consumer insights to help build brands people remember.',
+  'I’m a Content Designer at Range of View Studios (ROV), an Atlanta creative agency that works in graphics, video, web and AI. I write and design the posts that show how ROV sounds as a brand.',
+  'Before ROV, I spent three years at Closing the Divide, a nonprofit focused on digital access. I joined at 15 and took notes at my first meeting. By the end I was Global CMO, running marketing for more than 34 country and state branches. I’m now a sophomore at the University of Georgia, co-majoring in International Business and Marketing.',
+  'I speak English, Hindi and Marathi, and I’m learning Spanish. Switching between languages makes me think about how a message reads to someone whose first language isn’t mine. Off the clock, I’m usually sewing or putting together an outfit I’ll probably post.',
+  'I’m looking for internships in brand marketing, PR and marketing, where I can make creative work and see how real customers respond to it.',
 ];
 
 export const education = {
@@ -38,7 +38,7 @@ export const education = {
 
 // Sits under "My Areas of Expertise".
 export const growth =
-  'When I don’t know something, I learn it. I taught myself Google Ads to bring in CTD Nigeria’s first online donations. At camp, when an activity wasn’t connecting with the kids, I helped rewrite it to make it more engaging while keeping the core science intact. I’d rather try, get it wrong, and fix it than wait until I’m sure.';
+  'Most of what I know, I learned on the job. I picked up Google Ads for the CTD Nigeria campaign. At camp, I rewrote a science activity the kids weren’t into and kept the science the same. I usually try something before I feel ready and fix it as I go.';
 
 export const skills = [
   'Brand Voice and Copywriting',
@@ -78,10 +78,9 @@ export const rov = {
   role: 'Content Designer',
   dates: 'January 2026 to present',
   body: [
-    'ROV builds creative identity for other brands, and I help shape how the studio shows up as a brand of its own. Working with the creative team, I write and design content that gives ROV a distinct voice. Watching which pieces got a response and which got scrolled past changed how I write, especially in terms of tone and wording.',
+    'ROV builds creative identity for other brands, and I work on how the studio presents itself. With the creative team, I write and design ROV’s own posts. My first carousels were written in a formal, polished voice. For the ATL Postcards series, I wrote the way I’d describe the city to a friend, and that’s how I write for ROV now.',
   ],
-  quote: 'I used to think our copy should sound like an announcement. Now I think about how it can start a conversation.',
-  // Shown under the quote: Instagram's own embed page inside a phone frame. `label` names the post for screen readers.
+  // Shown under the text: Instagram's own embed page inside a phone frame. `label` names the post for screen readers.
   works: [
     // newest first (left to right)
     {
@@ -109,9 +108,9 @@ export const ctd = {
   dates: 'August 2022 to December 2025',
   earlier: 'Earlier roles: Georgia Director of Communications, then Georgia Director of Marketing',
   body: [
-    'At my first Closing the Divide meeting, I was the only person taking notes. The lead noticed and asked me to take charge of communications for Georgia. I was 15, cold-calling and emailing partners for my high school chapter. A year later, I moved into marketing and built the Georgia chapter’s brand presence from scratch across Instagram, Facebook, and LinkedIn, growing Instagram to 400 followers.',
-    'As Global CMO, I oversaw CTD’s global social media presence across X, Facebook, Instagram, LinkedIn, and other platforms, while also supporting more than thirty-four country and state branches. To keep a growing international organization connected, I built a spreadsheet-based system to monitor each branch’s activity, identify inactive branches, and coordinate follow-ups.',
-    'One of my most hands-on projects came when CTD Nigeria needed to raise funds. I taught myself Google Ads and launched a month-long campaign that brought in the organization’s first online donations. From researching keywords to setting budgets and refining audience targeting, I got to see how much strategy and experimentation go into turning an ad into action.',
+    'At my first Closing the Divide meeting, I was the only person taking notes. The lead noticed and asked me to run communications for Georgia. I was 15, cold-calling and emailing partners for my high school chapter. A year later I moved into marketing and built the Georgia chapter’s Instagram, Facebook and LinkedIn from nothing. The Instagram reached 400 followers.',
+    'As Global CMO, I ran CTD’s social accounts on X, Facebook, Instagram, LinkedIn and other platforms, and supported more than 34 country and state branches. I built a spreadsheet to track each branch’s activity, so I could spot the inactive ones and follow up with them.',
+    'When CTD Nigeria needed to raise money, I taught myself Google Ads and ran a month-long campaign. I picked the keywords, set the budget and adjusted the audience targeting as results came in. It brought in the first online donations CTD had ever received.',
   ],
   stats: [
     { value: '15', label: 'Age at my first meeting, as the only one taking notes' },
@@ -122,7 +121,7 @@ export const ctd = {
 };
 
 export const otherTitle = 'People-First Experience';
-export const otherIntro = 'Each of these roles taught me something I use every single day.';
+export const otherIntro = 'Outside of marketing';
 
 // `body` is the story in order. A `{ lead }` entry is shown as an emphasized pull line, in place.
 export const other: { org: string; role: string; dates: string; body: (string | { lead: string })[] }[] = [
@@ -131,10 +130,8 @@ export const other: { org: string; role: string; dates: string; body: (string | 
     role: 'Retail Sales Associate',
     dates: 'May 2026 to present',
     body: [
-      'Working with customers every day has taught me how people talk about the things they’re excited about.',
-      { lead: 'When someone is passionate about a project, the way they describe what they want and why they want it can tell you more than a brainstorm ever could.' },
-      'Customers often come in knowing what they want to create but needing help figuring out how to get there. One customer wanted to sew a new holiday tablecloth, so we planned it together and worked out exactly how much fabric she’d need.',
-      'I also take initiative when I notice something needs attention. During quieter hours, I reorganize aisles that have become disorganized. I also took on a backlog of damaged merchandise that had gone unprocessed for up to six months, sorting through the items, clearing the backlog, and making sure everything was properly recorded in the system.',
+      'Customers come in excited about a project, and the way they describe it tells me a lot about what they want. Many come in with an idea and need help planning the steps. One customer wanted to sew a new holiday tablecloth, so we planned it together and worked out how much fabric she needed.',
+      'During quiet hours, I reorganize aisles that have gotten messy. I also cleared a backlog of damaged merchandise that had sat unprocessed for up to six months. I sorted every item and recorded each one in the system.',
     ],
   },
   {
@@ -142,10 +139,8 @@ export const other: { org: string; role: string; dates: string; body: (string | 
     role: 'Camp Counselor',
     dates: 'Summer 2026',
     body: [
-      'I led STEM activities for campers ages 6 to 13, and one week we had them build Eiffel Towers out of spaghetti. Most of the kids were more interested in the marshmallows than the activity, and it took me a minute to see why: they knew what they were supposed to build, but not why they were building it.',
-      'So the next week, I tried something different. We watched NASA videos about how astronauts eat, sleep, and brush their teeth to get the kids curious, and before launching solar balloons, we watched a short video on solar and wind energy. By the time we got to the activity, the kids could barely wait to get started.',
-      'It changed how I think about communication.',
-      { lead: 'Whether you’re teaching a concept or introducing a brand, people pay more attention to what comes next when they have a reason to care.' },
+      'I led STEM activities for campers ages 6 to 13. One week we had them build Eiffel Towers out of spaghetti, and most of the kids cared more about the marshmallows. They had instructions for the tower and no reason to want to build it.',
+      'The next week, I changed the setup. Before the kids launched solar balloons, we watched NASA videos about how astronauts eat, sleep and brush their teeth, then a short video on solar and wind energy. By the time we got to the activity, the kids could barely wait to start.',
     ],
   },
   {
@@ -153,10 +148,7 @@ export const other: { org: string; role: string; dates: string; body: (string | 
     role: 'Camp Counselor, City of Alpharetta',
     dates: 'Summers 2024 and 2025',
     body: [
-      'I worked with campers ages 6 to 13 with mild to moderate special needs. I adjusted how I explained activities based on what each camper understood and how they responded.',
-      'One girl often refused to join activities, but she responded well to silly voices and dramatic body movement. I started using those to introduce activities, which made it easier to get her involved.',
-      { lead: 'I learned to change my approach when something wasn’t working.' },
-      'By the end, getting that same girl excited to participate felt like its own little win.',
+      'I worked with campers ages 6 to 13 with mild to moderate special needs, and I changed how I explained each activity based on what a camper understood and how they reacted. One girl often refused to join in, but she responded to silly voices and big, dramatic movements. I started introducing activities that way, and by the end of the summer she was excited to take part.',
     ],
   },
 ];
