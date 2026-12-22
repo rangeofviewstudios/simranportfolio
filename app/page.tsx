@@ -129,6 +129,9 @@ export default function Home() {
                 {rov.body.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
+                <blockquote className={s.pull}>
+                  <p>{rov.quote}</p>
+                </blockquote>
               </div>
             </div>
             <div className={s.works}>

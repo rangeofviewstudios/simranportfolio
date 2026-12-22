@@ -78,8 +78,10 @@ export const rov = {
   role: 'Content Designer',
   dates: 'January 2026 to present',
   body: [
-    'ROV builds creative identity for other brands, and I work on how the studio presents itself. With the creative team, I write and design ROV’s own posts. My first carousels were written in a formal, polished voice. For the ATL Postcards series, I wrote the way I’d describe the city to a friend, and that’s how I write for ROV now.',
+    'ROV builds creative identity for other brands, and I work on how the studio presents itself. With the creative team, I write and design ROV’s own posts. My first carousels were written in a formal, polished voice.',
   ],
+  // Set as a pull quote under the paragraph.
+  quote: 'For the ATL Postcards series, I wrote the way I’d describe the city to a friend, and that’s how I write for ROV now.',
   // Shown under the text: Instagram's own embed page inside a phone frame. `label` names the post for screen readers.
   works: [
     // newest first (left to right)
