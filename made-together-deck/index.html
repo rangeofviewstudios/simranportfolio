@@ -184,7 +184,7 @@ blockquote.tiktok-embed > section{height:100%}
 .pdp{position:relative;width:100%;height:100%;background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
 .pdp .tag{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px}
 .pdp .upper{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px}
-.pdp .img{background:#efefef;display:flex;align-items:center;justify-content:center}
+.pdp .img{height:290px;background:#efefef;display:flex;align-items:center;justify-content:center}
 .pdp .img svg{width:150px;height:auto}
 .pdp .info{display:flex;flex-direction:column;padding-top:24px}
 .pdp .pt{font-family:var(--serif-h);font-size:19px;line-height:1.2}
@@ -196,11 +196,11 @@ blockquote.tiktok-embed > section{height:100%}
 .pdp .sizes span{flex:1;text-align:center;border:1px solid #cfcfcf;font-size:10.5px;padding:5px 0}
 .pdp .sizes span.on{border-color:var(--ink)}
 .pdp .bag{margin-top:8px;background:var(--ink);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 0}
-.pdp .lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pdp .lower{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 .pdp table{border-collapse:collapse;width:100%;font-size:12px}
 .pdp th,.pdp td{border-bottom:1px solid #e6e6e6;padding:5px 4px;text-align:left}
 .pdp th{font-weight:600;border-bottom-color:var(--ink)}
-.pdp .maker{border:1px solid var(--line);padding:9px 11px;font-size:12px;line-height:1.45;background:#fcfafa}
+.pdp .maker{border:1px solid var(--line);padding:12px 14px;font-size:13px;line-height:1.45;background:#fcfafa}
 .pdp .maker h4{margin:0 0 4px;font-family:var(--serif-h);font-size:15px;font-weight:500}
 
 /* 11 */
@@ -212,11 +212,9 @@ blockquote.tiktok-embed > section{height:100%}
 .gl-map{width:800px;height:auto;display:block}
 .gl-aud{font-family:var(--serif-h);font-size:25px;line-height:1.4}
 .gl-aud .asof{font-size:.6em}
-.gl-lead{font-family:var(--serif-h);font-size:22px;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--ink)}
-.seasons{list-style:none;margin:0;padding:0;columns:2;column-gap:64px;font-size:16.5px;line-height:1.5}
-.seasons li{break-inside:avoid;margin-bottom:10px}
-.seasons .lead{color:var(--red)}
-.gl-why{margin-top:8px;font-size:16.5px;line-height:1.5}
+.gl-lead{font-family:var(--serif-h);font-size:24px;margin:34px 0 18px}
+.gl-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.gl-pts p{font-size:18px;line-height:1.5;border-top:1px solid var(--ink);padding-top:14px}
 
 /* 13: Instagram post in a phone frame */
 .s-ig .visual{padding:14px}
@@ -290,6 +288,10 @@ blockquote.tiktok-embed > section{height:100%}
 .s-cited a{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px;word-break:break-word}
 .s-cited a:hover{color:var(--red)}
 
+/* "My proposal" label under the title rule on the proposal slides. */
+.proposal{margin:10px 0 0;line-height:1.2}
+.slide > .proposal + *{margin-top:10px}
+
 /* ---------- Chrome: counter + notes ---------- */
 #counter{position:fixed;right:18px;bottom:14px;font:13px var(--serif-b);color:#8a8a8a;z-index:20;letter-spacing:.06em;pointer-events:none}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fff;border-top:2px solid var(--red);box-shadow:0 -10px 30px rgba(0,0,0,.12);padding:18px 28px 26px;font:18px/1.55 var(--serif-b);z-index:30;display:none}
@@ -336,10 +338,10 @@ blockquote.tiktok-embed > section{height:100%}
 <section class="slide s-meet">
   <h2 class="title">Meet klassy.</h2>
   <div class="split">
-    <p class="body lede">Klassy Network is a women's clothing brand best known for tops with built-in support, sold mainly to women in their mid-20s to mid-40s and known for standout social media marketing.</p>
+    <p class="body lede">klassy. is a women's clothing brand best known for tops with built-in support, sold mainly to women in their mid-20s to mid-40s and known for standout social media marketing.</p>
     <figure class="visual" style="margin:0">
       <div class="yt-wrap"><div class="yt" data-yt="Hv5k07uo4Ug" data-label="Natalie Rogers Soto on YouTube"></div></div>
-      <figcaption class="vcap">Natalie Rogers Soto, founder of Klassy Network. 8.9 million views!<span class="asof">as of Dec. 2026</span></figcaption>
+      <figcaption class="vcap">Natalie Rogers Soto, founder of klassy. 8.9 million views!<span class="asof">as of Dec. 2026</span></figcaption>
     </figure>
   </div>
   <div class="notes">The video tells the founder story for you. Natalie shows the old trick of moving pads into her tops, then holds up her own design with the padding built in. Let it play before moving to the next slide.</div>
@@ -510,11 +512,12 @@ blockquote.tiktok-embed > section{height:100%}
 <!-- 10. The idea -->
 <section class="slide s-idea">
   <h2 class="title">The idea</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="split">
     <div class="body dense">
-      <p><span class="lead">Made Together</span> is a seasonal open call for women who run small businesses. Each season, klassy picks one owner to co-design a capsule with Natalie's team, built around how she works and what she loves to wear.</p>
+      <p><span class="lead">Made Together</span> is a seasonal open call for women who run small businesses. Each season, klassy would pick one owner to co-design a capsule with its design team, built around how she works and what she loves to wear.</p>
       <p>Picture a baker who opens her shop at 5 a.m. She runs hot by the ovens and cold at the front counter, so she wants a long-sleeve layer that pushes up and stays put. The capsule launches under the owner's first name, and her story sits on the product page next to the size chart!</p>
-      <p><span class="lead">Where it sells.</span> On klassyshop.com, in the Winter Park store, and on a rack in the owner's own shop, stocked through the Faire wholesale account klassy already uses for boutiques.</p>
+      <p><span class="lead">Where it could sell.</span> On klassyshop.com, in the Winter Park store, and possibly on a rack in the owner's own shop, since klassy already sells wholesale to boutiques on Faire.</p>
     </div>
     <div class="visual">
       <div class="pdp" aria-label="Product page mockup">
@@ -527,22 +530,10 @@ blockquote.tiktok-embed > section{height:100%}
             <div class="pt">Made Together: The Maya Long Sleeve Brami</div>
             <div class="by">Co-designed with Maya, owner of Rise &amp; Crumb Bakery.</div>
             <div class="note">Sample owner for illustration.</div>
-            <div class="price">$58</div>
-            <div class="avail">Also available in store at Rise &amp; Crumb Bakery and klassy. Winter Park.</div>
-            <div class="sizes"><span>XS</span><span>S</span><span class="on">M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span></div>
-            <div class="bag">Add to bag</div>
+            <div class="avail">Could also be sold at Rise &amp; Crumb Bakery.</div>
           </div>
         </div>
         <div class="lower">
-          <table>
-            <thead><tr><th>Size</th><th>Bust</th><th>Pad size</th></tr></thead>
-            <tbody>
-              <tr><td>XS</td><td>30–32"</td><td>A–B</td></tr>
-              <tr><td>S</td><td>32–34"</td><td>B–C</td></tr>
-              <tr><td>M</td><td>34–36"</td><td>C–D</td></tr>
-              <tr><td>L</td><td>36–38"</td><td>D–DD</td></tr>
-            </tbody>
-          </table>
           <div class="maker"><h4>Meet the maker</h4>Maya opens her bakery at 5 a.m. She runs hot by the ovens and cold at the counter, so she wanted a layer that pushes up and stays put.</div>
         </div>
       </div>
@@ -551,7 +542,7 @@ blockquote.tiktok-embed > section{height:100%}
   <h3 class="tl-h">How the first season runs</h3>
   <ol class="htl">
     <li><span class="lead">June.</span> The call opens. Owners apply with a 30-second video about their business and the one thing they'd love their clothes to do at work.</li>
-    <li><span class="lead">July.</span> klassy announces the pick on a TikTok LIVE.</li>
+    <li><span class="lead">July.</span> I'd have klassy announce the pick on a TikTok LIVE.</li>
     <li><span class="lead">August to October.</span> The owner and the design team work through samples, and every fitting becomes content.</li>
     <li><span class="lead">November 27, 2027.</span> The winter capsule launches on Small Business Saturday, in Winter Park and in her shop at the same time!</li>
   </ol>
@@ -561,9 +552,10 @@ blockquote.tiktok-embed > section{height:100%}
 <!-- 11. Reach -->
 <section class="slide s-reach">
   <h2 class="title">How it reaches new people</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="cols2 body">
     <p><span class="lead">Her regulars meet klassy in person.</span> The capsule hangs in the owner's shop, so her customers try it on in a place they already trust.</p>
-    <p><span class="lead">The boutiques that already sell klassy spread the call.</span> klassy sends the open call to its Faire stockists first. Those owners are exactly who the call is for, and they share it with their own followers.</p>
+    <p><span class="lead">The boutiques that already sell klassy spread the call.</span> klassy could send the open call to its Faire stockists first. Those owners are exactly who the call is for, and they share it with their own followers.</p>
     <p><span class="lead">A Matcha K drink named for her shop.</span> During launch month, the café inside the Winter Park store serves a drink named after the owner's business, which gives Orlando press and TikTokers a reason to stop by.</p>
     <p class="limit"><span class="lead">The honest limit.</span> Most of these new people will already like small, women-run brands. That's a big group right next to klassy's world, and a great place to grow.</p>
   </div>
@@ -571,37 +563,30 @@ blockquote.tiktok-embed > section{height:100%}
 
 <!-- 12. National, then global -->
 <section class="slide s-global">
-  <h2 class="title">Taking it national, then global</h2>
+  <h2 class="title">Where this could go next</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="gl-top">
-    <svg class="gl-map" viewBox="0 0 805 301" role="img" aria-label="World map: the US filled red as season 1; Canada, the UK and Australia outlined in red as seasons 2, 3 and 4">
+    <svg class="gl-map" viewBox="0 0 805 301" role="img" aria-label="World map: the US filled red; Canada, the UK and Australia outlined in red">
       <path d="M239.2 0.0 L345.0 0.0 L347.3 11.5 L340.4 10.3 L317.4 16.1 L299.0 23.0 L292.1 34.5 L280.6 32.2 L273.7 25.3 L266.8 18.4 L264.5 9.2 L255.3 0.0 Z M121.7 97.7 L127.0 97.7 L135.7 100.5 L146.0 99.4 L150.6 104.6 L157.8 104.0 L162.1 109.2 L167.0 112.9 L166.1 121.9 L170.2 128.8 L173.6 130.6 L181.7 129.5 L182.8 124.2 L190.9 123.0 L188.6 131.1 L188.1 135.7 L197.8 136.2 L199.4 138.0 L198.9 147.2 L203.5 151.8 L208.1 150.6 L213.0 152.7 L211.6 155.7 L205.8 155.3 L194.3 149.5 L193.2 146.0 L189.7 142.6 L180.5 140.3 L173.6 135.7 L169.0 136.4 L158.7 132.3 L148.3 125.3 L148.3 119.6 L139.1 110.4 L132.3 104.6 L127.2 100.0 L131.1 105.8 L136.8 117.3 L139.1 119.6 L133.4 115.5 L127.6 109.2 L125.3 104.0 Z M195.7 122.1 L207.0 119.1 L220.3 126.0 L212.3 127.0 Z M219.9 129.9 L233.7 129.7 L230.0 127.2 L223.1 126.7 Z M213.0 152.7 L217.3 148.1 L226.5 144.0 L234.6 148.1 L248.4 147.9 L253.0 152.9 L259.9 158.7 L271.4 161.0 L276.0 168.4 L279.4 174.8 L288.6 178.3 L301.3 180.5 L310.5 185.1 L310.5 193.2 L302.4 202.4 L301.3 212.7 L296.7 223.1 L288.6 225.9 L279.4 232.3 L279.2 238.0 L269.1 250.7 L264.5 253.0 L256.7 251.8 L259.9 256.4 L258.8 261.0 L248.4 262.2 L247.7 266.8 L242.6 270.3 L240.3 280.6 L235.7 286.3 L233.4 293.3 L230.0 296.7 L221.9 292.1 L217.3 282.9 L221.9 271.4 L221.5 257.6 L226.5 241.5 L229.3 215.0 L217.3 207.0 L210.4 193.2 L204.2 186.3 L205.8 174.8 L207.0 170.2 L210.4 166.8 L213.2 163.3 L212.7 156.4 Z M370.3 73.6 L369.1 82.8 L370.5 87.4 L377.2 89.2 L386.4 88.1 L391.0 83.7 L392.1 79.3 L398.4 75.9 L397.9 72.9 L405.9 73.4 L411.0 70.4 L415.1 72.4 L419.3 76.4 L426.9 84.6 L428.3 83.0 L430.1 81.6 L433.5 80.0 L427.8 77.0 L422.0 71.8 L419.3 68.3 L422.5 67.6 L425.5 70.8 L435.6 76.4 L435.6 79.8 L439.5 84.4 L442.7 88.5 L444.4 85.1 L446.2 80.5 L450.8 78.7 L457.7 78.0 L451.3 81.6 L453.6 87.4 L461.1 88.8 L473.8 88.3 L473.3 93.1 L471.3 98.0 L469.7 100.5 L466.0 103.5 L471.3 104.6 L475.6 112.7 L481.2 123.0 L489.4 134.5 L491.0 143.3 L494.5 143.1 L509.4 137.3 L518.6 131.6 L528.5 120.7 L520.7 111.8 L510.6 117.3 L509.7 112.9 L506.0 111.3 L502.8 107.6 L501.4 103.5 L506.7 103.5 L515.2 111.1 L522.1 113.2 L532.4 114.5 L543.9 114.1 L547.4 118.0 L552.7 124.2 L558.4 128.8 L560.0 136.2 L563.0 143.8 L566.5 150.6 L569.3 153.9 L570.9 152.0 L574.8 148.8 L575.7 141.4 L575.0 136.2 L580.3 133.4 L589.9 126.5 L591.1 123.0 L595.7 122.4 L599.4 120.7 L602.6 123.7 L607.9 135.7 L615.3 133.9 L617.5 142.6 L617.3 153.6 L621.7 160.3 L624.0 166.1 L629.0 169.5 L630.7 169.0 L628.8 162.1 L626.1 158.2 L621.7 153.2 L619.2 148.3 L621.0 141.7 L627.0 144.4 L632.5 152.5 L636.4 148.6 L642.2 146.0 L641.2 137.1 L636.2 132.0 L634.1 129.0 L637.1 124.2 L640.5 122.8 L644.0 125.8 L645.4 123.3 L652.0 121.4 L660.1 118.4 L665.8 113.8 L670.4 107.4 L671.4 101.4 L668.6 98.0 L665.2 93.1 L668.4 89.0 L672.8 86.5 L664.5 86.5 L663.1 84.2 L661.5 82.8 L669.3 78.7 L672.1 79.6 L669.8 82.8 L677.3 80.5 L682.2 85.6 L681.9 93.4 L688.4 91.3 L688.8 87.6 L686.3 83.7 L689.3 78.4 L691.6 75.2 L696.9 73.8 L702.6 71.5 L708.9 65.5 L713.9 60.7 L714.1 54.3 L716.2 49.9 L706.8 48.3 L702.0 46.7 L708.9 42.8 L719.9 36.1 L732.5 36.1 L741.3 36.8 L747.5 35.6 L751.4 30.8 L759.5 30.1 L766.6 28.7 L763.6 34.7 L753.0 39.6 L750.9 55.0 L755.3 50.8 L759.2 47.8 L764.5 42.8 L766.1 39.1 L772.8 34.5 L782.7 34.7 L790.3 30.6 L802.0 28.7 L804.8 23.0 L805.0 13.8 L793.5 12.0 L782.0 11.3 L759.0 12.2 L740.6 9.4 L713.0 6.2 L690.0 9.2 L685.4 5.1 L650.9 3.0 L632.5 2.5 L630.2 -1.1 L609.5 -2.1 L591.1 1.1 L575.0 3.4 L576.1 6.9 L563.5 5.1 L558.9 13.8 L552.0 19.1 L549.7 14.9 L544.6 13.3 L545.6 9.4 L531.3 12.0 L522.8 10.1 L514.5 14.0 L492.7 15.6 L492.0 20.5 L485.3 19.3 L483.9 16.6 L466.9 12.9 L455.9 9.2 L445.0 9.4 L432.4 12.0 L424.6 16.1 L419.7 21.6 L413.8 26.7 L403.2 29.7 L402.5 36.8 L404.8 38.9 L408.2 39.1 L412.4 36.8 L415.4 34.7 L418.1 38.2 L420.0 43.2 L423.7 45.1 L428.0 43.2 L429.2 39.3 L434.0 35.4 L431.0 31.0 L440.0 26.2 L442.5 21.2 L449.4 22.8 L449.2 25.3 L440.4 28.5 L440.2 32.2 L443.7 35.0 L455.2 33.1 L459.8 34.7 L455.4 35.6 L444.8 36.3 L447.1 39.3 L440.7 40.5 L439.3 43.7 L436.8 46.2 L423.9 48.5 L416.3 48.3 L413.8 46.5 L414.7 42.5 L415.4 40.0 L410.8 41.2 L409.6 44.8 L411.5 47.8 L407.1 49.2 L401.8 50.8 L398.8 54.3 L394.7 55.4 L394.2 57.3 L388.0 58.2 L386.6 60.5 L380.4 60.7 L381.1 62.6 L385.9 64.2 L388.2 66.7 L387.5 72.4 L381.8 72.7 Z M466.0 103.5 L465.3 100.5 L457.7 101.4 L448.5 99.8 L437.0 101.4 L435.8 102.8 L426.4 98.2 L417.4 96.4 L414.5 93.6 L416.5 87.6 L412.8 86.7 L397.9 87.9 L386.9 91.5 L378.6 89.9 L375.1 94.1 L368.9 102.6 L360.6 109.0 L353.3 119.6 L351.7 124.2 L353.3 127.4 L352.8 138.0 L351.4 138.7 L352.6 144.0 L356.5 147.2 L360.6 151.8 L365.7 156.9 L373.7 162.4 L384.1 160.8 L393.3 158.9 L401.3 158.0 L405.9 162.6 L410.5 162.1 L413.1 165.6 L412.6 171.3 L411.2 175.5 L418.1 184.0 L419.3 186.5 L421.8 195.5 L419.7 203.5 L417.9 210.7 L424.1 224.5 L426.0 234.6 L428.9 238.3 L433.3 250.5 L437.0 252.5 L450.1 250.7 L455.4 247.5 L463.0 239.9 L466.0 232.3 L472.4 227.7 L472.6 220.8 L471.0 218.0 L474.5 215.5 L483.9 208.1 L484.1 197.1 L481.2 189.1 L481.6 183.1 L485.3 177.1 L487.6 173.6 L496.8 167.2 L505.1 156.9 L508.8 148.1 L508.5 145.1 L503.5 146.3 L494.5 148.6 L490.6 145.1 L488.3 143.5 L483.2 136.6 L479.5 131.1 L477.0 123.0 L472.9 117.5 L468.3 108.8 Z M504.4 200.1 L507.1 208.1 L499.3 229.8 L495.0 231.1 L491.5 223.1 L493.1 211.6 L497.5 208.8 Z M377.2 52.4 L377.2 48.5 L377.9 46.9 L376.0 45.5 L372.1 45.5 L368.0 47.8 L368.5 50.6 L367.3 53.1 L371.4 53.8 Z M335.8 21.8 L340.4 19.8 L354.2 19.5 L359.7 22.8 L356.7 24.6 L348.0 26.7 L338.8 25.8 Z M690.5 100.3 L693.2 100.0 L694.6 94.8 L701.5 95.2 L705.9 93.6 L712.5 92.0 L715.1 87.6 L717.6 81.6 L716.2 77.3 L713.0 79.1 L712.8 82.8 L710.2 85.6 L705.6 87.2 L702.9 90.6 L696.9 90.8 L692.3 93.4 L689.1 95.9 Z M713.0 77.0 L715.8 76.4 L720.4 75.9 L725.6 72.9 L716.7 68.1 L715.8 73.1 Z M610.2 159.6 L615.3 160.5 L622.4 167.9 L631.3 176.6 L634.8 179.9 L634.3 185.8 L631.6 186.1 L626.8 182.2 L621.7 174.3 L617.8 168.4 Z M641.9 169.0 L644.9 168.6 L650.9 165.4 L657.8 157.8 L661.5 157.8 L664.7 161.0 L662.2 170.0 L658.9 178.3 L657.6 181.2 L650.9 179.9 L644.5 179.2 Z M633.0 188.1 L639.4 187.7 L648.1 188.1 L654.3 190.2 L654.1 192.5 L644.0 191.1 L635.7 189.5 Z M665.8 174.8 L669.3 169.7 L678.5 169.0 L670.4 174.3 L673.9 181.7 L670.7 185.1 L667.9 180.5 Z M692.3 175.5 L699.2 174.6 L708.4 176.2 L715.3 178.5 L723.6 181.5 L730.5 186.5 L737.8 196.2 L729.6 195.5 L723.8 190.0 L719.0 193.9 L708.4 191.8 L707.5 185.1 L699.7 181.7 L694.6 178.9 Z M668.4 129.9 L672.3 130.6 L671.6 134.8 L676.2 143.5 L670.4 140.8 L668.4 138.9 L667.0 134.3 Z M671.6 156.4 L679.6 150.0 L681.9 156.4 L679.4 159.6 Z M574.8 150.0 L579.1 155.3 L577.8 158.2 L575.0 158.2 Z M669.3 114.5 L671.4 115.7 L668.8 121.9 L667.2 119.1 Z M788.2 251.6 L793.7 257.4 L801.5 259.2 L799.0 262.4 L792.6 267.5 L790.7 262.7 L792.6 257.6 Z M788.0 265.6 L791.7 268.4 L788.2 272.3 L784.8 274.8 L779.7 279.7 L773.9 278.3 L778.3 273.7 L785.4 268.6 Z" fill="#e2e2e2" stroke="#fff" stroke-width=".6"/>
       <path d="M66.7 12.4 L66.7 33.8 L75.9 36.8 L83.9 39.1 L92.0 46.7 L97.7 55.2 L106.9 59.8 L172.5 59.8 L186.3 62.1 L196.6 65.5 L201.2 68.3 L201.2 75.9 L209.3 74.1 L215.0 71.3 L219.2 69.0 L227.7 69.0 L235.1 68.5 L236.9 63.7 L242.6 66.7 L250.7 68.3 L239.2 71.8 L253.0 66.2 L242.6 60.3 L239.2 59.3 L227.7 64.9 L239.2 57.0 L254.1 56.8 L262.9 52.9 L258.8 47.1 L249.5 42.5 L242.6 33.8 L231.1 36.8 L226.5 32.2 L211.6 29.0 L212.7 39.1 L215.0 43.7 L208.1 47.1 L209.3 54.0 L201.2 51.1 L194.3 45.5 L178.3 41.4 L173.6 36.8 L174.8 31.0 L188.6 24.1 L193.2 19.5 L203.5 14.9 L188.6 14.7 L170.2 16.1 L156.4 16.1 L142.6 14.7 L126.5 16.6 L112.7 12.9 L94.3 11.5 L80.5 13.8 Z M249.5 19.5 L239.2 29.9 L226.5 27.6 L211.6 24.1 L221.9 16.1 L207.0 11.5 L188.6 10.3 L193.2 4.6 L218.5 5.8 L230.0 10.3 Z M119.6 6.9 L138.0 4.6 L161.0 5.8 L156.4 13.8 L126.5 12.6 L110.4 8.0 Z M254.4 63.0 L269.1 65.1 L269.8 62.1 L263.3 53.8 L259.9 55.9 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="M108.1 59.8 L172.5 59.8 L186.3 62.1 L196.6 65.5 L201.2 68.3 L201.2 75.9 L209.3 74.1 L215.0 71.3 L219.2 69.0 L227.7 69.0 L235.1 68.5 L236.9 63.7 L236.9 69.7 L230.0 72.4 L228.6 76.6 L220.8 79.3 L216.2 85.1 L217.3 91.5 L211.6 94.8 L204.7 100.0 L207.0 110.4 L206.1 114.5 L202.4 111.5 L200.6 105.8 L197.8 103.5 L186.3 103.0 L174.8 104.6 L167.4 109.2 L167.0 112.9 L162.1 109.2 L157.8 104.0 L150.6 104.6 L146.0 99.4 L135.7 100.5 L127.0 97.7 L121.7 97.7 L118.4 94.3 L113.6 92.9 L109.5 86.3 L105.8 79.6 L104.6 74.1 L105.8 66.0 L104.2 61.2 Z M66.7 12.4 L66.7 33.8 L75.9 36.8 L69.0 35.2 L55.2 33.3 L43.7 36.3 L36.8 40.3 L27.6 42.5 L16.1 46.5 L27.6 37.9 L18.4 34.7 L11.5 31.0 L12.6 27.1 L20.7 24.1 L9.2 21.8 L16.1 18.4 L9.2 14.3 L31.0 8.5 L46.0 10.3 Z" fill="#C8102E" stroke="#C8102E" stroke-width=".8" stroke-linejoin="round"/>
       <path d="M377.9 57.5 L394.2 54.7 L394.9 51.3 L391.5 49.7 L390.5 47.8 L387.3 44.6 L386.4 40.0 L382.7 37.7 L379.5 37.7 L376.7 40.3 L378.1 43.0 L379.5 46.0 L383.9 46.2 L383.2 47.4 L384.1 49.7 L380.4 49.9 L381.6 52.2 L379.3 53.4 L383.4 54.3 L381.3 54.7 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="M652.3 223.1 L653.7 233.0 L655.5 240.3 L655.5 249.8 L659.4 253.0 L662.4 253.0 L667.0 250.5 L675.3 250.5 L680.8 246.8 L693.0 244.9 L699.9 247.5 L702.0 251.8 L707.9 248.2 L712.1 255.5 L721.0 261.7 L727.5 262.2 L735.8 258.8 L738.3 251.4 L743.1 242.4 L743.4 232.3 L737.4 224.5 L727.7 216.0 L725.4 206.8 L721.3 205.4 L718.8 197.1 L716.7 202.2 L716.7 211.6 L713.0 213.2 L703.6 207.0 L705.9 200.6 L696.0 198.9 L690.5 202.2 L688.6 205.6 L678.5 205.8 L672.1 213.0 L669.3 217.3 L660.1 219.9 Z M723.8 266.1 L732.1 266.6 L731.4 271.9 L728.9 272.8 L725.4 270.5 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
-      <g font-family="Lora, Georgia, serif" font-size="14" text-anchor="middle">
-        <text x="161.0" y="87.8" fill="#fff">Season 1</text>
-        <text x="128" y="30" fill="#C8102E">Season 2</text>
-        <line x1="378.4" y1="48.3" x2="346.4" y2="26.299999999999997" stroke="#C8102E" stroke-width="1"/>
-        <text x="342.4" y="21.299999999999997" fill="#C8102E" text-anchor="end">Season 3</text>
-        <text x="699.2" y="235" fill="#C8102E">Season 4</text>
-      </g>
     </svg>
     <p class="gl-aud">Right now about 60% of klassy's social audience is in the US. The UK (6%), Canada (5%) and Australia (3%) come next<span class="asof">as of Dec. 2026</span>, and klassy already ships to the UK and Canada.</p>
   </div>
-  <p class="gl-lead">Made Together grows one season at a time.</p>
-  <ol class="seasons">
-    <li><span class="lead">Season 1, winter 2027: across the US.</span> The open call goes to boutiques around the country that stock klassy through Faire. Press starts with the Orlando outlets that already know klassy and the chosen owner's hometown, then trade outlets like Modern Retail and Glossy.</li>
-    <li><span class="lead">Season 2: Canada.</span> Canadian owners can apply, and the capsule launches on Canada's Small Business Saturday, the same weekend as the US one.</li>
-    <li><span class="lead">Season 3: the UK.</span> The capsule launches on Small Business Saturday UK, the first Saturday in December. That campaign also profiles 100 small businesses nationally each year, which gives the chosen owner another way into the press.</li>
-    <li><span class="lead">Season 4: Australia.</span> The call opens to Australian owners.</li>
-  </ol>
-  <p class="gl-why"><span class="lead">Why it can scale.</span> Faire, which klassy already uses for wholesale, serves independent retailers in all four countries, so the owner's shop can stock the capsule wherever she is.</p>
+  <p class="gl-lead">If the first season works, the open call could grow with that audience.</p>
+  <div class="gl-pts">
+    <p><span class="lead">Canada.</span> Canada has its own Small Business Saturday on the same weekend as the US one.</p>
+    <p><span class="lead">The UK.</span> Small Business Saturday UK is the first Saturday in December, which would give a UK season a natural launch date.</p>
+    <p><span class="lead">Faire makes it possible.</span> klassy already uses Faire for wholesale, and Faire serves independent retailers in all of these countries.</p>
+  </div>
 </section>
 
 <!-- 13. Instagram -->
 <section class="slide s-ig">
   <h2 class="title">Instagram</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="split">
     <div class="body">
       <p class="intro">Every post uses a format klassy already does well.</p>
@@ -637,6 +622,7 @@ blockquote.tiktok-embed > section{height:100%}
 <!-- 14. TikTok -->
 <section class="slide s-tt">
   <h2 class="title">TikTok</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="tt-top">
     <figure class="tt-chart">
       <svg viewBox="0 0 520 260" role="img" aria-label="Bar chart: TikTok revenue $13K before, $146K four months later">
@@ -651,7 +637,7 @@ blockquote.tiktok-embed > section{height:100%}
           <text x="140" y="250">Before</text><text x="380" y="250">Four months later</text>
         </g>
       </svg>
-      <figcaption class="vcap">Source: Single Grain case study.</figcaption>
+      <figcaption class="vcap">Source: Single Grain case study, 2024.</figcaption>
     </figure>
     <p class="intro">TikTok is klassy's biggest success story. Its TikTok revenue grew from $13K to $146K in four months once the brand went all in on ads and LIVEs!</p>
   </div>
@@ -666,6 +652,7 @@ blockquote.tiktok-embed > section{height:100%}
 <!-- 14b. The Made Together box -->
 <section class="slide s-box">
   <h2 class="title">The Made Together box</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="split">
     <div class="body dense">
       <p>Once the baker is picked, the capsule goes to popular baker creators. Boxes ship two weeks before launch so their posts land during launch week.</p>
@@ -738,6 +725,7 @@ blockquote.tiktok-embed > section{height:100%}
 <!-- 15. X -->
 <section class="slide s-x">
   <h2 class="title">X</h2>
+  <p class="kicker proposal">My proposal</p>
   <div class="x-wrap">
     <div class="x-stage" id="x-stage">
       <a class="x-fallback" href="https://x.com/Klassynetwork" target="_blank" rel="noopener"><img data-asset src="assets/x-profile.png" alt="@Klassynetwork on X"></a>
@@ -790,17 +778,25 @@ blockquote.tiktok-embed > section{height:100%}
 <section class="slide s-cited">
   <h2 class="title">Works Cited</h2>
   <ol>
+    <li>"Brands Briefing: Aerie Drew Thousands of Applicants for Its Creator Program with a Key Rule: No AI." <i>Modern Retail</i>, 12 May 2026, <a href="https://modernretail.co/marketing/brands-briefing-aerie-drew-thousands-of-applicants-for-its-creator-program-with-a-key-rule-no-ai/" target="_blank" rel="noopener">modernretail.co/marketing/brands-briefing-aerie-drew-thousands-of-applicants-for-its-creator-program-with-a-key-rule-no-ai/</a>.</li>
     <li>"Klassy Network: 215 Creators and Their Recent Posts." <i>Beacons</i>, <a href="https://universe.beacons.ai/brands/klassy-network" target="_blank" rel="noopener">universe.beacons.ai/brands/klassy-network</a>. Accessed Dec. 2026.</li>
     <li>"Klassy Network Reviews and Experiences." <i>Image Review</i>, <a href="https://imagereview.com/company/klassy-network" target="_blank" rel="noopener">imagereview.com/company/klassy-network</a>. Accessed Dec. 2026.</li>
     <li>Klassy Network. <i>Klassy Network</i>, <a href="https://klassyshop.com" target="_blank" rel="noopener">klassyshop.com</a>. Accessed Dec. 2026.</li>
     <li>Klassy Network [@Klassynetwork]. <i>X</i>, <a href="https://x.com/Klassynetwork" target="_blank" rel="noopener">x.com/Klassynetwork</a>. Accessed Dec. 2026.</li>
     <li>klassy [@klassy]. <i>Instagram</i>, <a href="https://instagram.com/klassy" target="_blank" rel="noopener">instagram.com/klassy</a>. Accessed Dec. 2026.</li>
     <li>klassy [@klassy]. <i>TikTok</i>, <a href="https://tiktok.com/@klassy" target="_blank" rel="noopener">tiktok.com/@klassy</a>. Accessed Dec. 2026.</li>
+    <li>"Klassy Opening in Winter Park With Built-In Bra Apparel and Matcha Café." <i>Central Florida Lifestyle</i>, <a href="https://centralfloridalifestyle.com/?p=70602" target="_blank" rel="noopener">centralfloridalifestyle.com/?p=70602</a>. Accessed Dec. 2026.</li>
+    <li>"Klassy Wholesale." <i>Faire</i>, <a href="https://faire.com/brand/b_m9447fugy4" target="_blank" rel="noopener">faire.com/brand/b_m9447fugy4</a>. Accessed Dec. 2026.</li>
     <li>Kutcher, Jenna. "Boost Your Sales With Problem-Aware Content Creation." <i>The Goal Digger Podcast</i>, <a href="https://jennakutcherblog.com/natalierogerssoto" target="_blank" rel="noopener">jennakutcherblog.com/natalierogerssoto</a>. Accessed Dec. 2026.</li>
+    <li>Morris, Bob. "Column: The Uplifting Story of One Park Ave Shop." <i>Winter Park Voice</i>, 26 Aug. 2026, <a href="https://winterparkvoice.com/column-the-uplifting-story-of-one-park-ave-shop/" target="_blank" rel="noopener">winterparkvoice.com/column-the-uplifting-story-of-one-park-ave-shop/</a>.</li>
     <li>Rogers Soto, Natalie. "THIS WAS ME! Then I Started My Clothing Line." <i>YouTube</i>, 13 June 2022, <a href="https://youtube.com/shorts/Hv5k07uo4Ug" target="_blank" rel="noopener">youtube.com/shorts/Hv5k07uo4Ug</a>.</li>
     <li>Single Grain. "How Klassy Network Generated $132K in Revenue by Diversifying Into TikTok." <i>Single Grain</i>, <a href="https://singlegrain.com/case-studies/klassy-network-tiktok" target="_blank" rel="noopener">singlegrain.com/case-studies/klassy-network-tiktok</a>. Accessed Dec. 2026.</li>
-    <li>Single Grain. "Optimized TikTok Strategy Drives +1023% Revenue Lift from Paid Media in Just Four Months for Klassy Network." <i>Single Grain</i>, Nov. 2024, <a href="https://www.singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf" target="_blank" rel="noopener">https://www.singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf</a>.</li>
+    <li>Single Grain. "Optimized TikTok Strategy Drives +1023% Revenue Lift from Paid Media in Just Four Months for Klassy Network." <i>Single Grain</i>, Nov. 2024, <a href="https://singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf" target="_blank" rel="noopener">singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf</a>.</li>
+    <li><i>Small Business Saturday UK</i>, <a href="https://smallbusinesssaturdayuk.com" target="_blank" rel="noopener">smallbusinesssaturdayuk.com</a>. Accessed Dec. 2026.</li>
     <li>Thea, Felix. "7 Tips for Scaling From a 7 Figure Business." <i>Shopify Blog</i>, 6 Oct. 2020, <a href="https://shopify.com/blog/klassy-network-social-marketing" target="_blank" rel="noopener">shopify.com/blog/klassy-network-social-marketing</a>.</li>
+    <li>"UCF College of Business to Honor Notable Alumni at 26th Annual Hall of Fame Ceremony." <i>UCF News</i>, 2026, <a href="https://ucf.edu/news/ucf-college-of-business-to-honor-notable-alumni-at-26th-annual-hall-of-fame-ceremony/" target="_blank" rel="noopener">ucf.edu/news/ucf-college-of-business-to-honor-notable-alumni-at-26th-annual-hall-of-fame-ceremony/</a>.</li>
+    <li>"Where Is Faire Available?" <i>Faire Help Center</i>, <a href="https://faire.com/support/articles/360016111311" target="_blank" rel="noopener">faire.com/support/articles/360016111311</a>. Accessed Dec. 2026.</li>
+    <li>"Working at a Bakery Outfit." <i>TikTok</i>, <a href="https://tiktok.com/discover/working-at-a-bakery-outfit" target="_blank" rel="noopener">tiktok.com/discover/working-at-a-bakery-outfit</a>. Accessed Dec. 2026.</li>
   </ol>
 </section>
 
