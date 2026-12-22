@@ -1191,6 +1191,59 @@
   }
 }
 
+/* Contact with a photo: title and links on the left (1–9), the photo on the right (10–12), like the hero. */
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--space-xl);
+  align-items: start;
+}
+.contactBody {
+  grid-column: 1 / 10;
+  min-width: 0;
+}
+/* Same print frame as the front-page photo: paper border, hairline, a whisper of lift. */
+.contactPhoto {
+  grid-column: 10 / -1;
+  margin: 0;
+  padding: var(--space-xs);
+  border: 1px solid var(--rule-soft);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(60, 45, 25, 0.12),
+    0 8px 18px -12px rgba(60, 45, 25, 0.4);
+}
+.contactPhotoImg {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-alt);
+}
+.contactPhotoImg img {
+  object-fit: cover;
+  object-position: 55% 30%; /* the source is nearly square: keep her face and the camera in the 4:5 crop */
+}
+
+@media (min-width: 861px) {
+  /* The link rows now span 9 columns, so give the value more of each row. */
+  .contactBody .contactLabel {
+    grid-column: 1 / 4;
+  }
+  .contactBody .contactValue {
+    grid-column: 4 / 12;
+  }
+}
+
+@media (max-width: 860px) {
+  .contactBody,
+  .contactPhoto {
+    grid-column: 1 / -1;
+  }
+  .contactPhoto {
+    width: min(100%, 22rem);
+  }
+}
+
 /* ---------- Logos ---------- */
 
 /* Every logo sits in the same frame, so wide and compact marks carry equal weight and share one left edge. */

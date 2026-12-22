@@ -336,7 +336,8 @@ export default function Home() {
       {/* Contact */}
       <footer>
         <section id="contact" className={s.contact} aria-labelledby="contact-title">
-          <div className={s.wrap}>
+          <div className={`${s.wrap} ${s.contactGrid}`}>
+            <div className={s.contactBody}>
             <h2 id="contact-title" className={s.contactTitle}>Hiring a marketing intern? Let’s talk.</h2>
             <ul className={s.contactLinks}>
               {contactLinks.map((link) => (
@@ -355,6 +356,13 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            </div>
+            {/* A friendly face where people decide to reach out, framed like the hero photo. */}
+            <figure className={s.contactPhoto}>
+              <div className={s.contactPhotoImg}>
+                <Image src="/camera.jpg" alt={`${site.name} smiling and holding a small camera outdoors`} fill sizes="(max-width: 860px) 80vw, 28vw" />
+              </div>
+            </figure>
           </div>
         </section>
 
