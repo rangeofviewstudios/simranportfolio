@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made Together · A spec campaign concept for Klassy Network</title>
+<meta name="claude:search" content="A 21-slide presentation for a student spec marketing campaign called Made Together, a seasonal open call for small women-run businesses to co-design a clothing capsule. Click or use the arrow keys to move through slides; press N for speaker notes. Clean white lookbook style with black serif type and a red accent, with charts, mockups and a works cited page. A pitch deck or campaign proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E;
+  --pink:#F6D6DC;
+  --ink:#111;
+  --muted:#6f6f6f;
+  --line:#e2e2e2;
+  --gray:#C4C4C4;
+  --panel:#f7f7f7;
+  --serif-h:"Playfair Display", Georgia, serif;
+  --serif-b:"Lora", Georgia, serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#ececec;overflow:hidden}
+body{font-family:var(--serif-b);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- Stage: a fixed 1600×900 canvas scaled to the window ---------- */
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.slide{position:absolute;inset:0;padding:64px 88px;background:#fff;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .25s ease}
+.slide.active{visibility:visible;opacity:1;z-index:1}
+.notes{display:none}
+
+/* =================== The template every content slide uses ===================
+   Title with a short red rule; text on the left; one visual on the right in a framed panel. */
+h1,h2,h3{font-family:var(--serif-h);font-weight:500;margin:0;letter-spacing:-.01em}
+h2.title{font-size:54px;line-height:1.1}
+h2.title::after{content:"";display:block;width:64px;height:2px;background:var(--red);margin-top:20px}
+p{margin:0}
+.body{font-size:21px;line-height:1.55}
+.body p + p{margin-top:18px}
+.body.dense{font-size:18px;line-height:1.5}
+.body.dense p + p{margin-top:14px}
+.lead{font-weight:600}
+.intro{font-family:var(--serif-h);font-size:32px;line-height:1.3;margin-bottom:26px}
+.small{font-size:16px;line-height:1.5}
+.ital{font-style:italic}
+.muted{color:var(--muted)}
+.asof{font-family:var(--serif-b);font-style:normal;font-weight:400;font-size:.62em;color:#8c8c8c;margin-left:.45em;white-space:nowrap;letter-spacing:.02em;vertical-align:.12em}
+.kicker{font-family:var(--serif-b);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.foot{position:absolute;left:88px;right:88px;bottom:30px;font-size:15px;font-style:italic;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:80px;margin-top:36px;align-items:start}
+.visual{position:relative;width:600px;height:620px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;overflow:hidden}
+.visual.bleed{padding:0}
+.vcap{align-self:stretch;margin-top:14px;font-size:14px;line-height:1.45;color:var(--muted)}
+.vlabel{align-self:stretch;margin-bottom:14px}
+
+/* Columns of short points with a rule on top (slides 2, 8, 9, 11). */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px 80px}
+.cols2 > *{border-top:1px solid var(--ink);padding-top:20px}
+.cols2.body p + p{margin-top:0}
+
+/* ---------- Link cards (fallback for every embed) ---------- */
+.linkcard{display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%;height:100%;padding:28px;border:1px solid var(--line);background:#fafafa;text-decoration:none;color:var(--ink);font-family:var(--serif-b)}
+.linkcard .lc-k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.linkcard .lc-t{font-family:var(--serif-h);font-size:24px;line-height:1.2}
+.linkcard .lc-u{font-size:14px;color:var(--muted);word-break:break-all}
+.linkcard:hover .lc-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+.asset-missing{display:flex;align-items:center;justify-content:center;background:#e9e9e9;color:#7a7a7a;font:15px/1.3 ui-monospace,Consolas,monospace;text-align:center;padding:12px;border:1px dashed #bdbdbd}
+/* The logo file is a square with the wordmark in the middle: crop to the wordmark. */
+img.logo{aspect-ratio:474/150;height:auto;object-fit:cover;object-position:center}
+
+/* ---------- Embeds ---------- */
+.yt{position:relative;width:100%;height:100%;background:#eee}
+.yt > .linkcard{position:absolute;inset:0}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.yt.failed iframe{display:none}
+blockquote.instagram-media{margin:0;padding:0;border:0;background:none;width:100%;height:100%}
+blockquote.tiktok-embed{margin:0;padding:0;border:0}
+blockquote.tiktok-embed > section{height:100%}
+.thumb{--s:.3;flex:none;width:calc(328px * var(--s));height:calc(584px * var(--s));overflow:hidden;border:1px solid var(--line);background:#fafafa;position:relative}
+.thumb-in{position:absolute;left:0;top:0;width:328px;height:584px;transform:scale(var(--s));transform-origin:0 0;overflow:hidden}
+.thumb .linkcard{padding:30px}
+.thumb .linkcard .lc-k{font-size:30px}
+.thumb .linkcard .lc-t{font-size:44px}
+.thumb .linkcard .lc-u{font-size:26px}
+.thumb iframe.instagram-media{margin:0 !important;min-width:326px !important}
+.tt-box{position:relative;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tt-box blockquote.tiktok-embed{width:100%;height:100%;max-width:none !important;min-width:0 !important}
+.tt-box blockquote.tiktok-embed iframe{min-width:0 !important}
+
+/* =================== Slide-specific =================== */
+
+/* 1 + 17 */
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s-title h1{font-size:150px;line-height:1;margin-top:26px}
+.rule{width:120px;height:2px;background:var(--red);margin:38px auto 34px}
+.s-title .sub{font-size:28px;line-height:1.5;max-width:900px}
+.s-title .disclaimer{position:absolute;bottom:44px;left:0;right:0;font-size:16px;font-style:italic;color:var(--muted)}
+.s-thanks h1{font-size:84px;line-height:1.1}
+.s-thanks .name{font-family:var(--serif-h);font-size:34px}
+.s-thanks .site{font-size:22px;color:var(--red);text-decoration:none;margin-top:12px;border-bottom:1px solid var(--red)}
+
+/* 2 */
+.s-about .cols2{margin-top:60px}
+.s-about .body{font-size:23px}
+
+/* 3 */
+.s-meet .lede{font-size:28px;line-height:1.5}
+.s-meet .yt-wrap{width:290px;height:516px;flex:none}
+.s-meet .vcap{width:290px;align-self:center;font-style:italic;color:var(--ink)}
+
+/* 4 */
+.s-web .grid{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:80px;margin-top:36px;height:620px}
+.s-web .site{display:flex;flex-direction:column;gap:16px;min-height:0}
+.s-web .site-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;position:relative}
+.s-web .site-card::before{content:"";position:absolute;left:0;right:0;top:0;height:42px;border-bottom:1px solid var(--line);background:linear-gradient(#fbfbfb,#f4f4f4)}
+.s-web .site-card::after{content:"";position:absolute;left:18px;top:16px;width:10px;height:10px;border-radius:50%;background:#ddd;box-shadow:18px 0 0 #ddd,36px 0 0 #ddd}
+.s-web .site-card .logo,.s-web .site-card .asset-missing{width:320px}
+.s-web .site-card .cta{font-family:var(--serif-h);font-size:38px;border-bottom:2px solid var(--red);padding-bottom:6px}
+.s-web .site-card .url{font-size:17px;color:var(--muted)}
+.s-web .site-card:hover .cta{color:var(--red)}
+.s-web .links{display:flex;gap:28px;font-size:17px}
+.s-web .links a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.s-web .links a:hover{color:var(--red);border-color:var(--red)}
+.s-web .tt-box{height:620px}
+
+/* 5 */
+/* Slides 5a-5c: grids of embeds, small labels so the posts do the work. */
+.s-master h2.title{font-size:44px}
+.s-master h2.title::after{margin-top:16px}
+.s-master .q{font-size:21px;font-style:italic;margin-top:14px}
+.mc-group{font-size:26px;margin-top:22px}
+.mc-groups{display:flex;gap:44px;margin-top:16px;align-items:stretch}
+.mc-sub{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:10px}
+.mc-lbl{width:0;min-width:100%;flex:1;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:12px}
+.mc-row{display:flex;gap:14px;align-items:flex-start}
+.mc-a .thumb{--s:.97}
+.mc-a .thumb .linkcard .lc-k,.mc-c .thumb .linkcard .lc-k{font-size:15px}
+.mc-a .thumb .linkcard .lc-t,.mc-c .thumb .linkcard .lc-t{font-size:26px}
+.mc-a .thumb .linkcard .lc-u,.mc-c .thumb .linkcard .lc-u{font-size:15px}
+.mc-c .thumb{--s:.665}
+.mc-fig{margin:0}
+.mc-fig figcaption{width:0;min-width:100%;min-height:36px;margin-top:6px;font-size:13px;line-height:1.35;color:var(--muted);font-style:italic}
+.short{position:relative;flex:none;width:258px;height:459px;border:1px solid var(--line);background:#eee;overflow:hidden}
+.short > .linkcard{position:absolute;inset:0}
+.short iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.short.failed iframe{display:none}
+
+/* 6 */
+.s-brand .logo,.s-brand .asset-missing.logo{width:300px;display:block;margin:0 0 30px -46px}
+.s-brand .visual img,.s-brand .visual .asset-missing{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.s-brand .credit{margin-top:26px}
+
+/* 7 */
+.chart-title{align-self:stretch;font-family:var(--serif-h);font-size:24px;margin-bottom:10px}
+.visual svg{width:100%;height:auto;display:block}
+
+/* 8 */
+.s-ruled .intro{margin-top:36px}
+.s-ruled .cols2 > div{padding-top:16px}
+.s-ruled .x{font-family:var(--serif-h);font-size:24px;line-height:1.3;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.s-ruled .why{display:block;font-size:18px;line-height:1.45;color:var(--muted);margin-top:4px}
+
+/* 9: the gap table */
+.s-gap h2.title{color:var(--red)}
+.s-gap .intro{margin-top:40px;margin-bottom:30px;font-size:32px}
+.gap-t{width:100%;border-collapse:collapse}
+.gap-t th{text-align:left;font-family:var(--serif-h);font-weight:500;font-size:24px;padding:0 0 12px;border-bottom:2px solid var(--red)}
+.gap-t td{font-size:19px;line-height:1.45;padding:15px 0;border-bottom:1px solid var(--line);vertical-align:middle;width:46%}
+.gap-t .arr{width:8%;text-align:center}
+.gap-t td.arr svg{display:block;margin:0 auto}
+
+/* 10: product page mockup + horizontal timeline */
+.s-idea .split{margin-top:28px}
+.s-idea .visual{height:460px;padding:14px}
+.tl-h{font-family:var(--serif-h);font-size:24px;margin:24px 0 14px}
+.htl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}
+.htl::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:#bdbdbd}
+.htl li{position:relative;padding-top:26px;font-size:15.5px;line-height:1.45}
+.htl li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.pdp{position:relative;width:100%;height:100%;background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
+.pdp .tag{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px}
+.pdp .upper{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px}
+.pdp .img{background:#efefef;display:flex;align-items:center;justify-content:center}
+.pdp .img svg{width:150px;height:auto}
+.pdp .info{display:flex;flex-direction:column;padding-top:24px}
+.pdp .pt{font-family:var(--serif-h);font-size:19px;line-height:1.2}
+.pdp .by{font-size:12px;margin-top:6px}
+.pdp .note{font-size:10.5px;color:#9a9a9a;margin-top:2px}
+.pdp .price{font-size:18px;margin-top:8px}
+.pdp .avail{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.pdp .sizes{display:flex;gap:4px;margin-top:8px}
+.pdp .sizes span{flex:1;text-align:center;border:1px solid #cfcfcf;font-size:10.5px;padding:5px 0}
+.pdp .sizes span.on{border-color:var(--ink)}
+.pdp .bag{margin-top:8px;background:var(--ink);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 0}
+.pdp .lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pdp table{border-collapse:collapse;width:100%;font-size:12px}
+.pdp th,.pdp td{border-bottom:1px solid #e6e6e6;padding:5px 4px;text-align:left}
+.pdp th{font-weight:600;border-bottom-color:var(--ink)}
+.pdp .maker{border:1px solid var(--line);padding:9px 11px;font-size:12px;line-height:1.45;background:#fcfafa}
+.pdp .maker h4{margin:0 0 4px;font-family:var(--serif-h);font-size:15px;font-weight:500}
+
+/* 11 */
+.s-reach .cols2{margin-top:56px;row-gap:40px}
+.s-reach .cols2 > p.limit{border-top-color:var(--red)}
+
+/* 12: map + seasons */
+.gl-top{display:grid;grid-template-columns:800px minmax(0,1fr);gap:48px;align-items:center;margin-top:24px}
+.gl-map{width:800px;height:auto;display:block}
+.gl-aud{font-family:var(--serif-h);font-size:25px;line-height:1.4}
+.gl-aud .asof{font-size:.6em}
+.gl-lead{font-family:var(--serif-h);font-size:22px;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--ink)}
+.seasons{list-style:none;margin:0;padding:0;columns:2;column-gap:64px;font-size:16.5px;line-height:1.5}
+.seasons li{break-inside:avoid;margin-bottom:10px}
+.seasons .lead{color:var(--red)}
+.gl-why{margin-top:8px;font-size:16.5px;line-height:1.5}
+
+/* 13: Instagram post in a phone frame */
+.s-ig .visual{padding:14px}
+.phone{width:364px;border:10px solid #1a1a1a;border-radius:42px;background:#fff;overflow:hidden;padding-bottom:6px}
+.ph-bar{position:relative;height:30px;font:600 12px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding:9px 0 0 26px}
+.ph-bar::after{content:"";position:absolute;left:50%;top:6px;width:96px;height:20px;margin-left:-48px;border-radius:12px;background:#1a1a1a}
+.post{width:344px;background:#fff}
+.ig-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #efefef}
+.ig-av{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.ig-av img.logo{width:30px;aspect-ratio:1;object-fit:cover;transform:scale(1.5)}
+.ig-av .asset-missing{width:28px;font-size:6px;padding:2px;height:28px}
+.ig-handle{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;font-weight:600}
+.ig-post{position:relative;width:344px;height:344px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.ig-post .t{display:flex;align-items:center;justify-content:center}
+.ig-post .t svg{width:60%;height:auto}
+.ig-post .sk{background:#fbfaf8}
+.ig-post .pk1{background:linear-gradient(135deg,#F6D6DC 0%,#f9e4e8 60%,#f1c7cf 100%)}
+.ig-post .pk2{background:linear-gradient(315deg,#F6D6DC 0%,#fae6ea 55%,#efc3cc 100%)}
+.ig-post .strip{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#fff;text-align:center;padding:13px 16px 11px;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.ig-post .strip .h{font-family:var(--serif-h);font-size:30px;line-height:1}
+.ig-post .strip .s{font-family:var(--serif-b);font-size:11.5px;margin-top:7px;line-height:1.35}
+.ig-icons{display:flex;gap:14px;padding:9px 12px 3px}
+.ig-icons svg{width:23px;height:23px}
+.ig-cap{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;line-height:1.45;padding:2px 12px 8px}
+.ig-cap b{font-weight:600}
+
+/* 14: TikTok */
+.tt-top{display:grid;grid-template-columns:600px minmax(0,1fr);gap:64px;align-items:center;margin-top:30px}
+.tt-chart{margin:0;border:1px solid var(--line);background:var(--panel);padding:22px 30px 16px}
+.tt-chart svg{width:100%;height:auto;display:block}
+.tt-chart .vcap{margin-top:8px}
+.s-tt .intro{font-size:30px;margin:0}
+.s-tt .cols2{margin-top:34px}
+.s-tt .body{font-size:20px}
+
+/* 14b: the box */
+.box-h{font-weight:600;margin-top:16px}
+.box-list{list-style:none;margin:6px 0 14px;padding:0}
+.box-list li{position:relative;padding-left:22px;font-size:17px;line-height:1.45;margin-top:5px}
+.box-list li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:2px;background:var(--red)}
+.box-vis{padding:10px}
+.box-vis svg{width:100%;height:100%;display:block}
+
+/* 15: X */
+.s-x .x-wrap{width:700px;height:460px;margin:26px auto 0;border:1px solid var(--line);background:var(--panel);padding:6px}
+.x-stage{position:relative;width:100%;height:100%}
+.x-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.x-fallback img{max-width:100%;max-height:100%;border:1px solid var(--line)}
+.x-fallback .asset-missing{width:100%;height:100%}
+.x-live{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;background:#fff}
+.x-stage.live .x-live{opacity:1;pointer-events:auto}
+.x-stage.live .x-fallback{visibility:hidden}
+.x-live a.twitter-timeline{display:none}
+.x-lede{font-size:17px;line-height:1.5;margin:26px auto 0;text-align:center;max-width:1100px}
+.x-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:18px}
+.x-pts p{font-size:15.5px;line-height:1.5;border-top:1px solid var(--ink);padding-top:10px}
+
+/* 16 */
+.s-measure table{width:100%;border-collapse:collapse;margin-top:30px;font-size:18px}
+.s-measure th{text-align:left;font-family:var(--serif-h);font-weight:500;font-size:19px;padding:0 16px 10px 0;border-bottom:2px solid var(--red)}
+.s-measure td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.s-measure td:first-child{font-weight:600;width:34%}
+.s-measure td:nth-child(2){width:26%}
+.s-measure .tnote{margin-top:12px;font-size:15px;font-style:italic;color:var(--muted)}
+.s-measure .live{display:grid;grid-template-columns:520px 360px;gap:24px;margin-top:16px}
+.s-measure .live .tt-box,.s-measure .live .ig-card{height:180px}
+
+/* 18 */
+.s-cited ol{list-style:none;margin:34px 0 0;padding:0;font-size:16.5px;line-height:1.5;columns:2;column-gap:64px}
+.s-cited li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:13px;break-inside:avoid}
+.s-cited a{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px;word-break:break-word}
+.s-cited a:hover{color:var(--red)}
+
+/* ---------- Chrome: counter + notes ---------- */
+#counter{position:fixed;right:18px;bottom:14px;font:13px var(--serif-b);color:#8a8a8a;z-index:20;letter-spacing:.06em;pointer-events:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fff;border-top:2px solid var(--red);box-shadow:0 -10px 30px rgba(0,0,0,.12);padding:18px 28px 26px;font:18px/1.55 var(--serif-b);z-index:30;display:none}
+#notes.open{display:block}
+#notes .nh{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+#notes .empty{color:#999;font-style:italic}
+
+/* ---------- Print: one slide per page ---------- */
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #deck{position:static;transform:none !important;box-shadow:none;width:1600px;height:auto;background:none}
+  .slide{position:relative;visibility:visible !important;opacity:1 !important;width:1600px;height:900px;break-after:page;page-break-after:always;transition:none;counter-increment:pg}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide::after{content:counter(pg);position:absolute;right:18px;bottom:14px;font:13px var(--serif-b);color:#8a8a8a}
+  #counter,#notes{display:none !important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<main id="deck">
+
+<!-- 1. Title -->
+<section class="slide s-title center">
+  <div class="kicker">A spec campaign concept for Klassy Network</div>
+  <h1>Made Together</h1>
+  <div class="rule"></div>
+  <p class="sub">A seasonal open call for small women-run businesses to co-design a capsule with Klassy Network</p>
+  <p class="disclaimer">Made Together is a spec concept by Simran Ahuja, not affiliated with Klassy Network.</p>
+</section>
+
+<!-- 2. About -->
+<section class="slide s-about">
+  <h2 class="title">About this project</h2>
+  <div class="cols2 body">
+    <p><span class="lead">What this is.</span> Made Together is a spec campaign. I created it on my own for a brand I admire, without being hired or asked.</p>
+    <p><span class="lead">Why I made it.</span> I'm a marketing student, and I wanted to show how I think through a brand's strategy and turn it into content people want to see. I picked Klassy Network because its marketing is some of the best I've seen from a brand its size, which made it a fun challenge to add something new!</p>
+  </div>
+</section>
+
+<!-- 3. Meet klassy. -->
+<section class="slide s-meet">
+  <h2 class="title">Meet klassy.</h2>
+  <div class="split">
+    <p class="body lede">Klassy Network is a women's clothing brand best known for tops with built-in support, sold mainly to women in their mid-20s to mid-40s and known for standout social media marketing.</p>
+    <figure class="visual" style="margin:0">
+      <div class="yt-wrap"><div class="yt" data-yt="Hv5k07uo4Ug" data-label="Natalie Rogers Soto on YouTube"></div></div>
+      <figcaption class="vcap">Natalie Rogers Soto, founder of Klassy Network. 8.9 million views!<span class="asof">as of Dec. 2026</span></figcaption>
+    </figure>
+  </div>
+  <div class="notes">The video tells the founder story for you. Natalie shows the old trick of moving pads into her tops, then holds up her own design with the padding built in. Let it play before moving to the next slide.</div>
+</section>
+
+<!-- 4. Website -->
+<section class="slide s-web">
+  <h2 class="title">klassy's website</h2>
+  <div class="grid">
+    <div class="site">
+      <!-- klassyshop.com sends X-Frame-Options: DENY and CSP frame-ancestors 'none',
+           so browsers refuse to show it in an iframe. The link card is shown instead. -->
+      <a class="site-card" href="https://klassyshop.com" target="_blank" rel="noopener">
+        <img class="logo" data-asset src="assets/logo.png" alt="klassy. logo">
+        <span class="cta">Visit klassyshop.com</span>
+        <span class="url">https://klassyshop.com</span>
+      </a>
+      <div class="links">
+        <a href="https://www.instagram.com/klassy" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@klassy" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="tt-box">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@klassy" data-unique-id="klassy" data-embed-type="creator">
+        <section><a class="linkcard" target="_blank" rel="noopener" href="https://www.tiktok.com/@klassy?refer=creator_embed"><span class="lc-k">TikTok</span><span class="lc-t">@klassy</span><span class="lc-u">tiktok.com/@klassy</span></a></section>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Masterclass -->
+<section class="slide s-master mc-a">
+  <h2 class="title">klassy's marketing is already a masterclass</h2>
+  <p class="q">Klassy Network already does almost everything well. So what's left to add?</p>
+  <h3 class="mc-group">Creators do the talking.</h3>
+  <div class="mc-groups">
+      <div class="mc-sub"><div class="mc-lbl">Small and mid-size creator hauls and "come shop with me" tours</div><div class="mc-row">
+        <div class="thumb" data-ig="https://www.instagram.com/p/Df7TtHvMhCI/"></div>
+        <div class="thumb" data-ig="https://www.instagram.com/reel/DhD6mgKxGTB/"></div>
+      </div></div>
+      <div class="mc-sub"><div class="mc-lbl">Get ready with me videos and best-friend reviews</div><div class="mc-row">
+        <div class="thumb" data-ig="https://www.instagram.com/reel/DgY-g_lRzCD/"></div>
+        <div class="thumb" data-ig="https://www.instagram.com/p/Df2fObNBJ1w/"></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- 5b. Masterclass, part 2 -->
+<section class="slide s-master mc-b">
+  <h2 class="title">klassy's marketing is already a masterclass</h2>
+  <h3 class="mc-group">The product proves itself on camera.</h3>
+  <div class="mc-groups">
+      <div class="mc-sub"><div class="mc-lbl">Size inclusivity, with pads from A to GG+ and sizes XXS to 3XL</div><div class="mc-row">
+        <div class="short" data-yt="HdtagZyHD9Q"></div>
+        <div class="short" data-yt="DFxozrDDYUU"></div>
+      </div></div>
+      <div class="mc-sub"><div class="mc-lbl">Designer-style sketches and new design reveals</div><div class="mc-row">
+        <div class="short" data-yt="LJ5CTXJpQVE"></div>
+        <div class="short" data-yt="jl8QawP9it4"></div>
+      </div></div>
+      <div class="mc-sub"><div class="mc-lbl">Fast, in-on-the-joke trend content</div><div class="mc-row">
+        <div class="short" data-yt="-MEp8mRzCqc"></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- 5c. Masterclass, part 3 -->
+<section class="slide s-master mc-c">
+  <h2 class="title">klassy's marketing is already a masterclass</h2>
+  <h3 class="mc-group">Always something new.</h3>
+  <div class="mc-groups">
+      <div class="mc-sub"><div class="mc-lbl">Seasonal collections with seasonal footage to match</div><div class="mc-row">
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/reel/DhD-zCkSJqQ/"></div><figcaption></figcaption></figure>
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/p/DhGb9npS4o3/"></div><figcaption></figcaption></figure>
+      </div></div>
+      <div class="mc-sub"><div class="mc-lbl">Brand collabs that create something new</div><div class="mc-row">
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/reel/DekTIuNqyS2/" title="Meimei"></div><figcaption>Meimei</figcaption></figure>
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/reel/DhGfRgST0_z/" title="Millie's Swedish Co."></div><figcaption>Millie's Swedish Co.</figcaption></figure>
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/p/DRQEvDwkixh/" title="Tremble yoga pop-up with Matcha K coffee"></div><figcaption>Tremble yoga pop-up with Matcha K coffee</figcaption></figure>
+      </div></div>
+      <div class="mc-sub"><div class="mc-lbl">Klassy Bins, a clearance sale that leaned into thrift culture</div><div class="mc-row">
+        <figure class="mc-fig"><div class="thumb" data-ig="https://www.instagram.com/reel/Df1Cr16Oh_7/"></div><figcaption></figcaption></figure>
+      </div></div>
+  </div>
+  <p class="foot">Based on my own review of klassy's Instagram and TikTok.</p>
+</section>
+
+<!-- 6. Brand world -->
+<section class="slide s-brand">
+  <h2 class="title">Brand world</h2>
+  <div class="split">
+    <div>
+      <img class="logo" data-asset src="assets/logo.png" alt="klassy. logo">
+      <p class="body"><span class="lead">A polished look with a Gen Z voice.</span> The style is classic, while the TikTok is casual, quick and full of in-on-the-joke humor.</p>
+      <p class="small ital muted credit">Photo: Klassy Network.</p>
+    </div>
+    <figure class="visual bleed" style="margin:0"><img data-asset src="assets/storefront.png" alt="The klassy. store at 236 N Park Ave, Winter Park"></figure>
+  </div>
+</section>
+
+<!-- 7. Who it's for -->
+<section class="slide s-aud">
+  <h2 class="title">Who it's for</h2>
+  <div class="split">
+    <div class="body dense">
+      <p><span class="lead">Women in their mid-20s to mid-40s.</span> About 67% of the social audience around the brand is 25 to 44, 91% is female, and 60% is in the US.</p>
+      <p><span class="lead">They want comfort and real support.</span> klassy's tops and dresses have built-in bras and padding, and many reviewers are looking for practical support, including fuller-busted customers.</p>
+      <p><span class="lead">A Gen Z voice for a millennial audience.</span> The look and the TikTok humor read young, yet only 11% of the audience is 18 to 24. That mix keeps the brand fresh for women who have outgrown college style.</p>
+      <p><span class="lead">Many of them run or love small businesses.</span> Before klassy sold anything, Natalie built a following of 1,000 people with motivational posts for ambitious women, then grew the brand through micro-influencers on Instagram. That's exactly why an open call for women-run businesses fits!</p>
+      <p class="small ital muted">Audience figures cover creators who mentioned the brand in the 30 days to December 20, 2026, so they describe the social audience around klassy. Actual buyers may differ.</p>
+    </div>
+    <div class="visual">
+      <div class="chart-title">Social audience around klassy by age<span class="asof">as of Dec. 20, 2026</span></div>
+      <svg viewBox="0 0 600 450" role="img" aria-label="Bar chart: 18 to 24, 11%; 25 to 34, 37%; 35 to 44, 30%; 45 to 64, 22%">
+        <g font-family="Playfair Display, Georgia, serif" text-anchor="middle">
+          <path d="M40 400 V315.6 a8 8 0 0 1 8 -8 H132 a8 8 0 0 1 8 8 V400 Z" fill="#C4C4C4"/>
+          <path d="M180 400 V96.8 a8 8 0 0 1 8 -8 H272 a8 8 0 0 1 8 8 V400 Z" fill="#C8102E"/>
+          <path d="M320 400 V155.6 a8 8 0 0 1 8 -8 H412 a8 8 0 0 1 8 8 V400 Z" fill="#C8102E"/>
+          <path d="M460 400 V223.2 a8 8 0 0 1 8 -8 H552 a8 8 0 0 1 8 8 V400 Z" fill="#C4C4C4"/>
+          <text x="90" y="292" font-size="40">11%</text>
+          <text x="230" y="72" font-size="40">37%</text>
+          <text x="370" y="131" font-size="40">30%</text>
+          <text x="510" y="199" font-size="40">22%</text>
+        </g>
+        <line x1="20" y1="400.5" x2="580" y2="400.5" stroke="#b5b5b5" stroke-width="1"/>
+        <g font-family="Lora, Georgia, serif" font-size="19" fill="#333" text-anchor="middle">
+          <text x="90" y="432">18–24</text><text x="230" y="432">25–34</text><text x="370" y="432">35–44</text><text x="510" y="432">45–64</text>
+        </g>
+      </svg>
+      <p class="vcap">Source: Beacons, creators who mentioned Klassy Network in the 30 days to Dec. 20, 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. What I ruled out -->
+<section class="slide s-ruled">
+  <h2 class="title">What I ruled out</h2>
+  <p class="intro">klassy already does most of what I thought of first. Here's what I crossed off and why.</p>
+  <div class="cols2">
+    <div><span class="x">Friend-group and squad content</span><span class="why">Creators already post best-friend reviews, matching sets and group hauls.</span></div>
+    <div><span class="x">Store, photo booth and Matcha K café content</span><span class="why">The store and café already show up on their feed.</span></div>
+    <div><span class="x">Event-first campaigns</span><span class="why">They've run events, like the Tremble yoga pop-up.</span></div>
+    <div><span class="x">Creator takeovers and customer reposts</span><span class="why">Already part of their regular rotation.</span></div>
+    <div><span class="x">A sale or seasonal moment</span><span class="why">Klassy Bins already turned clearance into a thrift-style event.</span></div>
+    <div><span class="x">Office and workwear</span><span class="why">The clothes are fitted and made for going out, so this would feel off-brand.</span></div>
+    <div><span class="x">A college-student campaign</span><span class="why">Only about 11% of the social audience around the brand is 18 to 24.</span></div>
+  </div>
+  <p class="foot">Based on my own review of klassy's Instagram and TikTok, plus audience data from Beacons.</p>
+</section>
+
+<!-- 9. The gap -->
+<section class="slide s-gap">
+  <h2 class="title">The gap</h2>
+  <p class="intro">klassy is amazing at its own social. Here's where it still has room to grow!</p>
+  <table class="gap-t">
+    <thead><tr><th>What's true now</th><th class="arr"></th><th>Where Made Together comes in</th></tr></thead>
+    <tbody>
+      <tr><td>Collabs happen once and end. Meimei, Millie's and the Tremble pop-up were each a single moment.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>A new owner every season, so there's always a next collab.</td></tr>
+      <tr><td>You can only try klassy on in one place, the Winter Park store.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>The capsule also hangs in the owner's shop and in boutiques that stock klassy through Faire.</td></tr>
+      <tr><td>Press stays in Orlando. Apart from product reviews, the stories are local ones.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Every owner brings a hometown story, and trade press gets a new angle.</td></tr>
+      <tr><td>About 60% of the social audience is in the US.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Later seasons open the call to Canada, the UK and Australia.</td></tr>
+      <tr><td>Tanks sell best in warm months, so winter is quiet.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>The first capsule is long sleeves and layers, launching in November.</td></tr>
+    </tbody>
+  </table>
+  <div class="notes">Each row points to a later slide, so you can say "more on that in a minute" as you go. The call is for business owners because Aerie's new creator program already drew thousands of applicants this year (Modern Retail, May 2026), and a creator call from klassy would blend in.</div>
+</section>
+
+<!-- 10. The idea -->
+<section class="slide s-idea">
+  <h2 class="title">The idea</h2>
+  <div class="split">
+    <div class="body dense">
+      <p><span class="lead">Made Together</span> is a seasonal open call for women who run small businesses. Each season, klassy picks one owner to co-design a capsule with Natalie's team, built around how she works and what she loves to wear.</p>
+      <p>Picture a baker who opens her shop at 5 a.m. She runs hot by the ovens and cold at the front counter, so she wants a long-sleeve layer that pushes up and stays put. The capsule launches under the owner's first name, and her story sits on the product page next to the size chart!</p>
+      <p><span class="lead">Where it sells.</span> On klassyshop.com, in the Winter Park store, and on a rack in the owner's own shop, stocked through the Faire wholesale account klassy already uses for boutiques.</p>
+    </div>
+    <div class="visual">
+      <div class="pdp" aria-label="Product page mockup">
+        <span class="tag">Made Together · Winter 2027</span>
+        <div class="upper">
+          <div class="img">
+            <svg viewBox="0 0 200 240" fill="none" stroke="#2a2a2a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M78 28 Q100 74 122 28 L158 42 Q170 50 174 70 L192 200 L171 206 L148 100 L147 226 Q100 233 53 226 L52 100 L29 206 L8 200 L26 70 Q30 50 42 42 Z"/><path d="M66 92 Q83 112 100 98 Q117 112 134 92" stroke-width="1.2"/><path d="M100 98 V112" stroke-width="1.1"/><path d="M27 190 Q18 193 12 191 M173 190 Q182 193 188 191" stroke-width=".9"/></svg>
+          </div>
+          <div class="info">
+            <div class="pt">Made Together: The Maya Long Sleeve Brami</div>
+            <div class="by">Co-designed with Maya, owner of Rise &amp; Crumb Bakery.</div>
+            <div class="note">Sample owner for illustration.</div>
+            <div class="price">$58</div>
+            <div class="avail">Also available in store at Rise &amp; Crumb Bakery and klassy. Winter Park.</div>
+            <div class="sizes"><span>XS</span><span>S</span><span class="on">M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span></div>
+            <div class="bag">Add to bag</div>
+          </div>
+        </div>
+        <div class="lower">
+          <table>
+            <thead><tr><th>Size</th><th>Bust</th><th>Pad size</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>30–32"</td><td>A–B</td></tr>
+              <tr><td>S</td><td>32–34"</td><td>B–C</td></tr>
+              <tr><td>M</td><td>34–36"</td><td>C–D</td></tr>
+              <tr><td>L</td><td>36–38"</td><td>D–DD</td></tr>
+            </tbody>
+          </table>
+          <div class="maker"><h4>Meet the maker</h4>Maya opens her bakery at 5 a.m. She runs hot by the ovens and cold at the counter, so she wanted a layer that pushes up and stays put.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3 class="tl-h">How the first season runs</h3>
+  <ol class="htl">
+    <li><span class="lead">June.</span> The call opens. Owners apply with a 30-second video about their business and the one thing they'd love their clothes to do at work.</li>
+    <li><span class="lead">July.</span> klassy announces the pick on a TikTok LIVE.</li>
+    <li><span class="lead">August to October.</span> The owner and the design team work through samples, and every fitting becomes content.</li>
+    <li><span class="lead">November 27, 2027.</span> The winter capsule launches on Small Business Saturday, in Winter Park and in her shop at the same time!</li>
+  </ol>
+  <div class="notes">Winter is on purpose. klassy's tanks do their best in warm months, so a long-sleeve and layering capsule gives the cooler months a launch. Stocking the owner's shop uses a system that already exists, since klassy sells wholesale to boutiques on Faire. The baker example comes from real #bakersoftiktok outfit videos, where bakers layer for hot ovens and a cooler front counter.</div>
+</section>
+
+<!-- 11. Reach -->
+<section class="slide s-reach">
+  <h2 class="title">How it reaches new people</h2>
+  <div class="cols2 body">
+    <p><span class="lead">Her regulars meet klassy in person.</span> The capsule hangs in the owner's shop, so her customers try it on in a place they already trust.</p>
+    <p><span class="lead">The boutiques that already sell klassy spread the call.</span> klassy sends the open call to its Faire stockists first. Those owners are exactly who the call is for, and they share it with their own followers.</p>
+    <p><span class="lead">A Matcha K drink named for her shop.</span> During launch month, the café inside the Winter Park store serves a drink named after the owner's business, which gives Orlando press and TikTokers a reason to stop by.</p>
+    <p class="limit"><span class="lead">The honest limit.</span> Most of these new people will already like small, women-run brands. That's a big group right next to klassy's world, and a great place to grow.</p>
+  </div>
+</section>
+
+<!-- 12. National, then global -->
+<section class="slide s-global">
+  <h2 class="title">Taking it national, then global</h2>
+  <div class="gl-top">
+    <svg class="gl-map" viewBox="0 0 805 301" role="img" aria-label="World map: the US filled red as season 1; Canada, the UK and Australia outlined in red as seasons 2, 3 and 4">
+      <path d="M239.2 0.0 L345.0 0.0 L347.3 11.5 L340.4 10.3 L317.4 16.1 L299.0 23.0 L292.1 34.5 L280.6 32.2 L273.7 25.3 L266.8 18.4 L264.5 9.2 L255.3 0.0 Z M121.7 97.7 L127.0 97.7 L135.7 100.5 L146.0 99.4 L150.6 104.6 L157.8 104.0 L162.1 109.2 L167.0 112.9 L166.1 121.9 L170.2 128.8 L173.6 130.6 L181.7 129.5 L182.8 124.2 L190.9 123.0 L188.6 131.1 L188.1 135.7 L197.8 136.2 L199.4 138.0 L198.9 147.2 L203.5 151.8 L208.1 150.6 L213.0 152.7 L211.6 155.7 L205.8 155.3 L194.3 149.5 L193.2 146.0 L189.7 142.6 L180.5 140.3 L173.6 135.7 L169.0 136.4 L158.7 132.3 L148.3 125.3 L148.3 119.6 L139.1 110.4 L132.3 104.6 L127.2 100.0 L131.1 105.8 L136.8 117.3 L139.1 119.6 L133.4 115.5 L127.6 109.2 L125.3 104.0 Z M195.7 122.1 L207.0 119.1 L220.3 126.0 L212.3 127.0 Z M219.9 129.9 L233.7 129.7 L230.0 127.2 L223.1 126.7 Z M213.0 152.7 L217.3 148.1 L226.5 144.0 L234.6 148.1 L248.4 147.9 L253.0 152.9 L259.9 158.7 L271.4 161.0 L276.0 168.4 L279.4 174.8 L288.6 178.3 L301.3 180.5 L310.5 185.1 L310.5 193.2 L302.4 202.4 L301.3 212.7 L296.7 223.1 L288.6 225.9 L279.4 232.3 L279.2 238.0 L269.1 250.7 L264.5 253.0 L256.7 251.8 L259.9 256.4 L258.8 261.0 L248.4 262.2 L247.7 266.8 L242.6 270.3 L240.3 280.6 L235.7 286.3 L233.4 293.3 L230.0 296.7 L221.9 292.1 L217.3 282.9 L221.9 271.4 L221.5 257.6 L226.5 241.5 L229.3 215.0 L217.3 207.0 L210.4 193.2 L204.2 186.3 L205.8 174.8 L207.0 170.2 L210.4 166.8 L213.2 163.3 L212.7 156.4 Z M370.3 73.6 L369.1 82.8 L370.5 87.4 L377.2 89.2 L386.4 88.1 L391.0 83.7 L392.1 79.3 L398.4 75.9 L397.9 72.9 L405.9 73.4 L411.0 70.4 L415.1 72.4 L419.3 76.4 L426.9 84.6 L428.3 83.0 L430.1 81.6 L433.5 80.0 L427.8 77.0 L422.0 71.8 L419.3 68.3 L422.5 67.6 L425.5 70.8 L435.6 76.4 L435.6 79.8 L439.5 84.4 L442.7 88.5 L444.4 85.1 L446.2 80.5 L450.8 78.7 L457.7 78.0 L451.3 81.6 L453.6 87.4 L461.1 88.8 L473.8 88.3 L473.3 93.1 L471.3 98.0 L469.7 100.5 L466.0 103.5 L471.3 104.6 L475.6 112.7 L481.2 123.0 L489.4 134.5 L491.0 143.3 L494.5 143.1 L509.4 137.3 L518.6 131.6 L528.5 120.7 L520.7 111.8 L510.6 117.3 L509.7 112.9 L506.0 111.3 L502.8 107.6 L501.4 103.5 L506.7 103.5 L515.2 111.1 L522.1 113.2 L532.4 114.5 L543.9 114.1 L547.4 118.0 L552.7 124.2 L558.4 128.8 L560.0 136.2 L563.0 143.8 L566.5 150.6 L569.3 153.9 L570.9 152.0 L574.8 148.8 L575.7 141.4 L575.0 136.2 L580.3 133.4 L589.9 126.5 L591.1 123.0 L595.7 122.4 L599.4 120.7 L602.6 123.7 L607.9 135.7 L615.3 133.9 L617.5 142.6 L617.3 153.6 L621.7 160.3 L624.0 166.1 L629.0 169.5 L630.7 169.0 L628.8 162.1 L626.1 158.2 L621.7 153.2 L619.2 148.3 L621.0 141.7 L627.0 144.4 L632.5 152.5 L636.4 148.6 L642.2 146.0 L641.2 137.1 L636.2 132.0 L634.1 129.0 L637.1 124.2 L640.5 122.8 L644.0 125.8 L645.4 123.3 L652.0 121.4 L660.1 118.4 L665.8 113.8 L670.4 107.4 L671.4 101.4 L668.6 98.0 L665.2 93.1 L668.4 89.0 L672.8 86.5 L664.5 86.5 L663.1 84.2 L661.5 82.8 L669.3 78.7 L672.1 79.6 L669.8 82.8 L677.3 80.5 L682.2 85.6 L681.9 93.4 L688.4 91.3 L688.8 87.6 L686.3 83.7 L689.3 78.4 L691.6 75.2 L696.9 73.8 L702.6 71.5 L708.9 65.5 L713.9 60.7 L714.1 54.3 L716.2 49.9 L706.8 48.3 L702.0 46.7 L708.9 42.8 L719.9 36.1 L732.5 36.1 L741.3 36.8 L747.5 35.6 L751.4 30.8 L759.5 30.1 L766.6 28.7 L763.6 34.7 L753.0 39.6 L750.9 55.0 L755.3 50.8 L759.2 47.8 L764.5 42.8 L766.1 39.1 L772.8 34.5 L782.7 34.7 L790.3 30.6 L802.0 28.7 L804.8 23.0 L805.0 13.8 L793.5 12.0 L782.0 11.3 L759.0 12.2 L740.6 9.4 L713.0 6.2 L690.0 9.2 L685.4 5.1 L650.9 3.0 L632.5 2.5 L630.2 -1.1 L609.5 -2.1 L591.1 1.1 L575.0 3.4 L576.1 6.9 L563.5 5.1 L558.9 13.8 L552.0 19.1 L549.7 14.9 L544.6 13.3 L545.6 9.4 L531.3 12.0 L522.8 10.1 L514.5 14.0 L492.7 15.6 L492.0 20.5 L485.3 19.3 L483.9 16.6 L466.9 12.9 L455.9 9.2 L445.0 9.4 L432.4 12.0 L424.6 16.1 L419.7 21.6 L413.8 26.7 L403.2 29.7 L402.5 36.8 L404.8 38.9 L408.2 39.1 L412.4 36.8 L415.4 34.7 L418.1 38.2 L420.0 43.2 L423.7 45.1 L428.0 43.2 L429.2 39.3 L434.0 35.4 L431.0 31.0 L440.0 26.2 L442.5 21.2 L449.4 22.8 L449.2 25.3 L440.4 28.5 L440.2 32.2 L443.7 35.0 L455.2 33.1 L459.8 34.7 L455.4 35.6 L444.8 36.3 L447.1 39.3 L440.7 40.5 L439.3 43.7 L436.8 46.2 L423.9 48.5 L416.3 48.3 L413.8 46.5 L414.7 42.5 L415.4 40.0 L410.8 41.2 L409.6 44.8 L411.5 47.8 L407.1 49.2 L401.8 50.8 L398.8 54.3 L394.7 55.4 L394.2 57.3 L388.0 58.2 L386.6 60.5 L380.4 60.7 L381.1 62.6 L385.9 64.2 L388.2 66.7 L387.5 72.4 L381.8 72.7 Z M466.0 103.5 L465.3 100.5 L457.7 101.4 L448.5 99.8 L437.0 101.4 L435.8 102.8 L426.4 98.2 L417.4 96.4 L414.5 93.6 L416.5 87.6 L412.8 86.7 L397.9 87.9 L386.9 91.5 L378.6 89.9 L375.1 94.1 L368.9 102.6 L360.6 109.0 L353.3 119.6 L351.7 124.2 L353.3 127.4 L352.8 138.0 L351.4 138.7 L352.6 144.0 L356.5 147.2 L360.6 151.8 L365.7 156.9 L373.7 162.4 L384.1 160.8 L393.3 158.9 L401.3 158.0 L405.9 162.6 L410.5 162.1 L413.1 165.6 L412.6 171.3 L411.2 175.5 L418.1 184.0 L419.3 186.5 L421.8 195.5 L419.7 203.5 L417.9 210.7 L424.1 224.5 L426.0 234.6 L428.9 238.3 L433.3 250.5 L437.0 252.5 L450.1 250.7 L455.4 247.5 L463.0 239.9 L466.0 232.3 L472.4 227.7 L472.6 220.8 L471.0 218.0 L474.5 215.5 L483.9 208.1 L484.1 197.1 L481.2 189.1 L481.6 183.1 L485.3 177.1 L487.6 173.6 L496.8 167.2 L505.1 156.9 L508.8 148.1 L508.5 145.1 L503.5 146.3 L494.5 148.6 L490.6 145.1 L488.3 143.5 L483.2 136.6 L479.5 131.1 L477.0 123.0 L472.9 117.5 L468.3 108.8 Z M504.4 200.1 L507.1 208.1 L499.3 229.8 L495.0 231.1 L491.5 223.1 L493.1 211.6 L497.5 208.8 Z M377.2 52.4 L377.2 48.5 L377.9 46.9 L376.0 45.5 L372.1 45.5 L368.0 47.8 L368.5 50.6 L367.3 53.1 L371.4 53.8 Z M335.8 21.8 L340.4 19.8 L354.2 19.5 L359.7 22.8 L356.7 24.6 L348.0 26.7 L338.8 25.8 Z M690.5 100.3 L693.2 100.0 L694.6 94.8 L701.5 95.2 L705.9 93.6 L712.5 92.0 L715.1 87.6 L717.6 81.6 L716.2 77.3 L713.0 79.1 L712.8 82.8 L710.2 85.6 L705.6 87.2 L702.9 90.6 L696.9 90.8 L692.3 93.4 L689.1 95.9 Z M713.0 77.0 L715.8 76.4 L720.4 75.9 L725.6 72.9 L716.7 68.1 L715.8 73.1 Z M610.2 159.6 L615.3 160.5 L622.4 167.9 L631.3 176.6 L634.8 179.9 L634.3 185.8 L631.6 186.1 L626.8 182.2 L621.7 174.3 L617.8 168.4 Z M641.9 169.0 L644.9 168.6 L650.9 165.4 L657.8 157.8 L661.5 157.8 L664.7 161.0 L662.2 170.0 L658.9 178.3 L657.6 181.2 L650.9 179.9 L644.5 179.2 Z M633.0 188.1 L639.4 187.7 L648.1 188.1 L654.3 190.2 L654.1 192.5 L644.0 191.1 L635.7 189.5 Z M665.8 174.8 L669.3 169.7 L678.5 169.0 L670.4 174.3 L673.9 181.7 L670.7 185.1 L667.9 180.5 Z M692.3 175.5 L699.2 174.6 L708.4 176.2 L715.3 178.5 L723.6 181.5 L730.5 186.5 L737.8 196.2 L729.6 195.5 L723.8 190.0 L719.0 193.9 L708.4 191.8 L707.5 185.1 L699.7 181.7 L694.6 178.9 Z M668.4 129.9 L672.3 130.6 L671.6 134.8 L676.2 143.5 L670.4 140.8 L668.4 138.9 L667.0 134.3 Z M671.6 156.4 L679.6 150.0 L681.9 156.4 L679.4 159.6 Z M574.8 150.0 L579.1 155.3 L577.8 158.2 L575.0 158.2 Z M669.3 114.5 L671.4 115.7 L668.8 121.9 L667.2 119.1 Z M788.2 251.6 L793.7 257.4 L801.5 259.2 L799.0 262.4 L792.6 267.5 L790.7 262.7 L792.6 257.6 Z M788.0 265.6 L791.7 268.4 L788.2 272.3 L784.8 274.8 L779.7 279.7 L773.9 278.3 L778.3 273.7 L785.4 268.6 Z" fill="#e2e2e2" stroke="#fff" stroke-width=".6"/>
+      <path d="M66.7 12.4 L66.7 33.8 L75.9 36.8 L83.9 39.1 L92.0 46.7 L97.7 55.2 L106.9 59.8 L172.5 59.8 L186.3 62.1 L196.6 65.5 L201.2 68.3 L201.2 75.9 L209.3 74.1 L215.0 71.3 L219.2 69.0 L227.7 69.0 L235.1 68.5 L236.9 63.7 L242.6 66.7 L250.7 68.3 L239.2 71.8 L253.0 66.2 L242.6 60.3 L239.2 59.3 L227.7 64.9 L239.2 57.0 L254.1 56.8 L262.9 52.9 L258.8 47.1 L249.5 42.5 L242.6 33.8 L231.1 36.8 L226.5 32.2 L211.6 29.0 L212.7 39.1 L215.0 43.7 L208.1 47.1 L209.3 54.0 L201.2 51.1 L194.3 45.5 L178.3 41.4 L173.6 36.8 L174.8 31.0 L188.6 24.1 L193.2 19.5 L203.5 14.9 L188.6 14.7 L170.2 16.1 L156.4 16.1 L142.6 14.7 L126.5 16.6 L112.7 12.9 L94.3 11.5 L80.5 13.8 Z M249.5 19.5 L239.2 29.9 L226.5 27.6 L211.6 24.1 L221.9 16.1 L207.0 11.5 L188.6 10.3 L193.2 4.6 L218.5 5.8 L230.0 10.3 Z M119.6 6.9 L138.0 4.6 L161.0 5.8 L156.4 13.8 L126.5 12.6 L110.4 8.0 Z M254.4 63.0 L269.1 65.1 L269.8 62.1 L263.3 53.8 L259.9 55.9 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M108.1 59.8 L172.5 59.8 L186.3 62.1 L196.6 65.5 L201.2 68.3 L201.2 75.9 L209.3 74.1 L215.0 71.3 L219.2 69.0 L227.7 69.0 L235.1 68.5 L236.9 63.7 L236.9 69.7 L230.0 72.4 L228.6 76.6 L220.8 79.3 L216.2 85.1 L217.3 91.5 L211.6 94.8 L204.7 100.0 L207.0 110.4 L206.1 114.5 L202.4 111.5 L200.6 105.8 L197.8 103.5 L186.3 103.0 L174.8 104.6 L167.4 109.2 L167.0 112.9 L162.1 109.2 L157.8 104.0 L150.6 104.6 L146.0 99.4 L135.7 100.5 L127.0 97.7 L121.7 97.7 L118.4 94.3 L113.6 92.9 L109.5 86.3 L105.8 79.6 L104.6 74.1 L105.8 66.0 L104.2 61.2 Z M66.7 12.4 L66.7 33.8 L75.9 36.8 L69.0 35.2 L55.2 33.3 L43.7 36.3 L36.8 40.3 L27.6 42.5 L16.1 46.5 L27.6 37.9 L18.4 34.7 L11.5 31.0 L12.6 27.1 L20.7 24.1 L9.2 21.8 L16.1 18.4 L9.2 14.3 L31.0 8.5 L46.0 10.3 Z" fill="#C8102E" stroke="#C8102E" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M377.9 57.5 L394.2 54.7 L394.9 51.3 L391.5 49.7 L390.5 47.8 L387.3 44.6 L386.4 40.0 L382.7 37.7 L379.5 37.7 L376.7 40.3 L378.1 43.0 L379.5 46.0 L383.9 46.2 L383.2 47.4 L384.1 49.7 L380.4 49.9 L381.6 52.2 L379.3 53.4 L383.4 54.3 L381.3 54.7 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M652.3 223.1 L653.7 233.0 L655.5 240.3 L655.5 249.8 L659.4 253.0 L662.4 253.0 L667.0 250.5 L675.3 250.5 L680.8 246.8 L693.0 244.9 L699.9 247.5 L702.0 251.8 L707.9 248.2 L712.1 255.5 L721.0 261.7 L727.5 262.2 L735.8 258.8 L738.3 251.4 L743.1 242.4 L743.4 232.3 L737.4 224.5 L727.7 216.0 L725.4 206.8 L721.3 205.4 L718.8 197.1 L716.7 202.2 L716.7 211.6 L713.0 213.2 L703.6 207.0 L705.9 200.6 L696.0 198.9 L690.5 202.2 L688.6 205.6 L678.5 205.8 L672.1 213.0 L669.3 217.3 L660.1 219.9 Z M723.8 266.1 L732.1 266.6 L731.4 271.9 L728.9 272.8 L725.4 270.5 Z" fill="#f1f1f1" stroke="#C8102E" stroke-width="1.4" stroke-linejoin="round"/>
+      <g font-family="Lora, Georgia, serif" font-size="14" text-anchor="middle">
+        <text x="161.0" y="87.8" fill="#fff">Season 1</text>
+        <text x="128" y="30" fill="#C8102E">Season 2</text>
+        <line x1="378.4" y1="48.3" x2="346.4" y2="26.299999999999997" stroke="#C8102E" stroke-width="1"/>
+        <text x="342.4" y="21.299999999999997" fill="#C8102E" text-anchor="end">Season 3</text>
+        <text x="699.2" y="235" fill="#C8102E">Season 4</text>
+      </g>
+    </svg>
+    <p class="gl-aud">Right now about 60% of klassy's social audience is in the US. The UK (6%), Canada (5%) and Australia (3%) come next<span class="asof">as of Dec. 2026</span>, and klassy already ships to the UK and Canada.</p>
+  </div>
+  <p class="gl-lead">Made Together grows one season at a time.</p>
+  <ol class="seasons">
+    <li><span class="lead">Season 1, winter 2027: across the US.</span> The open call goes to boutiques around the country that stock klassy through Faire. Press starts with the Orlando outlets that already know klassy and the chosen owner's hometown, then trade outlets like Modern Retail and Glossy.</li>
+    <li><span class="lead">Season 2: Canada.</span> Canadian owners can apply, and the capsule launches on Canada's Small Business Saturday, the same weekend as the US one.</li>
+    <li><span class="lead">Season 3: the UK.</span> The capsule launches on Small Business Saturday UK, the first Saturday in December. That campaign also profiles 100 small businesses nationally each year, which gives the chosen owner another way into the press.</li>
+    <li><span class="lead">Season 4: Australia.</span> The call opens to Australian owners.</li>
+  </ol>
+  <p class="gl-why"><span class="lead">Why it can scale.</span> Faire, which klassy already uses for wholesale, serves independent retailers in all four countries, so the owner's shop can stock the capsule wherever she is.</p>
+</section>
+
+<!-- 13. Instagram -->
+<section class="slide s-ig">
+  <h2 class="title">Instagram</h2>
+  <div class="split">
+    <div class="body">
+      <p class="intro">Every post uses a format klassy already does well.</p>
+      <p><span class="lead">Open-call reel</span> shot on Park Avenue, in the style of the Labor Day street shoot, with women in red holding signs that read "Run a small business? Design with us."</p>
+      <p><span class="lead">Collab posts</span> with the boutiques that stock klassy, so the call shows up on their feeds too.</p>
+      <p><span class="lead">A meet-the-maker carousel</span> shot in the chosen owner's shop, with her sketches next to klassy's.</p>
+      <p><span class="lead">Launch-week Stories</span> from Matcha K, with a poll on the drink name and a link to shop.</p>
+    </div>
+    <div class="visual">
+      <div class="phone">
+        <div class="ph-bar"><span>9:41</span></div>
+        <div class="post" aria-label="Instagram post mockup">
+        <div class="ig-head"><div class="ig-av"><img class="logo" data-asset src="assets/logo.png" alt="klassy. logo"></div><span class="ig-handle">klassy.</span></div>
+        <div class="ig-post">
+          <div class="t sk"><svg viewBox="0 0 200 240" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M78 28 Q100 74 122 28 L158 42 Q170 50 174 70 L192 200 L171 206 L148 100 L147 226 Q100 233 53 226 L52 100 L29 206 L8 200 L26 70 Q30 50 42 42 Z"/><path d="M66 92 Q83 112 100 98 Q117 112 134 92" stroke-width="1.6"/></svg></div>
+          <div class="t pk1"></div>
+          <div class="t pk2"></div>
+          <div class="t sk"><svg viewBox="0 0 200 240" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M80 24 L100 120 L120 24 L160 40 Q172 48 176 68 L194 214 L172 220 L150 104 L152 232 L104 232 L100 120 L96 232 L48 232 L50 104 L28 220 L6 214 L24 68 Q28 48 40 40 Z"/><circle cx="104" cy="150" r="2.4"/><circle cx="104" cy="178" r="2.4"/><circle cx="104" cy="206" r="2.4"/><path d="M48 214 H96 M104 214 H152" stroke-width="1.2"/></svg></div>
+          <div class="strip"><div class="h">Made Together</div><div class="s">Applications open. Run a small business? Design with us.</div></div>
+        </div>
+        <div class="ig-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.5 3.5 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-3.6-6.95A8.5 8.5 0 0 1 20.5 12z"/><path d="M20.5 12c0 1.6-.45 3.1-1.2 4.4L21 21l-4.6-1.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M22 3 9.2 10.6M22 3l-6.6 18-4.2-8.4L2.8 8.4z"/></svg>
+        </div>
+        <p class="ig-cap"><b>klassy</b> Calling all women who run small businesses! Apply to co-design our winter capsule. Link in bio. #MadeTogether</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. TikTok -->
+<section class="slide s-tt">
+  <h2 class="title">TikTok</h2>
+  <div class="tt-top">
+    <figure class="tt-chart">
+      <svg viewBox="0 0 520 260" role="img" aria-label="Bar chart: TikTok revenue $13K before, $146K four months later">
+        <g font-family="Playfair Display, Georgia, serif" text-anchor="middle">
+          <path d="M80 220 V212 a8 8 0 0 1 8 -8 H192 a8 8 0 0 1 8 8 V220 Z" fill="#C4C4C4"/>
+          <path d="M320 220 V48 a8 8 0 0 1 8 -8 H432 a8 8 0 0 1 8 8 V220 Z" fill="#C8102E"/>
+          <text x="140" y="190" font-size="38">$13K</text>
+          <text x="380" y="30" font-size="38">$146K</text>
+        </g>
+        <line x1="40" y1="220.5" x2="480" y2="220.5" stroke="#b5b5b5" stroke-width="1"/>
+        <g font-family="Lora, Georgia, serif" font-size="18" fill="#333" text-anchor="middle">
+          <text x="140" y="250">Before</text><text x="380" y="250">Four months later</text>
+        </g>
+      </svg>
+      <figcaption class="vcap">Source: Single Grain case study.</figcaption>
+    </figure>
+    <p class="intro">TikTok is klassy's biggest success story. Its TikTok revenue grew from $13K to $146K in four months once the brand went all in on ads and LIVEs!</p>
+  </div>
+  <div class="cols2 body">
+    <p><span class="lead">Natalie opens the call</span> on her own account, following up her viral padding Short.</p>
+    <p><span class="lead">TikTok Shop creators</span> who already post as #klassypartner each get paired with an applicant to film a day in her shop, in the #bakersoftiktok outfit format bakers already post.</p>
+    <p><span class="lead">The pick is revealed on a LIVE</span>, with the first capsule piece on TikTok Shop for viewers only.</p>
+    <p><span class="lead">Pack It Live</span> from the owner's shop on launch day, packing the first orders together.</p>
+  </div>
+</section>
+
+<!-- 14b. The Made Together box -->
+<section class="slide s-box">
+  <h2 class="title">The Made Together box</h2>
+  <div class="split">
+    <div class="body dense">
+      <p>Once the baker is picked, the capsule goes to popular baker creators. Boxes ship two weeks before launch so their posts land during launch week.</p>
+      <p class="box-h">In every box</p>
+      <ul class="box-list">
+        <li>A capsule piece in the creator's size, plus a second pad size to swap in</li>
+        <li>A handwritten note from the owner about why she designed it</li>
+        <li>A sketch card with her original drawing next to the finished piece</li>
+        <li>Millie's Swedish candy, a nod to klassy's past collab with Millie's Swedish Co.</li>
+        <li>A Matcha K packet of the drink named after her shop</li>
+        <li>A mini sign that says "Run a small business? Design with us," like the Park Avenue signs, for creators to hold up on camera</li>
+      </ul>
+      <p><span class="lead">Made for bakers:</span> a klassy. apron and a treat from the owner's bakery.</p>
+      <p><span class="lead">For journalists:</span> the same box, plus a card with a QR code to the digital press kit (Natalie's founder Short, the owner's bio and shop photos, capsule sketches, and launch-day details).</p>
+    </div>
+    <div class="visual box-vis">
+      <svg viewBox="0 0 600 600" role="img" aria-label="Overhead view of the open Made Together box: a lid with the klassy. wordmark and a pink Made Together sticker; red tissue holding a folded top with pads, a note, a sketch card, a Matcha K packet, candy and a mini sign">
+        <defs><filter id="bxsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".14"/></filter></defs>
+        <g transform="rotate(-3 300 85)" filter="url(#bxsh)">
+          <rect x="150" y="18" width="300" height="134" fill="#fff" stroke="#d6d6d6"/>
+          <rect x="158" y="26" width="284" height="118" fill="none" stroke="#efefef"/>
+          <text x="300" y="98" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="46" fill="#111">klassy.</text>
+          <circle cx="408" cy="124" r="34" fill="#F6D6DC" stroke="#e8b8c2"/>
+          <text x="408" y="121" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="12.5" fill="#111">Made</text>
+          <text x="408" y="136" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="12.5" fill="#111">Together</text>
+        </g>
+        <rect x="140" y="178" width="320" height="392" fill="#fff" stroke="#c9c9c9" filter="url(#bxsh)"/>
+        <rect x="152" y="190" width="296" height="368" fill="#C8102E"/>
+        <path d="M152 190 L300 300 L448 190 M152 558 L300 432 L448 558 M300 300 V432" fill="none" stroke="#9e0c24" stroke-width="1" opacity=".55"/>
+        <path d="M160 262 Q232 296 300 302 M440 270 Q372 306 300 302 M168 500 Q236 448 300 432" fill="none" stroke="#e45a70" stroke-width="1.2" opacity=".55"/>
+        <path d="M140 178 L182 178 L152 206 Z M460 178 L418 178 L448 206 Z M140 570 L180 570 L152 540 Z M460 570 L420 570 L448 540 Z" fill="#b00e29"/>
+        <g filter="url(#bxsh)">
+          <rect x="168" y="206" width="120" height="100" rx="3" fill="#232323"/>
+          <path d="M198 206 Q228 236 258 206" fill="none" stroke="#5e5e5e" stroke-width="1.5"/>
+          <path d="M190 220 V300 M266 220 V300" stroke="#3b3b3b" stroke-width="1"/>
+          <ellipse cx="318" cy="228" rx="21" ry="14" fill="#f3dccf" stroke="#d9bfaf"/>
+          <ellipse cx="320" cy="262" rx="21" ry="14" fill="#f3dccf" stroke="#d9bfaf"/>
+          <g transform="rotate(4 391 272)"><rect x="350" y="204" width="82" height="136" fill="#fff"/>
+            <g transform="translate(359 220) scale(.32)" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 28 Q100 74 122 28 L158 42 Q170 50 174 70 L192 200 L171 206 L148 100 L147 226 Q100 233 53 226 L52 100 L29 206 L8 200 L26 70 Q30 50 42 42 Z"/><path d="M66 92 Q83 112 100 98 Q117 112 134 92" stroke-width="1.2"/></g>
+            <line x1="360" y1="312" x2="422" y2="312" stroke="#d0d0d0"/><text x="391" y="328" text-anchor="middle" font-family="Lora, Georgia, serif" font-style="italic" font-size="10" fill="#888">Maya, no. 1</text></g>
+          <g transform="rotate(-5 220 364)"><rect x="170" y="330" width="100" height="68" fill="#fffdf8"/>
+            <path d="M182 348 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 M182 362 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 M182 376 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="#555" stroke-width="1.1"/>
+            <text x="206" y="392" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="12" fill="#333">xo, Maya</text></g>
+          <rect x="290" y="334" width="46" height="88" rx="2" fill="#86a36f"/><rect x="290" y="334" width="46" height="9" fill="#6d8a59"/>
+          <text transform="translate(317 380) rotate(-90)" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="12" fill="#fff">Matcha K</text>
+          <path d="M367 458 L358 451 L358 465 Z M393 458 L402 451 L402 465 Z" fill="#f6d6dc"/><ellipse cx="380" cy="458" rx="14" ry="9" fill="#F6D6DC" stroke="#e5b3bd"/>
+          <path d="M395 486 L386 479 L386 493 Z M421 486 L430 479 L430 493 Z" fill="#fff"/><ellipse cx="408" cy="486" rx="14" ry="9" fill="#fff" stroke="#ddd"/>
+          <path d="M365 512 L356 505 L356 519 Z M391 512 L400 505 L400 519 Z" fill="#f2a7b5"/><ellipse cx="378" cy="512" rx="14" ry="9" fill="#f2a7b5" stroke="#de8d9d"/>
+          <rect x="242" y="506" width="10" height="44" fill="#c9a879"/>
+          <rect x="172" y="438" width="150" height="70" fill="#fff" stroke="#dedede"/>
+          <text x="247" y="467" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13.5" fill="#111">Run a small business?</text>
+          <text x="247" y="487" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13.5" fill="#111">Design with us.</text>
+        </g>
+        <g stroke="#777" stroke-width=".9"><line x1="168" y1="252" x2="132" y2="252"/><line x1="174" y1="364" x2="132" y2="364"/><line x1="172" y1="472" x2="132" y2="472"/><line x1="432" y1="262" x2="470" y2="262"/><line x1="336" y1="378" x2="470" y2="378"/><line x1="422" y1="486" x2="470" y2="486"/></g>
+        <g fill="#777"><circle cx="168" cy="252" r="2"/><circle cx="174" cy="364" r="2"/><circle cx="172" cy="472" r="2"/><circle cx="432" cy="262" r="2"/><circle cx="336" cy="378" r="2"/><circle cx="422" cy="486" r="2"/></g>
+        <g font-family="Lora, Georgia, serif" font-size="13" fill="#333">
+          <g text-anchor="end"><text x="126" y="248">Capsule piece +</text><text x="126" y="264">a second pad size</text>
+            <text x="126" y="360">Handwritten note</text><text x="126" y="376">from the owner</text>
+            <text x="126" y="468">Mini sign for</text><text x="126" y="484">the camera</text></g>
+          <text x="476" y="258">Sketch card</text><text x="476" y="274">with her drawing</text>
+          <text x="476" y="374">Matcha K packet</text><text x="476" y="390">of her drink</text>
+          <text x="476" y="482">Millie's Swedish</text><text x="476" y="498">candy</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="notes">Aim for a mix of mid-size creators, the size klassy already works with most, and a few bigger baker creators. Ask them to post in formats they already use, like #bakersoftiktok outfit videos and bake-with-me videos.</div>
+</section>
+
+<!-- 15. X -->
+<section class="slide s-x">
+  <h2 class="title">X</h2>
+  <div class="x-wrap">
+    <div class="x-stage" id="x-stage">
+      <a class="x-fallback" href="https://x.com/Klassynetwork" target="_blank" rel="noopener"><img data-asset src="assets/x-profile.png" alt="@Klassynetwork on X"></a>
+      <div class="x-live"><a class="twitter-timeline" data-height="446" data-dnt="true" data-chrome="noheader nofooter" href="https://twitter.com/Klassynetwork">@Klassynetwork on X</a></div>
+    </div>
+  </div>
+  <p class="x-lede">klassy's X account has been quiet since April 2020 (108 followers <span class="asof" style="margin-left:0">as of Dec. 2026</span>), and klassyshop.com only links to Instagram and TikTok. Here, X has one job: reaching reporters and small business owners.</p>
+  <div class="x-pts">
+    <p>Refresh the profile with the current klassy. logo, since it still shows the old KN mark.</p>
+    <p>The first post since 2020 is the open-call thread, tagging the boutiques that stock klassy.</p>
+    <p>On launch day, post live from the Park Avenue shoot and reply to #SmallBusinessSaturday posts from other women-run shops.</p>
+  </div>
+</section>
+
+<!-- 16. Measure -->
+<section class="slide s-measure">
+  <h2 class="title">What I'd measure</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Channel</th><th>Starting point</th></tr></thead>
+    <tbody>
+      <tr><td>Open-call applications</td><td>Instagram, TikTok and X</td><td>New</td></tr>
+      <tr><td>Views on campaign videos</td><td>TikTok</td><td>Recent median of about 1,127 views <span class="asof" style="font-size:.8em;margin-left:0">(as of Dec. 2026)</span></td></tr>
+      <tr><td>New followers from partner audiences</td><td>Instagram and TikTok</td><td>Live counts (see note)</td></tr>
+      <tr><td>Impressions, reposts and new followers</td><td>X</td><td>Live count (see note)</td></tr>
+      <tr><td>Press placements</td><td>Earned media</td><td>Mostly product roundups and one Winter Park column</td></tr>
+      <tr><td>Capsule sell-through</td><td>Website, TikTok Shop and store</td><td>New</td></tr>
+      <tr><td>Posts from creator and press boxes</td><td>Instagram, TikTok and press</td><td>New</td></tr>
+    </tbody>
+  </table>
+  <p class="tnote">Every metric is measured against klassy's own starting point. No made-up targets.</p>
+  <div class="live">
+    <div class="tt-box">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@klassy" data-unique-id="klassy" data-embed-type="creator">
+        <section><a class="linkcard" target="_blank" rel="noopener" href="https://www.tiktok.com/@klassy?refer=creator_embed"><span class="lc-k">TikTok</span><span class="lc-t">@klassy</span><span class="lc-u">tiktok.com/@klassy</span></a></section>
+      </blockquote>
+    </div>
+    <a class="linkcard ig-card" href="https://www.instagram.com/klassy" target="_blank" rel="noopener"><span class="lc-k">Instagram</span><span class="lc-t">@klassy</span><span class="lc-u">instagram.com/klassy</span></a>
+  </div>
+</section>
+
+<!-- 17. Thank you -->
+<section class="slide s-thanks center">
+  <h1>Thank you so much for reading!</h1>
+  <div class="rule"></div>
+  <div class="name">Simran Ahuja</div>
+  <a class="site" href="https://simranahuja.com" target="_blank" rel="noopener">simranahuja.com</a>
+</section>
+
+<!-- 18. Works Cited -->
+<section class="slide s-cited">
+  <h2 class="title">Works Cited</h2>
+  <ol>
+    <li>"Klassy Network: 215 Creators and Their Recent Posts." <i>Beacons</i>, <a href="https://universe.beacons.ai/brands/klassy-network" target="_blank" rel="noopener">universe.beacons.ai/brands/klassy-network</a>. Accessed Dec. 2026.</li>
+    <li>"Klassy Network Reviews and Experiences." <i>Image Review</i>, <a href="https://imagereview.com/company/klassy-network" target="_blank" rel="noopener">imagereview.com/company/klassy-network</a>. Accessed Dec. 2026.</li>
+    <li>Klassy Network. <i>Klassy Network</i>, <a href="https://klassyshop.com" target="_blank" rel="noopener">klassyshop.com</a>. Accessed Dec. 2026.</li>
+    <li>Klassy Network [@Klassynetwork]. <i>X</i>, <a href="https://x.com/Klassynetwork" target="_blank" rel="noopener">x.com/Klassynetwork</a>. Accessed Dec. 2026.</li>
+    <li>klassy [@klassy]. <i>Instagram</i>, <a href="https://instagram.com/klassy" target="_blank" rel="noopener">instagram.com/klassy</a>. Accessed Dec. 2026.</li>
+    <li>klassy [@klassy]. <i>TikTok</i>, <a href="https://tiktok.com/@klassy" target="_blank" rel="noopener">tiktok.com/@klassy</a>. Accessed Dec. 2026.</li>
+    <li>Kutcher, Jenna. "Boost Your Sales With Problem-Aware Content Creation." <i>The Goal Digger Podcast</i>, <a href="https://jennakutcherblog.com/natalierogerssoto" target="_blank" rel="noopener">jennakutcherblog.com/natalierogerssoto</a>. Accessed Dec. 2026.</li>
+    <li>Rogers Soto, Natalie. "THIS WAS ME! Then I Started My Clothing Line." <i>YouTube</i>, 13 June 2022, <a href="https://youtube.com/shorts/Hv5k07uo4Ug" target="_blank" rel="noopener">youtube.com/shorts/Hv5k07uo4Ug</a>.</li>
+    <li>Single Grain. "How Klassy Network Generated $132K in Revenue by Diversifying Into TikTok." <i>Single Grain</i>, <a href="https://singlegrain.com/case-studies/klassy-network-tiktok" target="_blank" rel="noopener">singlegrain.com/case-studies/klassy-network-tiktok</a>. Accessed Dec. 2026.</li>
+    <li>Single Grain. "Optimized TikTok Strategy Drives +1023% Revenue Lift from Paid Media in Just Four Months for Klassy Network." <i>Single Grain</i>, Nov. 2024, <a href="https://www.singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf" target="_blank" rel="noopener">https://www.singlegrain.com/wp-content/uploads/2024/11/klassy-tiktok-strategy-case-study.pdf</a>.</li>
+    <li>Thea, Felix. "7 Tips for Scaling From a 7 Figure Business." <i>Shopify Blog</i>, 6 Oct. 2020, <a href="https://shopify.com/blog/klassy-network-social-marketing" target="_blank" rel="noopener">shopify.com/blog/klassy-network-social-marketing</a>.</li>
+  </ol>
+</section>
+
+</main>
+
+<div id="counter"></div>
+<div id="notes" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- Missing assets: gray box with the file name ---------- */
+  function missing(img){
+    var box=document.createElement('div');
+    box.className='asset-missing '+img.className;
+    box.textContent=img.getAttribute('src');
+    img.replaceWith(box);
+  }
+  document.querySelectorAll('img[data-asset]').forEach(function(img){
+    if(img.complete && img.naturalWidth===0) missing(img);
+    else img.addEventListener('error',function(){missing(img)});
+  });
+
+  /* ---------- Link card helper ---------- */
+  function card(kind,title,url){
+    var a=document.createElement('a');
+    a.className='linkcard'; a.href=url; a.target='_blank'; a.rel='noopener';
+    a.innerHTML='<span class="lc-k"></span><span class="lc-t"></span><span class="lc-u"></span>';
+    a.children[0].textContent=kind; a.children[1].textContent=title;
+    a.children[2].textContent=url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+    return a;
+  }
+
+  /* ---------- Build slide-5 thumbnails ---------- */
+  document.querySelectorAll('.thumb').forEach(function(t){
+    var inner=document.createElement('div'); inner.className='thumb-in'; t.appendChild(inner);
+    if(t.dataset.yt){
+      var y=document.createElement('div'); y.className='yt'; y.dataset.yt=t.dataset.yt; inner.appendChild(y);
+    } else if(t.dataset.ig){
+      var bq=document.createElement('blockquote');
+      bq.className='instagram-media';
+      bq.setAttribute('data-instgrm-permalink',t.dataset.ig+'?utm_source=ig_embed');
+      bq.setAttribute('data-instgrm-version','14');
+      bq.appendChild(card('Instagram',t.title||'View this post on Instagram',t.dataset.ig));
+      inner.appendChild(bq);
+    }
+  });
+
+  /* ---------- Slide 5b: YouTube Shorts as plain youtube.com/embed iframes, link card underneath ---------- */
+  var shorts=[].slice.call(document.querySelectorAll('.short'));
+  shorts.forEach(function(el){
+    el.appendChild(card('YouTube','Watch on YouTube','https://www.youtube.com/shorts/'+el.dataset.yt));
+    if(!/^https?:/.test(location.protocol)) return; /* YouTube refuses to play without a web origin */
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/'+el.dataset.yt+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    f.title='YouTube Short'; f.loading='lazy';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true; el.appendChild(f);
+  });
+  /* If the page's security policy blocks YouTube frames, keep the link cards visible. */
+  document.addEventListener('securitypolicyviolation',function(e){
+    if(/youtube/.test(e.blockedURI||'')) shorts.forEach(function(el){el.classList.add('failed')});
+  });
+
+  /* ---------- YouTube: card first, player on top when it loads ---------- */
+  var ytEls=[].slice.call(document.querySelectorAll('.yt'));
+  var players=[];
+  ytEls.forEach(function(el){
+    var url='https://www.youtube.com/shorts/'+el.dataset.yt;
+    el.appendChild(card('YouTube',el.dataset.label||'Watch on YouTube',url));
+    var slot=document.createElement('div'); el.appendChild(slot); el._slot=slot;
+  });
+  window.onYouTubeIframeAPIReady=function(){
+    ytEls.forEach(function(el){
+      var vars={rel:0,playsinline:1,modestbranding:1};
+      if(/^https?:/.test(location.protocol)) vars.origin=location.origin;
+      var p=new YT.Player(el._slot,{videoId:el.dataset.yt,width:'100%',height:'100%',playerVars:vars,
+        events:{onError:function(){el.classList.add('failed')}}});
+      players.push(p);
+    });
+  };
+
+  /* ---------- Navigation ---------- */
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var deck=document.getElementById('deck');
+  var counter=document.getElementById('counter');
+  var notes=document.getElementById('notes');
+  var cur=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1600,window.innerHeight/900);
+    deck.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  function renderNotes(){
+    var n=slides[cur].querySelector('.notes');
+    notes.innerHTML='<div class="nh">Speaker notes · slide '+(cur+1)+'</div>'+(n?'<div></div>':'<div class="empty">No notes for this slide.</div>');
+    if(n) notes.lastChild.textContent=n.textContent.trim();
+  }
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(i!==cur){
+      players.forEach(function(p){try{p.pauseVideo()}catch(e){}});
+      shorts.forEach(function(el){var f=el.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')});
+    }
+    cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    counter.textContent=(i+1)+' / '+slides.length;
+    renderNotes();
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){show(0)} else if(k==='End'){show(slides.length-1)}
+    else if(k==='n'||k==='N'){notes.classList.toggle('open')}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a,button,iframe,blockquote,.yt,.short,.tt-box,.x-stage,#notes')) return;
+    if(window.getSelection && String(window.getSelection())) return;
+    if(e.clientX < window.innerWidth*0.25) show(cur-1); else show(cur+1);
+  });
+  window.addEventListener('resize',fit);
+  fit();
+  var start=parseInt((location.hash||'').slice(1),10);
+  cur=-1; show(isNaN(start)?0:start-1);
+
+  /* ---------- X: show the live timeline only if it actually renders ---------- */
+  var xStage=document.getElementById('x-stage'), tries=0;
+  var xTimer=setInterval(function(){
+    var f=xStage.querySelector('.x-live iframe');
+    if(f && f.offsetHeight>200){xStage.classList.add('live');clearInterval(xTimer)}
+    if(++tries>20) clearInterval(xTimer);
+  },1000);
+})();
+</script>
+
+<!-- Embed scripts, each loaded once -->
+<script async src="https://www.youtube.com/iframe_api"></script>
+<script async src="https://www.instagram.com/embed.js"></script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>

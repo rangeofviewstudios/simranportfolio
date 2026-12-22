@@ -4,7 +4,7 @@ export const site = {
   name: 'Simran Ahuja',
   role: 'Marketing Portfolio',
   description:
-    'Simran Ahuja: understanding people, building brands that resonate. Content Designer at Range of View Studios, studying International Business and Marketing at UGA.',
+    'Simran Ahuja: I study why people love the brands they love, and I build marketing around it. Content Designer at Range of View Studios, studying International Business and Marketing at UGA.',
   // TODO: confirm the production domain before launch.
   url: 'https://simranahuja.com',
   email: 'simranahuja8193@gmail.com',
@@ -16,7 +16,7 @@ export const site = {
 };
 
 export const hero = {
-  headline: 'I write and design content for brands and the people who follow them.',
+  headline: 'I study why people love the brands they love, and I build marketing around it.',
   byline: [
     'Content Designer at Range of View Studios',
     'Based in Atlanta, GA',
