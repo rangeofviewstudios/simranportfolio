@@ -292,6 +292,110 @@ blockquote.tiktok-embed > section{height:100%}
 .proposal{margin:10px 0 0;line-height:1.2}
 .slide > .proposal + *{margin-top:10px}
 
+/* =================== Readability pass: bigger type, less empty space =================== */
+.body{font-size:24px}
+.body.dense{font-size:21px}
+.intro{font-size:36px}
+.small{font-size:18px}
+.vcap{font-size:16px}
+.foot{font-size:17px}
+.kicker{font-size:16px}
+.asof{font-size:.66em}
+
+/* 1 + 20 */
+.s-title .sub{font-size:32px;max-width:1000px}
+.s-title .disclaimer{font-size:19px}
+.s-thanks h1{font-size:104px}
+.s-thanks .name{font-size:40px}
+.s-thanks .site{font-size:26px}
+
+/* 2: About, the text fills the slide */
+.s-about .cols2{margin-top:48px;column-gap:72px;grid-template-columns:1fr 1.45fr}
+.s-about .body{font-size:38px;line-height:1.5}
+.s-about .cols2 > *{padding-top:26px}
+
+/* 3 */
+.s-meet .lede{font-size:34px}
+.s-meet .vcap{font-size:17px}
+
+/* 4 */
+.s-web .site-card .url{font-size:20px}
+.s-web .links{font-size:21px}
+
+/* 5-7 */
+.s-master .q{font-size:24px}
+.mc-group{font-size:30px}
+.mc-lbl{font-size:17px}
+.mc-fig figcaption{font-size:15px}
+
+/* 8 */
+.s-brand .body{font-size:30px}
+.s-brand .credit{font-size:18px}
+
+/* 9 */
+.s-aud .body.dense{font-size:20px}
+.chart-title{font-size:26px}
+
+/* 10: what I ruled out */
+.s-ruled .intro{font-size:34px;margin-bottom:30px}
+.s-ruled .cols2{row-gap:34px}
+.s-ruled .x{font-size:30px}
+.s-ruled .why{font-size:21px;margin-top:6px}
+
+/* 11: the gap */
+.s-gap .intro{font-size:36px}
+.gap-t th{font-size:28px}
+.gap-t td{font-size:23px;padding:18px 0}
+
+/* 12: the idea (tight slide: modest bump) */
+.s-idea .visual{height:440px}
+.pdp .img{height:270px}
+.pdp .pt{font-size:22px}
+.pdp .by{font-size:14px}
+.pdp .note{font-size:12px}
+.pdp .avail{font-size:13px}
+.pdp .maker{font-size:15px}
+.pdp .maker h4{font-size:18px}
+.tl-h{font-size:26px;margin:20px 0 14px}
+.htl li{font-size:17px}
+
+/* 13: reach */
+.s-reach .cols2{margin-top:30px;row-gap:44px}
+.s-reach .body{font-size:27px}
+
+/* 14: where this could go next */
+.gl-aud{font-size:27px}
+.gl-lead{font-size:28px;margin:28px 0 16px}
+.gl-pts p{font-size:21px}
+
+/* 15: Instagram */
+.s-ig .body{font-size:24px}
+
+/* 16: TikTok */
+.s-tt .intro{font-size:34px}
+.s-tt .body{font-size:23px}
+
+/* 17: the box */
+.box-list li{font-size:19px}
+
+/* 18: X, the image large in the middle with the text on both sides */
+.x-layout{display:grid;grid-template-columns:minmax(0,1fr) 640px minmax(0,1fr);gap:52px;align-items:center}
+.s-x .x-wrap{width:640px;height:620px;margin:0;padding:0;border:0;background:none}
+.s-x .x-fallback img{border:1px solid var(--line)}
+.s-x .x-lede{margin:0;max-width:none;text-align:left;font-family:var(--serif-h);font-size:26px;line-height:1.45}
+.s-x .x-lede .asof{font-family:var(--serif-b)}
+.s-x .x-pts{display:flex;flex-direction:column;gap:26px;margin:0}
+.s-x .x-pts p{font-size:20px;line-height:1.5;padding-top:12px}
+
+/* 19: measure */
+.s-measure table{font-size:21px}
+.s-measure th{font-size:22px}
+.s-measure td{padding:10px 16px 10px 0}
+.s-measure .tnote{font-size:17px}
+.s-measure .live .linkcard .lc-t{font-size:28px}
+.s-measure .live .linkcard .lc-u{font-size:16px}
+
+
 /* ---------- Chrome: counter + notes ---------- */
 #counter{position:fixed;right:18px;bottom:14px;font:13px var(--serif-b);color:#8a8a8a;z-index:20;letter-spacing:.06em;pointer-events:none}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fff;border-top:2px solid var(--red);box-shadow:0 -10px 30px rgba(0,0,0,.12);padding:18px 28px 26px;font:18px/1.55 var(--serif-b);z-index:30;display:none}
@@ -500,7 +604,7 @@ blockquote.tiktok-embed > section{height:100%}
     <thead><tr><th>What's true now</th><th class="arr"></th><th>Where Made Together comes in</th></tr></thead>
     <tbody>
       <tr><td>Collabs happen once and end. Meimei, Millie's and the Tremble pop-up were each a single moment.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>A new owner every season, so there's always a next collab.</td></tr>
-      <tr><td>You can only try klassy on in one place, the Winter Park store.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>The capsule also hangs in the owner's shop and in boutiques that stock klassy through Faire.</td></tr>
+      <tr><td>You can only try klassy on in one place, the Winter Park store.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>The capsule also hangs in the owner's shop and in boutiques that already carry klassy.</td></tr>
       <tr><td>Press stays in Orlando. Apart from product reviews, the stories are local ones.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Every owner brings a hometown story, and trade press gets a new angle.</td></tr>
       <tr><td>About 60% of the social audience is in the US.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Later seasons open the call to Canada, the UK and Australia.</td></tr>
       <tr><td>Tanks sell best in warm months, so winter is quiet.</td><td class="arr"><svg viewBox="0 0 44 14" width="44" height="14" aria-hidden="true"><path d="M1 7H40M33 1.5L40 7L33 12.5" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>The first capsule is long sleeves and layers, launching in November.</td></tr>
@@ -517,7 +621,7 @@ blockquote.tiktok-embed > section{height:100%}
     <div class="body dense">
       <p><span class="lead">Made Together</span> is a seasonal open call for women who run small businesses. Each season, klassy would pick one owner to co-design a capsule with its design team, built around how she works and what she loves to wear.</p>
       <p>Picture a baker who opens her shop at 5 a.m. She runs hot by the ovens and cold at the front counter, so she wants a long-sleeve layer that pushes up and stays put. The capsule launches under the owner's first name, and her story sits on the product page next to the design!</p>
-      <p><span class="lead">Where it could sell.</span> On klassyshop.com, in the Winter Park store, and possibly on a rack in the owner's own shop, since klassy already sells wholesale to boutiques on Faire.</p>
+      <p><span class="lead">Where it could sell.</span> On klassyshop.com, in the Winter Park store, and possibly on a rack in the owner's own shop, since klassy already sells wholesale to boutiques.</p>
     </div>
     <div class="visual">
       <div class="pdp" aria-label="Product page mockup">
@@ -546,7 +650,7 @@ blockquote.tiktok-embed > section{height:100%}
     <li><span class="lead">August to October.</span> The owner and the design team work through samples, and every fitting becomes content.</li>
     <li><span class="lead">November 27, 2027.</span> The winter capsule launches on Small Business Saturday, in Winter Park and in her shop at the same time!</li>
   </ol>
-  <div class="notes">Winter is on purpose. klassy's tanks do their best in warm months, so a long-sleeve and layering capsule gives the cooler months a launch. Stocking the owner's shop uses a system that already exists, since klassy sells wholesale to boutiques on Faire. The baker example comes from real #bakersoftiktok outfit videos, where bakers layer for hot ovens and a cooler front counter.</div>
+  <div class="notes">Winter is on purpose. klassy's tanks do their best in warm months, so a long-sleeve and layering capsule gives the cooler months a launch. Stocking the owner's shop uses a system that already exists, since klassy already sells wholesale to boutiques. The baker example comes from real #bakersoftiktok outfit videos, where bakers layer for hot ovens and a cooler front counter.</div>
 </section>
 
 <!-- 11. Reach -->
@@ -555,7 +659,7 @@ blockquote.tiktok-embed > section{height:100%}
   <p class="kicker proposal">My proposal</p>
   <div class="cols2 body">
     <p><span class="lead">Her regulars meet klassy in person.</span> The capsule hangs in the owner's shop, so her customers try it on in a place they already trust.</p>
-    <p><span class="lead">The boutiques that already sell klassy spread the call.</span> klassy could send the open call to its Faire stockists first. Those owners are exactly who the call is for, and they share it with their own followers.</p>
+    <p><span class="lead">The boutiques that already sell klassy spread the call.</span> klassy could send the open call to the boutiques that carry it first. Those owners are exactly who the call is for, and they share it with their own followers.</p>
     <p><span class="lead">A Matcha K drink named for her shop.</span> During launch month, the café inside the Winter Park store serves a drink named after the owner's business, which gives Orlando press and TikTokers a reason to stop by.</p>
     <p class="limit"><span class="lead">The honest limit.</span> Most of these new people will already like small, women-run brands. That's a big group right next to klassy's world, and a great place to grow.</p>
   </div>
@@ -579,7 +683,7 @@ blockquote.tiktok-embed > section{height:100%}
   <div class="gl-pts">
     <p><span class="lead">Canada.</span> Canada has its own Small Business Saturday on the same weekend as the US one.</p>
     <p><span class="lead">The UK.</span> Small Business Saturday UK is the first Saturday in December, which would give a UK season a natural launch date.</p>
-    <p><span class="lead">Faire makes it possible.</span> klassy already uses Faire for wholesale, and Faire serves independent retailers in all of these countries.</p>
+    <p><span class="lead">klassy already ships there.</span> Orders to the UK and Canada already go out, so a season there wouldn't start from zero.</p>
   </div>
 </section>
 
@@ -726,17 +830,19 @@ blockquote.tiktok-embed > section{height:100%}
 <section class="slide s-x">
   <h2 class="title">X</h2>
   <p class="kicker proposal">My proposal</p>
-  <div class="x-wrap">
-    <div class="x-stage" id="x-stage">
-      <a class="x-fallback" href="https://x.com/Klassynetwork" target="_blank" rel="noopener"><img data-asset src="assets/x-profile.png" alt="@Klassynetwork on X"></a>
-      <div class="x-live"><a class="twitter-timeline" data-height="446" data-dnt="true" data-chrome="noheader nofooter" href="https://twitter.com/Klassynetwork">@Klassynetwork on X</a></div>
+  <div class="x-layout">
+    <p class="x-lede">klassy's X account has been quiet since April 2020 (108 followers <span class="asof" style="margin-left:0">as of Dec. 2026</span>), and klassyshop.com only links to Instagram and TikTok. Here, X has one job: reaching reporters and small business owners.</p>
+    <div class="x-wrap">
+      <div class="x-stage" id="x-stage">
+        <a class="x-fallback" href="https://x.com/Klassynetwork" target="_blank" rel="noopener"><img data-asset src="assets/x-profile.png" alt="@Klassynetwork on X"></a>
+        <div class="x-live"><a class="twitter-timeline" data-height="618" data-dnt="true" data-chrome="noheader nofooter" href="https://twitter.com/Klassynetwork">@Klassynetwork on X</a></div>
+      </div>
     </div>
-  </div>
-  <p class="x-lede">klassy's X account has been quiet since April 2020 (108 followers <span class="asof" style="margin-left:0">as of Dec. 2026</span>), and klassyshop.com only links to Instagram and TikTok. Here, X has one job: reaching reporters and small business owners.</p>
-  <div class="x-pts">
+    <div class="x-pts">
     <p>Refresh the profile with the current klassy. logo, since it still shows the old KN mark.</p>
     <p>The first post since 2020 is the open-call thread, tagging the boutiques that stock klassy.</p>
     <p>On launch day, post live from the Park Avenue shoot and reply to #SmallBusinessSaturday posts from other women-run shops.</p>
+  </div>
   </div>
 </section>
 
@@ -768,7 +874,7 @@ blockquote.tiktok-embed > section{height:100%}
 
 <!-- 17. Thank you -->
 <section class="slide s-thanks center">
-  <h1>Thank you so much for reading!</h1>
+  <h1>Thank you for reading!</h1>
   <div class="rule"></div>
   <div class="name">Simran Ahuja</div>
   <a class="site" href="https://simranahuja.com" target="_blank" rel="noopener">simranahuja.com</a>
@@ -786,7 +892,6 @@ blockquote.tiktok-embed > section{height:100%}
     <li>klassy [@klassy]. <i>Instagram</i>, <a href="https://instagram.com/klassy" target="_blank" rel="noopener">instagram.com/klassy</a>. Accessed Dec. 2026.</li>
     <li>klassy [@klassy]. <i>TikTok</i>, <a href="https://tiktok.com/@klassy" target="_blank" rel="noopener">tiktok.com/@klassy</a>. Accessed Dec. 2026.</li>
     <li>"Klassy Opening in Winter Park With Built-In Bra Apparel and Matcha Café." <i>Central Florida Lifestyle</i>, <a href="https://centralfloridalifestyle.com/?p=70602" target="_blank" rel="noopener">centralfloridalifestyle.com/?p=70602</a>. Accessed Dec. 2026.</li>
-    <li>"Klassy Wholesale." <i>Faire</i>, <a href="https://faire.com/brand/b_m9447fugy4" target="_blank" rel="noopener">faire.com/brand/b_m9447fugy4</a>. Accessed Dec. 2026.</li>
     <li>Kutcher, Jenna. "Boost Your Sales With Problem-Aware Content Creation." <i>The Goal Digger Podcast</i>, <a href="https://jennakutcherblog.com/natalierogerssoto" target="_blank" rel="noopener">jennakutcherblog.com/natalierogerssoto</a>. Accessed Dec. 2026.</li>
     <li>Morris, Bob. "Column: The Uplifting Story of One Park Ave Shop." <i>Winter Park Voice</i>, 26 Aug. 2026, <a href="https://winterparkvoice.com/column-the-uplifting-story-of-one-park-ave-shop/" target="_blank" rel="noopener">winterparkvoice.com/column-the-uplifting-story-of-one-park-ave-shop/</a>.</li>
     <li>Rogers Soto, Natalie. "THIS WAS ME! Then I Started My Clothing Line." <i>YouTube</i>, 13 June 2022, <a href="https://youtube.com/shorts/Hv5k07uo4Ug" target="_blank" rel="noopener">youtube.com/shorts/Hv5k07uo4Ug</a>.</li>
@@ -795,7 +900,6 @@ blockquote.tiktok-embed > section{height:100%}
     <li><i>Small Business Saturday UK</i>, <a href="https://smallbusinesssaturdayuk.com" target="_blank" rel="noopener">smallbusinesssaturdayuk.com</a>. Accessed Dec. 2026.</li>
     <li>Thea, Felix. "7 Tips for Scaling From a 7 Figure Business." <i>Shopify Blog</i>, 6 Oct. 2020, <a href="https://shopify.com/blog/klassy-network-social-marketing" target="_blank" rel="noopener">shopify.com/blog/klassy-network-social-marketing</a>.</li>
     <li>"UCF College of Business to Honor Notable Alumni at 26th Annual Hall of Fame Ceremony." <i>UCF News</i>, 2026, <a href="https://ucf.edu/news/ucf-college-of-business-to-honor-notable-alumni-at-26th-annual-hall-of-fame-ceremony/" target="_blank" rel="noopener">ucf.edu/news/ucf-college-of-business-to-honor-notable-alumni-at-26th-annual-hall-of-fame-ceremony/</a>.</li>
-    <li>"Where Is Faire Available?" <i>Faire Help Center</i>, <a href="https://faire.com/support/articles/360016111311" target="_blank" rel="noopener">faire.com/support/articles/360016111311</a>. Accessed Dec. 2026.</li>
     <li>"Working at a Bakery Outfit." <i>TikTok</i>, <a href="https://tiktok.com/discover/working-at-a-bakery-outfit" target="_blank" rel="noopener">tiktok.com/discover/working-at-a-bakery-outfit</a>. Accessed Dec. 2026.</li>
   </ol>
 </section>
