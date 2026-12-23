@@ -911,6 +911,10 @@ blockquote.tiktok-embed > section{height:100%}
 
 <script>
 (function(){
+  /* ?only#N: embedded on the website as slide N alone. The other slides are dropped first, so only that slide's embeds load. */
+  var onlyN=/[?&]only\b/.test(location.search)?parseInt((location.hash||'').slice(1),10):NaN;
+  if(!isNaN(onlyN)) [].slice.call(document.querySelectorAll('.slide')).forEach(function(s,k){if(k!==onlyN-1)s.remove()});
+
   /* ---------- Missing assets: gray box with the file name ---------- */
   function missing(img){
     var box=document.createElement('div');
@@ -988,6 +992,9 @@ blockquote.tiktok-embed > section{height:100%}
   var counter=document.getElementById('counter');
   var notes=document.getElementById('notes');
   var cur=0;
+  /* ?only: embedded on the website as one fixed slide, so clicks and keys don't move away from it */
+  var only=/[?&]only\b/.test(location.search);
+  if(only) counter.style.display='none';
   function fit(){
     var s=Math.min(window.innerWidth/1600,window.innerHeight/900);
     deck.style.transform='translate(-50%,-50%) scale('+s+')';
@@ -998,6 +1005,7 @@ blockquote.tiktok-embed > section{height:100%}
     if(n) notes.lastChild.textContent=n.textContent.trim();
   }
   function show(i){
+    if(only && cur!==-1) return;
     i=Math.max(0,Math.min(slides.length-1,i));
     if(i!==cur){
       players.forEach(function(p){try{p.pauseVideo()}catch(e){}});
@@ -1007,7 +1015,7 @@ blockquote.tiktok-embed > section{height:100%}
     slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
     counter.textContent=(i+1)+' / '+slides.length;
     renderNotes();
-    history.replaceState(null,'','#'+(i+1));
+    if(!only) history.replaceState(null,'','#'+(i+1));
   }
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
@@ -1029,7 +1037,7 @@ blockquote.tiktok-embed > section{height:100%}
 
   /* ---------- X: show the live timeline only if it actually renders ---------- */
   var xStage=document.getElementById('x-stage'), tries=0;
-  var xTimer=setInterval(function(){
+  var xTimer=xStage && setInterval(function(){
     var f=xStage.querySelector('.x-live iframe');
     if(f && f.offsetHeight>200){xStage.classList.add('live');clearInterval(xTimer)}
     if(++tries>20) clearInterval(xTimer);

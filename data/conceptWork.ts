@@ -7,63 +7,103 @@ export const conceptWorkLive: boolean = true;
 
 export type Copy = string | { myCopy: string };
 
-// Slides live in /public/concept-work/made-together/ as slide-01.png, slide-02.png, ...
-// Until a file exists, a grey box with its file name shows in its place.
+// Still images of deck slides, used only by the homepage card (a link can't hold live embeds).
+// Made by screenshotting the deck at 1600x900. Retake them if those slides change.
 export const slideDir = '/concept-work/made-together';
 
 export type Slide = { file: string; alt: string };
 
-// alt text names each slide's place in the deck. Edit it to describe what is on the slide once the images are in.
+// The first four sit in the homepage card's stack, slide-01 on top.
 export const slides: Slide[] = [
-  { file: 'slide-01.png', alt: 'Made Together deck, slide 1: cover' },
-  { file: 'slide-02.png', alt: 'Made Together deck, slide 2: Instagram rollout' },
-  { file: 'slide-03.png', alt: 'Made Together deck, slide 3: TikTok rollout' },
-  { file: 'slide-04.png', alt: 'Made Together deck, slide 4: X rollout' },
-  { file: 'slide-05.png', alt: 'Made Together deck, slide 5: measuring it' },
+  { file: 'slide-01.png', alt: 'Made Together deck, cover: a seasonal open call for small women-run businesses' },
+  { file: 'slide-15.png', alt: 'Made Together deck, Instagram slide with a phone mockup of the open-call post' },
+  { file: 'slide-16.png', alt: 'Made Together deck, TikTok slide with klassy’s TikTok revenue chart' },
+  { file: 'slide-18.png', alt: 'Made Together deck, X slide with klassy’s X profile' },
 ];
+
+// The live deck, served from made-together-deck/ by scripts/copy-deck.mjs.
+// The case study page embeds single slides from it by number, so the Instagram, TikTok and YouTube embeds play.
+export const deckHref = '/made-together';
+
+export type DeckRef = { n: number; title: string };
 
 export const madeTogether = {
   slug: 'made-together',
   href: '/concept-work/made-together',
   title: 'Made Together',
-  label: 'Spec campaign for Klassy',
+  label: 'Spec campaign for klassy.',
   tags: ['Brand Strategy', 'Social Media', 'PR'],
-  summary: { myCopy: 'one-line summary' } as Copy,
+  summary: 'A seasonal open call for small women-run businesses to co-design a capsule with klassy.' as Copy,
 
-  subtitle: 'A spec campaign for Klassy',
-  disclaimer: { myCopy: 'spec disclaimer, it says this is unsolicited and I’m not affiliated with Klassy' } as Copy,
+  subtitle: 'A spec campaign for klassy.',
+  disclaimer:
+    'Made Together is a spec campaign. I created it on my own for a brand I admire, without being hired or asked. I’m not affiliated with Klassy Network.' as Copy,
 
-  brand: { myCopy: 'one-sentence brand description' } as Copy,
+  brand:
+    'klassy. is a women’s clothing brand best known for tops with built-in support, sold mainly to women in their mid-20s to mid-40s and known for standout social media marketing. Founder Natalie Rogers Soto’s video about moving pads into her tops has 8.9 million views.' as Copy,
+  brandSlides: [{ n: 3, title: 'Meet klassy, with the founder video' }] as DeckRef[],
 
   found: {
-    intro: { myCopy: 'what I noticed about Klassy’s audience and channels' } as Copy,
-    statsLabel: 'Estimates from third-party tools',
+    intro:
+      'klassy’s marketing is already a masterclass. Creators do the talking, the product proves itself on camera, and there’s always something new. So what’s left to add?' as Copy,
+    statsLabel: 'Social audience around klassy, as of December 2026',
     stats: [
-      { value: '91%', label: 'Female audience among creators who mention Klassy' },
-      { value: '25 to 44', label: 'Core age range (72% of that audience)' },
-      { value: '207K', label: 'Estimated monthly site visits, about 94% from the US' },
-      { value: '2020', label: 'The year Klassy last posted on X (@Klassynetwork, 108 followers)' },
+      { value: '91%', label: 'Female audience among creators who mention klassy' },
+      { value: '67%', label: 'Aged 25 to 44' },
+      { value: '60%', label: 'In the US, followed by the UK, Canada and Australia' },
+      { value: '2020', label: 'The year klassy last posted on X (@Klassynetwork, 108 followers)' },
     ],
-    sources: 'Sources: Beacons, BrandSearch, Klassy’s X account. Checked December 2026.',
+    sources: 'Sources: Beacons, klassy’s X account. Checked December 2026.',
+    slides: [
+      { n: 5, title: 'Creators do the talking' },
+      { n: 6, title: 'The product proves itself on camera' },
+      { n: 7, title: 'Always something new' },
+    ] as DeckRef[],
   },
 
-  compare: [
-    { name: 'Aerie', body: { myCopy: 'what they do well and what Klassy can learn' } as Copy },
-    { name: 'OGL Move', body: { myCopy: 'what they do well and what Klassy can learn' } as Copy },
-  ],
+  gap: {
+    heading: 'The gap',
+    body: 'klassy already does most of what I thought of first, so I crossed those ideas off. What’s left: collabs that happen once and end, one place to try klassy on, and press that stays in Orlando.' as Copy,
+    slides: [
+      { n: 10, title: 'What I ruled out' },
+      { n: 11, title: 'The gap' },
+    ] as DeckRef[],
+  },
 
   idea: {
     heading: 'An open call for small women-run businesses',
-    body: {
-      myCopy: 'how the open call and the co-designed seasonal capsule work, and why the launch leads with press',
-    } as Copy,
+    body: 'Made Together is a seasonal open call for women who run small businesses. Each season, klassy would pick one owner to co-design a capsule with its design team, built around how she works and what she loves to wear. The capsule launches under the owner’s first name, and it hangs in her shop too, so her regulars meet klassy in a place they already trust.' as Copy,
+    slides: [
+      { n: 12, title: 'The idea' },
+      { n: 13, title: 'How it reaches new people' },
+    ] as DeckRef[],
   },
 
   rollout: [
-    { channel: 'Instagram', slide: 'slide-02.png', body: { myCopy: '1 to 2 lines' } as Copy },
-    { channel: 'TikTok', slide: 'slide-03.png', body: { myCopy: '1 to 2 lines' } as Copy },
-    { channel: 'X, reaching a new audience', slide: 'slide-04.png', body: { myCopy: '1 to 2 lines' } as Copy },
+    {
+      channel: 'Instagram',
+      slide: { n: 15, title: 'Instagram' } as DeckRef,
+      body: 'Every post uses a format klassy already does well, from a Park Avenue open-call reel to collab posts with the boutiques that stock it.' as Copy,
+    },
+    {
+      channel: 'TikTok',
+      slide: { n: 16, title: 'TikTok' } as DeckRef,
+      body: 'Natalie opens the call on her own account, and the pick is revealed on a LIVE with the first capsule piece on TikTok Shop.' as Copy,
+    },
+    {
+      channel: 'The Made Together box',
+      slide: { n: 17, title: 'The Made Together box' } as DeckRef,
+      body: 'Once the baker is picked, the capsule goes to popular baker creators, timed so their posts land during launch week.' as Copy,
+    },
+    {
+      channel: 'X, reaching a new audience',
+      slide: { n: 18, title: 'X' } as DeckRef,
+      body: 'klassy’s X account has been quiet since 2020. Here, X has one job: reaching reporters and small business owners.' as Copy,
+    },
   ],
 
-  measuring: { slide: 'slide-05.png', body: { myCopy: 'what I’d track and why' } as Copy },
+  measuring: {
+    slide: { n: 19, title: 'What I’d measure' } as DeckRef,
+    body: 'Every metric is measured against klassy’s own starting point, with no made-up targets: applications, views, new followers, press placements and capsule sell-through.' as Copy,
+  },
 };

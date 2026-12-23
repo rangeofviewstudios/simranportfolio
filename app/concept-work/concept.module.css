@@ -338,11 +338,40 @@
   }
 }
 
-/* Channel blocks: three across, stacked on phones. */
+/* Live deck slides: the deck itself in a 16:9 frame, so its Instagram, TikTok and YouTube embeds play. */
+.live {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--rule-soft);
+  background: #fff;
+  box-shadow: 0 6px 18px -10px rgba(60, 40, 25, 0.35);
+}
+.live iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.liveList {
+  display: grid;
+  gap: var(--space-l);
+  margin-top: var(--space-l);
+}
+.liveDeck {
+  margin-top: var(--space-m);
+}
+.deckLink {
+  margin: var(--space-s) 0 0;
+}
+
+/* Channel blocks: one under the other, each with its live slide. */
 .channels {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-l) var(--gap);
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
 }
 .channels > article {
   display: flex;

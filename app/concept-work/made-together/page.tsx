@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { site } from '@/data/content';
-import { conceptWorkLive, madeTogether as mt } from '@/data/conceptWork';
-import { allSlides, CopyText, SlideImage, slideAlt } from '../slides';
+import { conceptWorkLive, deckHref, madeTogether as mt, type DeckRef } from '@/data/conceptWork';
+import { CopyText, DeckSlide } from '../slides';
 import Masthead from '../../components/Masthead';
 import s from '../../page.module.css';
 import c from '../concept.module.css';
@@ -18,10 +18,19 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title, description: mt.subtitle },
 };
 
+// Live slides from the deck, one under the other.
+function Slides({ list }: { list: DeckRef[] }) {
+  return (
+    <div className={c.liveList}>
+      {list.map((sl) => (
+        <DeckSlide key={sl.n} slide={sl} />
+      ))}
+    </div>
+  );
+}
+
 export default function MadeTogetherPage() {
   if (!conceptWorkLive) notFound();
-
-  const deck = allSlides();
 
   return (
     <>
@@ -42,6 +51,11 @@ export default function MadeTogetherPage() {
           <p className={c.subtitle}>{mt.subtitle}</p>
           <div className={c.headerEnd}>
             <CopyText copy={mt.disclaimer} className={c.disclaimer} />
+            <p className={c.deckLink}>
+              <a href={deckHref} target="_blank" rel="noopener">
+                Open the full deck <span aria-hidden="true">↗</span>
+              </a>
+            </p>
           </div>
         </header>
 
@@ -51,6 +65,7 @@ export default function MadeTogetherPage() {
             The brand
           </h2>
           <CopyText copy={mt.brand} className={c.text} />
+          <Slides list={mt.brandSlides} />
         </section>
 
         {/* 3. What I found */}
@@ -71,23 +86,16 @@ export default function MadeTogetherPage() {
             ))}
           </dl>
           <p className={c.sources}>{mt.found.sources}</p>
+          <Slides list={mt.found.slides} />
         </section>
 
-        {/* 4. How Klassy compares */}
-        <section className={c.block} aria-labelledby="compare-title">
-          <h2 id="compare-title" className={c.h2}>
-            How Klassy compares
+        {/* 4. The gap */}
+        <section className={c.block} aria-labelledby="gap-title">
+          <h2 id="gap-title" className={c.h2}>
+            {mt.gap.heading}
           </h2>
-          <div className={c.compare}>
-            {mt.compare.map((brand) => (
-              <article key={brand.name}>
-                <h3 className={c.h3}>
-                  {brand.name}
-                </h3>
-                <CopyText copy={brand.body} className={c.text} />
-              </article>
-            ))}
-          </div>
+          <CopyText copy={mt.gap.body} className={c.text} />
+          <Slides list={mt.gap.slides} />
         </section>
 
         {/* 5. The idea */}
@@ -97,6 +105,7 @@ export default function MadeTogetherPage() {
             {mt.idea.heading}
           </h2>
           <CopyText copy={mt.idea.body} className={c.text} />
+          <Slides list={mt.idea.slides} />
         </section>
 
         {/* 6. Rollout by channel */}
@@ -107,14 +116,9 @@ export default function MadeTogetherPage() {
           <div className={c.channels}>
             {mt.rollout.map((ch) => (
               <article key={ch.channel}>
-                <SlideImage
-                  file={ch.slide}
-                  alt={slideAlt(ch.slide)}
-                  className={c.slide}
-                  sizes="(max-width: 860px) 90vw, 30vw"
-                />
                 <h3 className={c.h3}>{ch.channel}</h3>
                 <CopyText copy={ch.body} className={c.text} />
+                <DeckSlide slide={ch.slide} />
               </article>
             ))}
           </div>
@@ -125,44 +129,31 @@ export default function MadeTogetherPage() {
           <h2 id="measure-title" className={c.h2}>
             Measuring it
           </h2>
-          <div className={c.measure}>
-            <SlideImage
-              file={mt.measuring.slide}
-              alt={slideAlt(mt.measuring.slide)}
-              className={c.slide}
-              sizes="(max-width: 860px) 90vw, 55vw"
-            />
-            <CopyText copy={mt.measuring.body} className={c.text} />
-          </div>
+          <CopyText copy={mt.measuring.body} className={c.text} />
+          <Slides list={[mt.measuring.slide]} />
         </section>
 
-        {/* 8. Full deck: each thumbnail opens a larger view in a native popover. */}
+        {/* 8. Full deck, live: arrow keys or clicks move through it. */}
         <section className={c.block} aria-labelledby="deck-title">
           <h2 id="deck-title" className={c.h2}>
             Full deck
           </h2>
-          <ul className={c.gallery}>
-            {deck.map((sl, i) => {
-              const id = `view-${sl.file.replace('.png', '')}`;
-              return (
-                <li key={sl.file}>
-                  <button type="button" className={c.thumb} popoverTarget={id}>
-                    <span className={c.srOnly}>Open larger: </span>
-                    <SlideImage file={sl.file} alt={sl.alt} className={c.slide} sizes="(max-width: 600px) 90vw, 25vw" />
-                    <span className={c.thumbNum} aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </button>
-                  <div id={id} popover="auto" className={c.lightbox} role="dialog" aria-label={sl.alt}>
-                    <SlideImage file={sl.file} alt={sl.alt} className={c.slide} sizes="92vw" />
-                    <button type="button" className={c.close} popoverTarget={id} popoverTargetAction="hide">
-                      Close
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <p className={c.text}>
+            Click the right side of a slide or use the arrow keys to move through all 21 slides, or{' '}
+            <a href={deckHref} target="_blank" rel="noopener">
+              open it full screen
+            </a>
+            .
+          </p>
+          <div className={`${c.live} ${c.liveDeck}`}>
+            <iframe
+              src={`${deckHref}/index.html#1`}
+              title="Made Together deck, all 21 slides"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"
+              allowFullScreen
+            />
+          </div>
         </section>
 
         {/* 9. Back to the homepage */}

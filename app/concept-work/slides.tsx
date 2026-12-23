@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Image from 'next/image';
-import { slideDir, slides, type Copy, type Slide } from '@/data/conceptWork';
+import { deckHref, slideDir, type Copy, type DeckRef } from '@/data/conceptWork';
 import c from './concept.module.css';
 
 type SlideFile = { src: string; width: number; height: number };
@@ -23,28 +23,6 @@ function findSlide(file: string): SlideFile | null {
   } finally {
     if (fd !== undefined) fs.closeSync(fd);
   }
-}
-
-// Every slide for the full deck: the ones listed in data, plus any extra slide-NN.png dropped in the folder.
-export function allSlides(): Slide[] {
-  const listed = new Map(slides.map((sl) => [sl.file, sl]));
-  let found: string[] = [];
-  try {
-    found = fs.readdirSync(path.join(process.cwd(), 'public', slideDir)).filter((f) => /^slide-\d+\.png$/.test(f));
-  } catch {
-    // folder not there yet
-  }
-  for (const file of found) {
-    if (!listed.has(file)) {
-      const n = Number(file.match(/\d+/)![0]);
-      listed.set(file, { file, alt: `Made Together deck, slide ${n}` });
-    }
-  }
-  return [...listed.values()].sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true }));
-}
-
-export function slideAlt(file: string): string {
-  return allSlides().find((sl) => sl.file === file)?.alt ?? `Made Together deck, ${file}`;
 }
 
 export function SlideImage({
@@ -88,6 +66,21 @@ export function CopyText({ copy, className }: { copy: Copy; className?: string }
     <div className={`${c.myCopy} ${className ?? ''}`}>
       <span className={c.myCopyTag}>To write</span>
       <span>[MY COPY: {copy.myCopy}]</span>
+    </div>
+  );
+}
+
+// One slide of the live deck. ?only keeps it on that slide and loads only that slide's embeds.
+export function DeckSlide({ slide, className }: { slide: DeckRef; className?: string }) {
+  return (
+    <div className={`${c.live} ${className ?? ''}`}>
+      <iframe
+        src={`${deckHref}/index.html?only#${slide.n}`}
+        title={`Made Together deck, slide ${slide.n}: ${slide.title}`}
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture; clipboard-write; web-share"
+        allowFullScreen
+      />
     </div>
   );
 }
