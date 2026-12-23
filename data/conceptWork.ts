@@ -3,7 +3,7 @@
 
 // Change to true when the copy and slides are in. While false, the homepage card, the Concept Work
 // link in the masthead and the case study page are all hidden.
-export const conceptWorkLive: boolean = false;
+export const conceptWorkLive: boolean = true;
 
 export type Copy = string | { myCopy: string };
 
