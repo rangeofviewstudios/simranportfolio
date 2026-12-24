@@ -28,12 +28,13 @@ function Kicker({ children }: { children: React.ReactNode }) {
   return <p className={s.kicker}>{children}</p>;
 }
 
-// A real span, not ::first-letter, which would also enlarge the apostrophe in "I’m".
+// The whole first word ("I’m", "At") is set as the drop cap.
 function DropCap({ text }: { text: string }) {
+  const first = text.split(' ')[0];
   return (
     <>
-      <span className={s.dropcap}>{text[0]}</span>
-      {text.slice(1)}
+      <span className={s.dropcap}>{first}</span>
+      {text.slice(first.length)}
     </>
   );
 }
