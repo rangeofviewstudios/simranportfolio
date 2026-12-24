@@ -1115,9 +1115,6 @@
   color: var(--ink-soft);
 }
 .credit {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
   margin: var(--space-2xl) 0 0;
   padding-top: var(--space-s);
   border-top: 1px solid var(--rule-soft);
@@ -1126,17 +1123,19 @@
   color: var(--ink-soft);
 }
 /* Ayush Basu's mark links to his site. The drawing is used as a stencil and filled with the press red, so it matches the palette. */
+/* Inline, not flex, so on a wrapped (centered) phone line the mark stays right after "Basu." */
 .creditLink {
-  display: inline-flex;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: var(--space-2xs);
   padding: 0.25em; /* a slightly bigger tap target than the mark itself */
-  margin: -0.25em;
 }
 .creditLink:hover .creditMark,
 .creditLink:focus-visible .creditMark {
   background: var(--ink);
 }
 .creditMark {
-  flex: none;
+  display: block;
   width: 1.9em;
   aspect-ratio: 256 / 233;
   background: var(--accent);
