@@ -27,7 +27,7 @@ export const bio = [
   'I’m a Content Designer at Range of View Studios (ROV), an Atlanta creative agency that works in graphics, video, web and AI. I write and design the posts that show how ROV sounds as a brand.',
   'Before ROV, I spent three years at Closing the Divide, a nonprofit focused on digital access. I joined at 15 and took notes at my first meeting. By the end I was Global CMO, running marketing for more than 34 country and state branches. I’m now a sophomore at the University of Georgia, co-majoring in International Business and Marketing.',
   'I speak English, Hindi and Marathi, and I’m learning Spanish. Switching between languages makes me think about how a message reads to someone whose first language isn’t mine. Off the clock, I’m usually sewing or putting together an outfit I’ll probably post.',
-  'I’m looking for internships in brand marketing, PR and marketing, where I can make creative work and see how real customers respond to it.',
+  'I’m looking for internships in brand marketing and PR, where I can make creative work and see how real customers respond to it.',
 ];
 
 export const education = {
@@ -38,7 +38,7 @@ export const education = {
 
 // Sits under "My Areas of Expertise".
 export const growth =
-  'Most of what I know, I learned on the job. I picked up Google Ads for the CTD Nigeria campaign. At camp, I rewrote a science activity the kids weren’t into and kept the science the same. I usually try something before I feel ready and fix it as I go.';
+  'Most of what I know, I learned on the job. I picked up Google Ads for the CTD Nigeria campaign. At camp, I rewrote a science activity the kids weren’t into and kept the science the same.';
 
 export const skills = [
   'Brand Voice and Copywriting',
@@ -78,10 +78,10 @@ export const rov = {
   role: 'Content Designer',
   dates: 'January 2026 to present',
   body: [
-    'ROV builds creative identity for other brands, and I work on how the studio presents itself. With the creative team, I write and design ROV’s own posts. My first carousels were written in a formal, polished voice.',
+    'ROV builds creative identity for other brands, and I work on how the studio presents itself. With the creative team, I write and design ROV’s own posts.',
   ],
   // Set as a pull quote under the paragraph.
-  quote: 'For the ATL Postcards series, I wrote the way I’d describe the city to a friend, and that’s how I write for ROV now.',
+  quote: 'For the ATL Postcards series, I wrote the way I’d describe the city to a friend.',
   // Shown under the text: Instagram's own embed page inside a phone frame. `label` names the post for screen readers.
   works: [
     // newest first (left to right)
@@ -141,7 +141,7 @@ export const other: { org: string; role: string; dates: string; body: (string | 
     role: 'Camp Counselor',
     dates: 'Summer 2026',
     body: [
-      'I led STEM activities for campers ages 6 to 13. One week we had them build Eiffel Towers out of spaghetti, and most of the kids cared more about the marshmallows. They had instructions for the tower and no reason to want to build it.',
+      'I led STEM activities for campers ages 6 to 13. One week we had them build Eiffel Towers out of spaghetti, and most of the kids cared more about the marshmallows.',
       'The next week, I changed the setup. Before the kids launched solar balloons, we watched NASA videos about how astronauts eat, sleep and brush their teeth, then a short video on solar and wind energy. By the time we got to the activity, the kids could barely wait to start.',
     ],
   },

@@ -323,8 +323,6 @@ export default function Home() {
                   )}
                   <span className={s.pieceLabel}>{piece.label}</span>
                   <span className={s.pieceTitle}>{piece.title}</span>
-                  <span className={s.pieceContext}>{piece.context}</span>
-                  <span className={s.pieceTakeaway}>{piece.takeaway}</span>
                   <span className={s.pieceDate}>
                     {piece.date}
                     <span aria-hidden="true">→</span>

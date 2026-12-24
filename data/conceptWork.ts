@@ -45,7 +45,7 @@ export const madeTogether = {
 
   found: {
     intro:
-      'klassy’s marketing is already a masterclass. Creators do the talking, the product proves itself on camera, and there’s always something new. So what’s left to add?' as Copy,
+      'klassy’s marketing already works really well. Creators do the talking, the product proves itself on camera, and there’s always something new.' as Copy,
     statsLabel: 'Social audience around klassy, as of December 2026',
     stats: [
       { value: '91%', label: 'Female audience among creators who mention klassy' },
@@ -63,7 +63,7 @@ export const madeTogether = {
 
   gap: {
     heading: 'The gap',
-    body: 'klassy already does most of what I thought of first, so I crossed those ideas off. What’s left: collabs that happen once and end, one place to try klassy on, and press that stays in Orlando.' as Copy,
+    body: 'klassy already does most of what I thought of first, so I crossed those ideas off. The gaps I found are collabs that happen once and end, no single place to try klassy on, and press that stays in Orlando.' as Copy,
     slides: [
       { n: 10, title: 'What I ruled out' },
       { n: 11, title: 'The gap' },
@@ -93,12 +93,12 @@ export const madeTogether = {
     {
       channel: 'The Made Together box',
       slide: { n: 17, title: 'The Made Together box' } as DeckRef,
-      body: 'Once the baker is picked, the capsule goes to popular baker creators, timed so their posts land during launch week.' as Copy,
+      body: 'Once the business owner is picked, the capsule goes to popular creators in the same niche, timed so their posts land during launch week.' as Copy,
     },
     {
       channel: 'X, reaching a new audience',
       slide: { n: 18, title: 'X' } as DeckRef,
-      body: 'klassy’s X account has been quiet since 2020. Here, X has one job: reaching reporters and small business owners.' as Copy,
+      body: 'klassy’s X account has been quiet since 2020. In this campaign, X is only for reaching reporters and small business owners.' as Copy,
     },
   ],
 
