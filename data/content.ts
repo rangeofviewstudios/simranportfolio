@@ -10,6 +10,7 @@ export const site = {
   phone: '470-970-0779',
   location: 'Atlanta, GA',
   linkedin: 'https://www.linkedin.com/in/simran-ahuja-simranahuja8193/',
+  resume: '/Simran_Ahuja_Resume.pdf',
   // Photos live in /public. Empty headshot shows a placeholder frame.
   headshot: '/headshot-4.jpg',
 };

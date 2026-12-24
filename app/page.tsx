@@ -50,6 +50,7 @@ const contactLinks = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { label: 'Phone', value: site.phone, href: `tel:+1${site.phone.replace(/\D/g, '')}` },
   { label: 'LinkedIn', value: 'Simran Ahuja', href: site.linkedin, external: true },
+  { label: 'Resume (PDF)', value: 'Simran Ahuja', href: site.resume, external: true },
 ];
 
 export default function Home() {
