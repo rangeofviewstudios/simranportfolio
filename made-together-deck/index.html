@@ -960,13 +960,17 @@ blockquote.tiktok-embed > section{height:100%}
   var shorts=[].slice.call(document.querySelectorAll('.short'));
   shorts.forEach(function(el){
     el.appendChild(card('YouTube','Watch on YouTube','https://www.youtube.com/shorts/'+el.dataset.yt));
+  });
+  /* The iframe is made the first time its slide is shown (see wake), so hidden slides don't paint grey players over the cover while they load. */
+  function buildShort(el){
+    if(el._built) return; el._built=true;
     if(!/^https?:/.test(location.protocol)) return; /* YouTube refuses to play without a web origin */
     var f=document.createElement('iframe');
     f.src='https://www.youtube.com/embed/'+el.dataset.yt+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
     f.title='YouTube Short'; f.loading='lazy';
     f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.allowFullscreen=true; el.appendChild(f);
-  });
+  }
   /* If the page's security policy blocks YouTube frames, keep the link cards visible. */
   document.addEventListener('securitypolicyviolation',function(e){
     if(/youtube/.test(e.blockedURI||'')) shorts.forEach(function(el){el.classList.add('failed')});
@@ -980,15 +984,25 @@ blockquote.tiktok-embed > section{height:100%}
     el.appendChild(card('YouTube',el.dataset.label||'Watch on YouTube',url));
     var slot=document.createElement('div'); el.appendChild(slot); el._slot=slot;
   });
+  /* Each player is made the first time its slide is shown, once the API has loaded. */
+  var ytReady=false;
+  function buildYt(el){
+    if(el._built || !ytReady) return; el._built=true;
+    var vars={rel:0,playsinline:1,modestbranding:1};
+    if(/^https?:/.test(location.protocol)) vars.origin=location.origin;
+    var p=new YT.Player(el._slot,{videoId:el.dataset.yt,width:'100%',height:'100%',playerVars:vars,
+      events:{onError:function(){el.classList.add('failed')}}});
+    players.push(p);
+  }
   window.onYouTubeIframeAPIReady=function(){
-    ytEls.forEach(function(el){
-      var vars={rel:0,playsinline:1,modestbranding:1};
-      if(/^https?:/.test(location.protocol)) vars.origin=location.origin;
-      var p=new YT.Player(el._slot,{videoId:el.dataset.yt,width:'100%',height:'100%',playerVars:vars,
-        events:{onError:function(){el.classList.add('failed')}}});
-      players.push(p);
-    });
+    ytReady=true;
+    ytEls.forEach(function(el){ if(el._woke) buildYt(el); });
   };
+  /* Called by show(): start the YouTube embeds on a slide the first time it becomes active. */
+  function wake(slide){
+    slide.querySelectorAll('.short').forEach(buildShort);
+    slide.querySelectorAll('.yt').forEach(function(el){ el._woke=true; buildYt(el); });
+  }
 
   /* ---------- Navigation ---------- */
   var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -1017,6 +1031,7 @@ blockquote.tiktok-embed > section{height:100%}
     }
     cur=i;
     slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    wake(slides[i]);
     counter.textContent=(i+1)+' / '+slides.length;
     renderNotes();
     if(!only) history.replaceState(null,'','#'+(i+1));
