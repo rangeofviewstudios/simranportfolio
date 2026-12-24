@@ -218,6 +218,7 @@ blockquote.tiktok-embed > section{height:100%}
 
 /* 13: Instagram post in a phone frame */
 .s-ig .visual{padding:14px}
+.s-ig .phone{zoom:.9}
 .phone{width:364px;border:10px solid #1a1a1a;border-radius:42px;background:#fff;overflow:hidden;padding-bottom:6px}
 .ph-bar{position:relative;height:30px;font:600 12px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding:9px 0 0 26px}
 .ph-bar::after{content:"";position:absolute;left:50%;top:6px;width:96px;height:20px;margin-left:-48px;border-radius:12px;background:#1a1a1a}
@@ -227,15 +228,18 @@ blockquote.tiktok-embed > section{height:100%}
 .ig-av img.logo{width:30px;aspect-ratio:1;object-fit:cover;transform:scale(1.5)}
 .ig-av .asset-missing{width:28px;font-size:6px;padding:2px;height:28px}
 .ig-handle{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;font-weight:600}
-.ig-post{position:relative;width:344px;height:344px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.ig-post .t{display:flex;align-items:center;justify-content:center}
-.ig-post .t svg{width:60%;height:auto}
-.ig-post .sk{background:#fbfaf8}
-.ig-post .pk1{background:linear-gradient(135deg,#F6D6DC 0%,#f9e4e8 60%,#f1c7cf 100%)}
-.ig-post .pk2{background:linear-gradient(315deg,#F6D6DC 0%,#fae6ea 55%,#efc3cc 100%)}
-.ig-post .strip{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#fff;text-align:center;padding:13px 16px 11px;border-top:1px solid #eee;border-bottom:1px solid #eee}
-.ig-post .strip .h{font-family:var(--serif-h);font-size:30px;line-height:1}
-.ig-post .strip .s{font-family:var(--serif-b);font-size:11.5px;margin-top:7px;line-height:1.35}
+.ig-post{position:relative;width:344px;height:430px;overflow:hidden;background:#eee}
+.ig-post img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ig-post .ig-n{position:absolute;top:12px;right:12px;background:rgba(20,20,20,.62);color:#fff;font:600 11px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding:4px 8px;border-radius:11px}
+.ig-post .ig-tag{position:absolute;top:14px;left:14px;font:600 9.5px var(--serif-b);letter-spacing:.2em;text-transform:uppercase;color:#1a1a1a;background:rgba(255,255,255,.88);padding:5px 8px}
+.ig-post .sign{position:absolute;left:12px;width:152px;bottom:30px;background:#C8102E;color:#fff;padding:15px 15px 13px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.ig-post .sign .h{font-family:var(--serif-h);font-size:22px;line-height:1.12;text-wrap:balance}
+.ig-post .sign .s{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.45);font:600 10px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ig-dots{display:flex;justify-content:center;gap:4px;margin-top:-14px;padding-bottom:2px}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#c9c9c9}
+.ig-dots i:first-child{background:#3897f0}
+.ig-loc{display:block;font-weight:400;font-size:11.5px;color:#555;line-height:1.2}
+.ig-likes{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;padding:0 12px 2px}
 .ig-icons{display:flex;gap:14px;padding:9px 12px 3px}
 .ig-icons svg{width:23px;height:23px}
 .ig-cap{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;line-height:1.45;padding:2px 12px 8px}
@@ -703,20 +707,21 @@ blockquote.tiktok-embed > section{height:100%}
       <div class="phone">
         <div class="ph-bar"><span>9:41</span></div>
         <div class="post" aria-label="Instagram post mockup">
-        <div class="ig-head"><div class="ig-av"><img class="logo" data-asset src="assets/logo.png" alt="klassy. logo"></div><span class="ig-handle">klassy.</span></div>
+        <div class="ig-head"><div class="ig-av"><img class="logo" data-asset src="assets/logo.png" alt="klassy. logo"></div><span class="ig-handle">klassy.<span class="ig-loc">Park Avenue, Winter Park</span></span></div>
         <div class="ig-post">
-          <div class="t sk"><svg viewBox="0 0 200 240" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M78 28 Q100 74 122 28 L158 42 Q170 50 174 70 L192 200 L171 206 L148 100 L147 226 Q100 233 53 226 L52 100 L29 206 L8 200 L26 70 Q30 50 42 42 Z"/><path d="M66 92 Q83 112 100 98 Q117 112 134 92" stroke-width="1.6"/></svg></div>
-          <div class="t pk1"></div>
-          <div class="t pk2"></div>
-          <div class="t sk"><svg viewBox="0 0 200 240" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M80 24 L100 120 L120 24 L160 40 Q172 48 176 68 L194 214 L172 220 L150 104 L152 232 L104 232 L100 120 L96 232 L48 232 L50 104 L28 220 L6 214 L24 68 Q28 48 40 40 Z"/><circle cx="104" cy="150" r="2.4"/><circle cx="104" cy="178" r="2.4"/><circle cx="104" cy="206" r="2.4"/><path d="M48 214 H96 M104 214 H152" stroke-width="1.2"/></svg></div>
-          <div class="strip"><div class="h">Made Together</div><div class="s">Applications open. Run a small business? Design with us.</div></div>
+          <img class="ph" data-asset src="assets/storefront.png" alt="The klassy. store on Park Avenue with its red front door">
+          <span class="ig-n">1/5</span>
+          <span class="ig-tag">Made Together · Winter 2027</span>
+          <div class="sign"><div class="h">Run a small business? Design with us.</div><div class="s"><span>Applications open</span><span>Link in bio</span></div></div>
         </div>
         <div class="ig-icons">
           <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.5 3.5 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-3.6-6.95A8.5 8.5 0 0 1 20.5 12z"/><path d="M20.5 12c0 1.6-.45 3.1-1.2 4.4L21 21l-4.6-1.6"/></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M22 3 9.2 10.6M22 3l-6.6 18-4.2-8.4L2.8 8.4z"/></svg>
         </div>
-        <p class="ig-cap"><b>klassy</b> Calling all women who run small businesses! Apply to co-design our winter capsule. Link in bio. #MadeTogether</p>
+        <div class="ig-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ig-likes">Liked by <b>riseandcrumb</b> and others</p>
+        <p class="ig-cap"><b>klassy</b> Run a small business? Co-design our winter capsule with us. Apply with a 30-second video, link in bio. Tag a shop owner you love! #MadeTogether</p>
       </div>
       </div>
     </div>
