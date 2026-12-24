@@ -1125,12 +1125,22 @@
   font-style: italic;
   color: var(--ink-soft);
 }
-/* Ayush Basu's mark: the drawing is used as a stencil and filled with the press red, so it matches the palette. */
+/* Ayush Basu's mark links to his site. The drawing is used as a stencil and filled with the press red, so it matches the palette. */
+.creditLink {
+  display: inline-flex;
+  padding: 0.25em; /* a slightly bigger tap target than the mark itself */
+  margin: -0.25em;
+}
+.creditLink:hover .creditMark,
+.creditLink:focus-visible .creditMark {
+  background: var(--ink);
+}
 .creditMark {
   flex: none;
   width: 1.9em;
   aspect-ratio: 256 / 233;
   background: var(--accent);
+  transition: background-color 0.2s;
   -webkit-mask: url('/ayush-basu-mark.png') center / contain no-repeat;
   mask: url('/ayush-basu-mark.png') center / contain no-repeat;
 }

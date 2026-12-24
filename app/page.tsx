@@ -382,7 +382,9 @@ export default function Home() {
             </figure>
             <p className={s.credit}>
               Website by Simran Ahuja, Developed by Ayush Basu.
-              <span className={s.creditMark} aria-hidden="true" />
+              <a className={s.creditLink} href="https://www.ayushbasu.com/" target="_blank" rel="noopener" aria-label="Ayush Basu’s website (opens in a new tab)">
+                <span className={s.creditMark} aria-hidden="true" />
+              </a>
             </p>
           </div>
         </section>
