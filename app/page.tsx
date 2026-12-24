@@ -309,6 +309,8 @@ export default function Home() {
               .map((piece) => (
               <li key={piece.slug} className={piece.slug === featuredPiece ? s.featured : undefined}>
                 <Link className={s.piece} href={`/writing/${piece.slug}`}>
+                  <span className={s.pieceLabel}>{piece.label}</span>
+                  <span className={s.pieceTitle}>{piece.title}</span>
                   {piece.photo && (
                     <span className={`${s.clipping} ${s.pieceClipping}`}>
                       <Image
@@ -321,8 +323,6 @@ export default function Home() {
                       />
                     </span>
                   )}
-                  <span className={s.pieceLabel}>{piece.label}</span>
-                  <span className={s.pieceTitle}>{piece.title}</span>
                   <span className={s.pieceDate}>
                     {piece.date}
                     <span aria-hidden="true">→</span>
