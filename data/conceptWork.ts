@@ -83,7 +83,7 @@ export const madeTogether = {
     {
       channel: 'Instagram',
       slide: { n: 15, title: 'Instagram' } as DeckRef,
-      body: 'Every post uses a format klassy already does well, from a Park Avenue open-call reel to collab posts with the boutiques that stock it.' as Copy,
+      body: 'Every post uses a format klassy already does well, like a Park Avenue open-call reel and collab posts with the boutiques that stock it.' as Copy,
     },
     {
       channel: 'TikTok',
@@ -104,6 +104,6 @@ export const madeTogether = {
 
   measuring: {
     slide: { n: 19, title: 'What I’d measure' } as DeckRef,
-    body: 'Every metric is measured against klassy’s own starting point, with no made-up targets: applications, views, new followers, press placements and capsule sell-through.' as Copy,
+    body: 'Every metric is measured against klassy’s own starting point, so there are no made-up targets. I’d track applications, views, new followers, press placements and capsule sell-through.' as Copy,
   },
 };
