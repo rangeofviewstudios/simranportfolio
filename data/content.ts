@@ -63,7 +63,7 @@ export const tools: { name: string; logo?: string }[] = [
   { name: 'Figma', logo: '/logos/tools/figma-wordmark.png' },
   { name: 'Microsoft 365', logo: '/logos/tools/microsoft.svg' },
   { name: 'Google Workspace', logo: '/logos/tools/google.svg' },
-  { name: 'Google Ads', logo: '/logos/tools/googleads.svg' },
+  { name: 'Google Ads', logo: '/logos/tools/googleads-wide.svg' },
   { name: 'HubSpot', logo: '/logos/tools/hubspot.svg' },
   { name: 'Slack', logo: '/logos/tools/slack.svg' },
   { name: 'Sprout Social', logo: '/logos/tools/sproutsocial.png' },
