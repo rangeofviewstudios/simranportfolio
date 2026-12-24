@@ -30,11 +30,13 @@ function Kicker({ children }: { children: React.ReactNode }) {
 }
 
 // A real span, not ::first-letter, which would also enlarge the apostrophe in "I’m".
+// The rest of the first word ("’m", "t") follows in small capitals so it stays tied to the big letter.
 function DropCap({ text }: { text: string }) {
   return (
     <>
       <span className={s.dropcap}>{text[0]}</span>
-      {text.slice(1)}
+      <span className={s.leadIn}>{text.slice(1).match(/^\S*/)![0]}</span>
+      {text.slice(1).replace(/^\S*/, '')}
     </>
   );
 }
@@ -216,8 +218,8 @@ export default function Home() {
                 ))}
               </ul>
               <CopyText copy={madeTogether.summary} />
-              <span className={c.cardArrow} aria-hidden="true">
-                →
+              <span className={c.cardCta}>
+                Read the case study <span className={c.cardArrow} aria-hidden="true">→</span>
               </span>
             </div>
             <div className={`${s.main} ${c.stack}`}>

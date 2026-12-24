@@ -25,6 +25,8 @@
   --highlight: #d8c6a2;
 
   --font-display: var(--font-silvex), Georgia, 'Times New Roman', serif;
+  /* Silvex is narrow but ships a wide space; pull words back to a normal gap wherever it is used. */
+  --display-word-gap: -0.14em;
   /* Headlines and nameplate. One weight, 600. */
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: Georgia, 'Times New Roman', serif;
