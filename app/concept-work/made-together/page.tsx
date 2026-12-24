@@ -5,6 +5,7 @@ import { site } from '@/data/content';
 import { conceptWorkLive, deckHref, madeTogether as mt, type DeckRef } from '@/data/conceptWork';
 import { CopyText, DeckSlide } from '../slides';
 import Masthead from '../../components/Masthead';
+import CountUp from '../../components/CountUp';
 import s from '../../page.module.css';
 import c from '../concept.module.css';
 
@@ -80,7 +81,7 @@ export default function MadeTogetherPage() {
           <dl className={`${s.grid} ${s.stats} ${c.stats}`} aria-labelledby="stats-label">
             {mt.found.stats.map((stat) => (
               <div key={stat.value}>
-                <dt>{stat.value}</dt>
+                <dt><CountUp value={stat.value} /></dt>
                 <dd>{stat.label}</dd>
               </div>
             ))}
