@@ -67,6 +67,16 @@
 .ear:last-child {
   text-align: right;
 }
+/* The left ear is the resume link: same blue small capitals, underlined on hover like the other text links. */
+.earLink {
+  justify-self: start;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.earLink:hover,
+.earLink:focus-visible {
+  text-decoration: underline;
+}
 /* The date box keeps its width while it fills in, so the ears don't jump. */
 .date {
   min-width: 16em;

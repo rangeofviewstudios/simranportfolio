@@ -22,7 +22,15 @@ export default function Masthead({ front = false }: { front?: boolean }) {
   return (
     <header className={`${m.masthead} ${front ? m.front : m.inner}`}>
       <div className={m.dateline}>
-        <span className={m.ear}>{site.role}</span>
+        <a
+          className={`${m.ear} ${m.earLink}`}
+          href={site.resume}
+          target="_blank"
+          rel="noopener"
+          aria-label="Resume (PDF, opens in a new tab)"
+        >
+          Resume <span aria-hidden="true">↗</span>
+        </a>
         <TodayDate className={m.date} />
         <span className={m.ear}>Content Designer</span>
       </div>
