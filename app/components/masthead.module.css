@@ -67,9 +67,9 @@
 .ear:last-child {
   text-align: right;
 }
-/* The left ear is the resume link: same blue small capitals, underlined on hover like the other text links. */
+/* The right ear is the resume link: same blue small capitals, underlined on hover like the other text links. */
 .earLink {
-  justify-self: start;
+  justify-self: end;
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
