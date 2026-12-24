@@ -237,7 +237,6 @@
   padding: var(--space-s) 0;
   list-style: none;
   border-block: 1px solid var(--rule);
-  font-style: italic;
   color: var(--ink-soft);
 }
 .byline li {
