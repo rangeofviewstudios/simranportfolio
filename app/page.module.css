@@ -1163,13 +1163,6 @@
   text-decoration: none;
   transition: color 0.2s, background-color 0.2s;
 }
-.contactLabel {
-  grid-column: 1 / 6;
-  font-size: var(--step-1);
-  font-style: italic;
-  color: var(--ink-soft);
-  transition: color 0.2s;
-}
 .contactValue {
   grid-column: 6 / 12;
   min-width: 0;
@@ -1191,10 +1184,6 @@
   background: var(--ink);
   color: var(--bg);
 }
-.contactLinks a:hover .contactLabel,
-.contactLinks a:focus-visible .contactLabel {
-  color: var(--dark-soft);
-}
 .contactLinks a:hover .contactArrow,
 .contactLinks a:focus-visible .contactArrow {
   color: var(--accent-soft);
@@ -1202,9 +1191,6 @@
 }
 
 @media (max-width: 860px) {
-  .contactLabel {
-    grid-column: 1 / -1;
-  }
   .contactValue {
     grid-column: 1 / 12;
   }
@@ -1246,11 +1232,6 @@
 }
 
 @media (min-width: 861px) {
-  /* In the narrower column the label sits above its value, so the email fits on one line. */
-  .contactBody .contactLabel {
-    grid-column: 1 / -1;
-    font-size: var(--step-0);
-  }
   .contactBody .contactValue {
     grid-column: 1 / 12;
   }

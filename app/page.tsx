@@ -47,10 +47,9 @@ function Logo({ logo, name }: { logo: { src: string; width: number; height: numb
 const featuredPiece = 'arcade-wise-student-spotlight';
 
 const contactLinks = [
-  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'Phone', value: site.phone, href: `tel:+1${site.phone.replace(/\D/g, '')}` },
-  { label: 'LinkedIn', value: 'Simran Ahuja', href: site.linkedin, external: true },
-  { label: 'Resume (PDF)', value: 'Simran Ahuja', href: site.resume, external: true },
+  { value: site.email, href: `mailto:${site.email}` },
+  { value: 'LinkedIn', href: site.linkedin, external: true },
+  { value: 'Resume', href: site.resume, external: true },
 ];
 
 export default function Home() {
@@ -344,13 +343,12 @@ export default function Home() {
             <h2 id="contact-title" className={s.contactTitle}>Hiring a marketing intern? Let’s talk.</h2>
             <ul className={s.contactLinks}>
               {contactLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.value}>
                   <a
                     className={s.grid}
                     href={link.href}
                     {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
                   >
-                    <span className={s.contactLabel}>{link.label}</span>
                     <span className={s.contactValue}>{link.value}</span>
                     <span className={s.contactArrow} aria-hidden="true">
                       {link.external ? '↗' : '→'}
