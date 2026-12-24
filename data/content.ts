@@ -5,8 +5,7 @@ export const site = {
   role: 'Marketing Portfolio',
   description:
     'Simran Ahuja: I study why people love the brands they love, and I build marketing around it. Content Designer at Range of View Studios, studying International Business and Marketing at UGA.',
-  // TODO: confirm the production domain before launch.
-  url: 'https://simranahuja.com',
+  url: 'https://simranahujaportfolio.com',
   email: 'simranahuja8193@gmail.com',
   phone: '470-970-0779',
   location: 'Atlanta, GA',
