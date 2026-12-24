@@ -380,7 +380,10 @@ export default function Home() {
               </blockquote>
               <figcaption>Peter Drucker</figcaption>
             </figure>
-            <p className={s.credit}>Website by Simran Ahuja and Ayush Basu</p>
+            <p className={s.credit}>
+              Website by Simran Ahuja, Developed by Ayush Basu.
+              <span className={s.creditMark} aria-hidden="true" />
+            </p>
           </div>
         </section>
       </footer>

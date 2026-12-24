@@ -1115,12 +1115,24 @@
   color: var(--ink-soft);
 }
 .credit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
   margin: var(--space-2xl) 0 0;
   padding-top: var(--space-s);
   border-top: 1px solid var(--rule-soft);
   font-size: var(--step--1);
   font-style: italic;
   color: var(--ink-soft);
+}
+/* Ayush Basu's mark: the drawing is used as a stencil and filled with the press red, so it matches the palette. */
+.creditMark {
+  flex: none;
+  width: 1.9em;
+  aspect-ratio: 256 / 233;
+  background: var(--accent);
+  -webkit-mask: url('/ayush-basu-mark.png') center / contain no-repeat;
+  mask: url('/ayush-basu-mark.png') center / contain no-repeat;
 }
 
 /* Rows sit on the page grid: label in the label column, value in the content column. */
