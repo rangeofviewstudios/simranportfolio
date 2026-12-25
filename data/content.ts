@@ -16,9 +16,8 @@ export const site = {
 };
 
 export const hero = {
-  headline: 'I study why people love the brands they love, and I build marketing around it.',
+  headline: 'Brand Strategist & Content Marketer',
   byline: [
-    'Content Designer at Range of View Studios',
     'Based in Atlanta, GA',
   ],
 };
